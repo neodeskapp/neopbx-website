@@ -6,9 +6,11 @@ icon: settings
 related: /docs/server/docker-maintenance, /docs/administration/sign-in
 ---
 
-Open **Settings**, then **General**, to change the server name, language, time zone and default formats. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
+Open **Settings**, then **General**, to change the server name, language, time zone and default formats and public console address. The same page controls [multi-company mode](/docs/administration/departments#multi-company-mode).
 
 Use [Appearance](/docs/server/appearance) for the look of the console, [Network](/docs/server/asterisk#change-the-call-network) for calls and [Sign-in](/docs/administration/sign-in) for sessions, lockout, the second factor and access to the console by address.
+
+Use [Single sign-on and Directory](/docs/administration/identity) to configure sign-in through a provider or directory. Set up [Mail](/docs/server/mail) for password links and security notices.
 
 ## Where settings come from
 
@@ -41,6 +43,8 @@ The table shows server defaults. For true and false settings, you can use `on` a
 | `NEOPBX_WS_ALLOWED_ORIGINS` | Empty | Comma-separated origins that may open WebSockets in addition to the server's own origin. |
 | `NEOPBX_BODY_LIMIT_BYTES` | `1048576` | Maximum JSON request body in bytes. A route can set its own limit. |
 | `NEOPBX_SECRET` | Empty | Server secret. By default the server reads or creates the secret file in the data directory. |
+| `NEOPBX_PUBLIC_URL` | Empty | Public console address used for mail links. It also sets the hostname for passkeys. |
+| `NEOPBX_MAIL_SINK_DIR` | Empty | Write test mail to files in this folder instead of sending it. |
 | `NEOPBX_WEB_UI_DIR` | Empty | Use a web app build on disk in place of the embedded console. |
 | `NEOPBX_STATIC_DIR` | Empty | Use language and theme files on disk in place of the embedded files. |
 

@@ -4,9 +4,11 @@ description: Ändere Standardwerte in der Konsole und schlage die Umgebungsvaria
 order: 3
 ---
 
-Öffne **Einstellungen** und dann **Allgemein**, um Servername, Sprache, Zeitzone und Standardformate zu ändern. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
+Öffne **Einstellungen** und dann **Allgemein**, um Servername, Sprache, Zeitzone, Standardformate und die öffentliche Konsolenadresse zu ändern. Auf derselben Seite stellst du den [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) ein.
 
 Unter [Darstellung](/docs/server/appearance) änderst du das Aussehen der Konsole, unter [Netzwerk](/docs/server/asterisk#change-the-call-network) die Einstellungen für Anrufe. Unter [Anmeldung](/docs/administration/sign-in) findest du Sitzungen, Sperre, zweiten Faktor und den Zugang zur Konsole nach Adresse.
+
+Unter [Single Sign-on und Verzeichnisdienst](/docs/administration/identity) richtest du die Anmeldung über einen Anbieter oder Verzeichnisdienst ein. Richte [Mail](/docs/server/mail) für Passwortlinks und Sicherheitshinweise ein.
 
 ## Woher die Einstellungen kommen {#where-settings-come-from}
 
@@ -39,6 +41,8 @@ Die Tabelle zeigt die Standardwerte des Servers. Für Ein und Aus kannst du `on`
 | `NEOPBX_WS_ALLOWED_ORIGINS` | Leer | Kommagetrennte Origins, die zusätzlich zum Server selbst WebSockets öffnen dürfen. |
 | `NEOPBX_BODY_LIMIT_BYTES` | `1048576` | Größte JSON-Anfrage in Byte. Einzelne Routen können eigene Grenzen setzen. |
 | `NEOPBX_SECRET` | Leer | Servergeheimnis. Standardmäßig liest oder erstellt der Server die Datei secret im Datenverzeichnis. |
+| `NEOPBX_PUBLIC_URL` | Leer | Öffentliche Adresse der Konsole, an die Links in Mails führen. Sie legt auch den Hostnamen für Passkeys fest. |
+| `NEOPBX_MAIL_SINK_DIR` | Leer | Schreibt Testmails in Dateien in diesem Ordner, statt sie zu verschicken. |
 | `NEOPBX_WEB_UI_DIR` | Leer | Verwendet einen Build der Web-App auf der Festplatte anstelle der eingebetteten Konsole. |
 | `NEOPBX_STATIC_DIR` | Leer | Verwendet Sprach- und Designdateien auf der Festplatte anstelle der eingebetteten Dateien. |
 

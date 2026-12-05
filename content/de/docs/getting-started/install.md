@@ -4,7 +4,7 @@ description: Baue NeoPBX aus einem Checkout und installiere es unter Linux mit D
 order: 1
 ---
 
-NeoPBX ist noch nicht veröffentlicht. Probiere mit einem Entwicklungsstand die Konsole aus, verwalte Konten und verbinde den Server mit Asterisk. API und Kommandozeile kannst du ebenfalls nutzen. Verwende den Entwicklungsstand ohne echte Anrufe. Telefonprovisionierung, Web-Telefon und Apps kommen später. Das gilt auch für Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys, E-Mail-Versand, eingebaute Zertifikate und Backups aus der Konsole.
+NeoPBX ist noch nicht veröffentlicht. Probiere mit einem Entwicklungsstand die Konsole aus, verwalte Konten und verbinde den Server mit Asterisk. API und Kommandozeile kannst du ebenfalls nutzen. Verwende den Entwicklungsstand ohne echte Anrufe. Telefonprovisionierung, Web-Telefon und Apps kommen später. Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys und Mailversand sind verfügbar. Zertifikatsverwaltung und Backups in der Konsole kommen später.
 
 ## Linux-Host vorbereiten {#prepare-a-linux-host}
 

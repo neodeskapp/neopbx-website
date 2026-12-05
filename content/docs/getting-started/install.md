@@ -6,7 +6,7 @@ icon: install_desktop
 related: /docs/getting-started/first-sign-in, /docs/development/ports
 ---
 
-NeoPBX has no release yet. Use a development build to try the console, manage accounts and connect the server to Asterisk. You can also use the API and command line. Keep the build off real calls. Phone provisioning, the web caller and the apps are still to come. So are single sign-on, directory sign-in, passkeys, mail delivery, built-in certificates and backups from the console.
+NeoPBX has no release yet. Use a development build to try the console, manage accounts and connect the server to Asterisk. You can also use the API and command line. Keep the build off real calls. Phone provisioning, the web caller and the apps are still to come. Single sign-on, directory sign-in, passkeys and mail are available. Built-in certificate management and backups from the console are still to come.
 
 ## Prepare a Linux host
 

@@ -6,7 +6,7 @@ fold: true
 ---
 
 Diese Referenz beschreibt {{API_OPERATIONS}} Routen auf dem NeoPBX-Server.
-NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern.
+NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Konten, Servereinstellungen und die Verbindung zu Asterisk.
 
 ## Basisadresse {#base-address}
 
@@ -15,7 +15,7 @@ Standardport ist 3376. Auf `http://pbx.example.com:3376` erreichst du die
 Statusprüfung zum Beispiel unter `http://pbx.example.com:3376/api/health`.
 Verwende das Protokoll, den Host und den Port deines Servers. Die meisten Routen
 beginnen mit `/api`. Die Tabellen zeigen die vollständigen Pfade, auch für
-Routen wie `/metrics` außerhalb von `/api`.
+Routen wie `/metrics` außerhalb von `/api`. Mit der [Kommandozeile](/docs/command-line/reference) kannst du viele dieser Routen aufrufen.
 
 ## JSON-Antworten {#json-responses}
 
@@ -70,7 +70,7 @@ das es erstellt hat. Ein eingeschränktes Token nutzt nur die ausgewählten
 Berechtigungen, die dieses Konto noch hat. Berechtigungen gelten in den
 Abteilungen, die sie abdecken. Du kannst beide Arten auf Lesezugriff
 beschränken. Der Server lehnt Schreibanfragen mit einem solchen Token ab.
-Zum Erstellen von Token brauchst du eine Browser-Sitzung.
+Ein Token mit Lesezugriff kann sich selbst widerrufen. Zum [Erstellen von Token](/docs/administration/api-tokens) brauchst du eine Browser-Sitzung.
 
 ## Statuscodes {#status-codes}
 

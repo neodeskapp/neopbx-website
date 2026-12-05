@@ -7,7 +7,7 @@ fold: true
 ---
 
 This reference describes {{API_OPERATIONS}} routes on the NeoPBX server.
-NeoPBX has no release yet, and the API can still change.
+NeoPBX has no release yet. The API can still change. The areas below cover accounts, server settings and the Asterisk connection.
 
 ## Base address
 
@@ -16,6 +16,7 @@ The API uses the same HTTP listener as the web console. The default port is
 `http://pbx.example.com:3376/api/health`. Use the scheme, host and port you
 use for your server. Most routes start with `/api`. The route tables show
 the full paths, including routes such as `/metrics` outside that prefix.
+The [command line](/docs/command-line/reference) can call many of these routes.
 
 ## JSON responses
 
@@ -61,8 +62,7 @@ alone, with no session cookie or CSRF token.
 A full token follows its creator's current permissions. A scoped token only
 has the permissions you selected that its creator still holds. Permissions
 apply in the departments they reach. You can make either kind read-only.
-The server refuses writes made with a read-only token. Creating tokens
-requires a browser session.
+A read-only token can revoke itself. [Creating tokens](/docs/administration/api-tokens) requires a browser session.
 
 ## Status codes
 

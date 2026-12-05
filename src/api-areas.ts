@@ -39,10 +39,18 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	},
 	audit: {
 		en: { title: 'Audit log', description: 'Read and filter the audit log.' },
-		de: { title: 'Audit-Log', description: 'Lies und filtere das Audit-Log.' }
+		de: { title: 'Audit-Log', description: 'Lies und filtere das Prüfprotokoll.' }
 	},
 	me: {
-		en: { title: 'Your account', description: 'Manage your own profile, sign-in details and sessions, or read the server’s account settings.' },
-		de: { title: 'Dein Konto', description: 'Verwalte dein Profil, deine Anmeldedaten und Sitzungen oder lies die Kontoeinstellungen des Servers.' }
+		en: { title: 'Your account', description: 'Manage your profile, password, second factor and sessions, or read sign-in settings.' },
+		de: { title: 'Dein Konto', description: 'Verwalte dein Profil, dein Passwort, deinen zweiten Faktor und deine Sitzungen oder lies die Anmeldeeinstellungen.' }
+	},
+	pbx: {
+		en: { title: 'Asterisk link', description: 'Read the link status, apply the Asterisk configuration or request a restart.' },
+		de: { title: 'Verbindung zu Asterisk', description: 'Prüfe die Verbindung, wende die Asterisk-Konfiguration an oder löse einen Neustart aus.' }
+	},
+	settings: {
+		en: { title: 'Server settings', description: 'Read or change general settings, the network for calls and the console appearance.' },
+		de: { title: 'Servereinstellungen', description: 'Lies oder ändere allgemeine Einstellungen, das Netzwerk für Anrufe und die Darstellung der Konsole.' }
 	}
 };

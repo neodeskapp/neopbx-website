@@ -190,24 +190,28 @@ python -m fontTools.varLib.instancer fonts/FunnelDisplay.ttf wght=700 --static -
 
 ## The API reference
 
-The product will keep a hand-written OpenAPI description in
-`neopbx-server/openapi/openapi.json`. Until it does, there is no
-`content/openapi.json` and no API reference, and nothing fails.
+The product keeps its OpenAPI description in
+`neopbx-server/openapi/openapi.json`. To refresh the website's copy from the
+product's main branch, run these commands from the website checkout. Replace
+`../neopbx` with the path to your product checkout if it is elsewhere.
 
 ```sh
-node openapi-sync.ts ../neopbx
+git -C ../neopbx fetch origin
+node openapi-sync.ts ../neopbx origin/main
 ```
 
-Run it with the folder of a checkout of neodeskapp/neopbx. It copies the file
-to `content/openapi.json`, byte for byte, after checking it is OpenAPI 3.1;
-while the product has no such file it says so and changes nothing. Then add
-the reference's own page, `content/docs/development/api-reference.md` and its
-German copy, with `<!-- api-areas -->` where the list of areas goes and
-`{{API_OPERATIONS}}` for the number of routes. The build makes one page per
-tag under it (`/docs/development/api-reference/<tag>/`), a page of the shared
-schemas and, when the description has `x-left-out`, a page of the routes it
-leaves out. The build stops when `content/openapi.json` exists without that
-page, or the page without the file.
+The script checks that the file is OpenAPI 3.1 and copies it byte for byte to
+`content/openapi.json`. With a Git ref, it reads the file at that ref. Omit
+the ref to copy a file from the product's working tree.
+
+The English and German API reference pages each use `<!-- api-areas -->` for
+the area list and `{{API_OPERATIONS}}` for the route count. The build makes a
+page for each tag in use, a page for the shared schemas and a page for any
+routes listed in `x-left-out`. Add both languages to the area map in
+`src/api-areas.ts` when a tag first gets a route. The build requires the
+OpenAPI file, both pages and a title and description for each area in both
+languages. Run the build and commit the refreshed file with any related
+docs changes.
 
 ## The command reference
 

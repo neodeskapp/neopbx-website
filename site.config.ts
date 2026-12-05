@@ -59,7 +59,7 @@ const config: SiteConfig = {
 		{
 			slug: 'development',
 			label: 'Development',
-			intro: 'For people who work on NeoPBX: the design rules its web console follows, the words of its interface, and the ports it uses.'
+			intro: 'Read the design rules for the web console, find the server ports or look up a route in the API reference.'
 		}
 	]
 };

@@ -114,6 +114,17 @@ const show = (seen: Frame[]) => seen.map((f) => `list scrolled ${f.scroll}, entr
 	await context.close();
 }
 
+// The German reference opens its localized areas in the sidebar.
+{
+	const { context, page } = await open('/de/docs/development/');
+	const api = '/de/docs/development/api-reference/';
+	const y = await click(page, api);
+	const seen = await frames(page);
+	report(seen.length === 1 && seen[0].top === y, 'the German API reference stays at its clicked height', `clicked at ${y}; ${show(seen)}`);
+	report(await page.locator(entry(`${api}departments/`)).textContent().then((text: string) => text.trim() === 'Abteilungen'), 'the German sidebar lists the translated API areas');
+	await context.close();
+}
+
 // With the page scrolled down the header is out of view; on the next page it is back and
 // takes the top of the list's place, so an entry clicked there moves just into view
 {

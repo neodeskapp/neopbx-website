@@ -44,8 +44,23 @@ const config: SiteConfig = {
 	// dist/redirects.txt lists them for the web server's 301s (README.md, Renamed pages).
 	redirects: {},
 	// The docs sections in sidebar order. `intro` is the paragraph on the section's own page.
-	// A section shows once it has pages: command-line gets them from cli-reference.ts.
+	// A section shows once it has pages.
 	sections: [
+		{
+			slug: 'getting-started',
+			label: 'Getting started',
+			intro: 'NeoPBX has no release yet. Run a development build to try the console, account administration and the Asterisk link. Keep it off real calls.'
+		},
+		{
+			slug: 'administration',
+			label: 'Administration',
+			intro: 'Find your way around the console, manage who has access and look up what changed.'
+		},
+		{
+			slug: 'server',
+			label: 'Server operations',
+			intro: 'Configure the server and Asterisk, find where their data lives and update a Docker install.'
+		},
 		{
 			slug: 'project',
 			label: 'The project',
@@ -54,7 +69,7 @@ const config: SiteConfig = {
 		{
 			slug: 'command-line',
 			label: 'Command line',
-			intro: 'The neopbx command line: the reference of every command, made from the command table the command line runs on.'
+			intro: 'Set up the neopbx command line and look up commands, flags and API routes.'
 		},
 		{
 			slug: 'development',

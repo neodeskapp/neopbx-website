@@ -161,9 +161,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Home',
 		docsTitle: '{name} documentation',
 		pageTitle: '{title} - {name} docs',
-		docsLead: 'NeoPBX is being built, and its documentation grows with it: each feature gets its page when it is built. For now these pages describe the project and the rules the work follows.',
+		docsLead: 'Try a development build, set up the console and manage access. Find server settings, command examples and API routes below.',
 		writtenFor: 'Written for version {version}.',
-		docsDescription: 'The NeoPBX documentation: the project, its licence, and the design rules and ports for people who work on it. It grows with the product.',
+		docsDescription: 'Install a NeoPBX development build and find guides for the console, accounts, server settings, command line and API.',
 		notFound: 'Page not found',
 		notFoundTitle: 'The part you wanted is missing',
 		notFoundLead: 'Page not found (404). The link may be mistyped, or the page has moved.',
@@ -234,9 +234,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Startseite',
 		docsTitle: '{name}-Dokumentation',
 		pageTitle: '{title} - {name}-Doku',
-		docsLead: 'NeoPBX entsteht gerade, und seine Dokumentation wächst mit: Jede Funktion bekommt ihre Seite, sobald sie gebaut ist. Bis dahin beschreiben diese Seiten das Projekt und die Regeln, nach denen gearbeitet wird.',
+		docsLead: 'Probiere einen Entwicklungsstand aus, richte die Konsole ein und verwalte den Zugang. Unten findest du Servereinstellungen, Befehle und API-Routen.',
 		writtenFor: 'Geschrieben für Version {version}.',
-		docsDescription: 'Die Dokumentation von NeoPBX: das Projekt, seine Lizenz sowie Designregeln und Ports für alle, die daran arbeiten. Sie wächst mit dem Produkt.',
+		docsDescription: 'Installiere einen NeoPBX-Entwicklungsstand und finde Anleitungen zu Konsole, Konten, Servereinstellungen, Kommandozeile und API.',
 		notFound: 'Seite nicht gefunden',
 		notFoundTitle: 'Der Teil, den du suchst, fehlt',
 		notFoundLead: 'Seite nicht gefunden (404). Vielleicht ist der Link falsch geschrieben, oder die Seite ist umgezogen.',
@@ -276,13 +276,25 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		source: 'Quelle',
 		lastUpdated: 'Zuletzt geändert',
 		sections: {
+			'getting-started': {
+				label: 'Erste Schritte',
+				intro: 'NeoPBX ist noch nicht veröffentlicht. Teste Konsole, Kontoverwaltung und Asterisk-Verbindung mit einem Entwicklungsstand ohne echte Anrufe.'
+			},
+			administration: {
+				label: 'Verwaltung',
+				intro: 'Finde dich in der Konsole zurecht, verwalte den Zugang und prüfe, was sich geändert hat.'
+			},
+			server: {
+				label: 'Serverbetrieb',
+				intro: 'Richte Server und Asterisk ein, finde ihre Daten und aktualisiere eine Docker-Installation.'
+			},
 			project: {
 				label: 'Das Projekt',
 				intro: 'Was NeoPBX ist und wo es steht: die Lizenz, wie es mit NeoDesk und mit Asterisk zusammenhängt und wie du die Arbeit verfolgst.'
 			},
 			'command-line': {
 				label: 'Kommandozeile',
-				intro: 'Die Kommandozeile neopbx: die Referenz aller Befehle, erzeugt aus der Befehlstabelle, mit der die Kommandozeile arbeitet.'
+				intro: 'Richte die Kommandozeile neopbx ein und schlage Befehle, Flags und API-Routen nach.'
 			},
 			development: {
 				label: 'Entwicklung',

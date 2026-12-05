@@ -1,0 +1,72 @@
+---
+title: Einen Entwicklungsstand installieren
+description: Baue NeoPBX aus einem Checkout und installiere es unter Linux mit Docker Compose.
+order: 1
+---
+
+NeoPBX ist noch nicht veröffentlicht. Probiere mit einem Entwicklungsstand die Konsole aus, verwalte Konten und verbinde den Server mit Asterisk. API und Kommandozeile kannst du ebenfalls nutzen. Verwende den Entwicklungsstand ohne echte Anrufe. Telefonprovisionierung, Web-Telefon und Apps kommen später. Das gilt auch für Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys, E-Mail-Versand, eingebaute Zertifikate und Backups aus der Konsole.
+
+## Linux-Host vorbereiten {#prepare-a-linux-host}
+
+Verwende Debian 12 oder 13 oder Ubuntu 22.04 oder 24.04 auf amd64 oder arm64. Beide Container nutzen das Netz des Hosts. Halte die [Ports von NeoPBX](/docs/development/ports) für die Installation frei.
+
+Baue die Images auf einem Rechner mit Docker. Der Zielhost braucht Docker Engine ab 25, das Compose-Plugin ab 2.24 und curl. Das Installationsskript bietet an, fehlende Programme zu installieren. Du kannst die Images auf einem anderen Linux-Rechner mit gleicher Architektur bauen und die Image-Archive und den Ordner install aus dem Checkout auf den Zielhost kopieren.
+
+## Images bauen und speichern {#build-and-save-the-images}
+
+Klone das Produkt-Repository und wechsle in den Checkout.
+
+```bash
+git clone https://github.com/neodeskapp/neopbx.git
+```
+
+```bash
+cd neopbx
+```
+
+Baue das Server-Image mit dem Tag aus dem Checkout.
+
+```bash
+docker build -f docker/Dockerfile -t "ghcr.io/neodeskapp/neopbx:$(cat VERSION)" .
+```
+
+Hole in derselben Shell das passende Asterisk-Image. Das Skript nutzt eine lokale Kopie, lädt das Image herunter oder baut es aus dem Quellcode.
+
+```bash
+asterisk=$(docker/asterisk/get.sh)
+```
+
+Lege den Zielordner an und speichere beide Images.
+
+```bash
+mkdir -p images
+```
+
+```bash
+docker save -o images/server.tar "ghcr.io/neodeskapp/neopbx:$(cat VERSION)"
+```
+
+```bash
+docker save -o images/asterisk.tar "$asterisk"
+```
+
+## NeoPBX starten {#start-neopbx}
+
+Starte das Installationsskript aus dem Checkout oder aus dem Verzeichnis mit den kopierten Ordnern install und images.
+
+```bash
+sudo install/install.sh --images-from images
+```
+
+Das Skript prüft den Host, lädt die Images und startet beide Container. Es legt die Compose-Datei, die Einstellungen und das Verwaltungsskript standardmäßig in `/opt/neopbx` ab. Es zeigt die Adresse der Konsole und den Pfad zur Datei mit dem ersten Passwort des Inhabers. Weiter geht es mit der [ersten Anmeldung](/docs/getting-started/first-sign-in).
+
+## HTTPS für die Konsole einrichten {#put-https-in-front-of-the-console}
+
+Setze einen Reverse Proxy mit HTTPS vor die Konsole, bevor sich jemand über das Netz anmeldet. Der Server selbst lauscht auf HTTP. Läuft der Proxy auf demselben Host, setze diese Werte in `/opt/neopbx/.env`.
+
+```ini
+NEOPBX_HOST=127.0.0.1
+NEOPBX_TRUST_PROXY=loopback
+```
+
+Leite Anfragen an `http://127.0.0.1:3376` weiter und reiche WebSocket-Upgrades durch. Beschränke den direkten Zugriff auf den Konsolenport auf dein Testnetz. Übernimm die Änderungen mit dem [Verwaltungsskript](/docs/server/docker-maintenance#apply-settings-and-updates).

@@ -4,9 +4,8 @@ description: Wo NeoPBX steht, wo der Code und jede Änderung daran liegen, wie d
 order: 3
 ---
 
-NeoPBX entsteht öffentlich. Es gibt noch kein Release, nichts zu installieren
-und keinen Termin für das erste Release. Der Code im Repository ist in Arbeit
-und nicht für echte Anrufe gedacht.
+NeoPBX entsteht öffentlich. Bis zur ersten Veröffentlichung kannst du einen
+[Entwicklungsstand installieren](/docs/getting-started/install). Verwende ihn ohne echte Anrufe.
 
 ## Wo die Arbeit passiert {#where-the-work-happens}
 
@@ -31,8 +30,7 @@ Leg ein Issue in
 Schreib, was du getan hast, was du erwartet hast und was passiert ist, und
 lass Passwörter, Schlüssel und Adressen weg.
 
-## Wie die Doku wächst {#how-the-docs-grow}
+## Dokumentation zum Entwicklungsstand {#how-the-docs-grow}
 
-Jede Funktion bekommt ihre Doku-Seite auf Englisch und Deutsch, sobald sie
-gebaut ist, mit Screenshots von einem echten Server. Bis dahin hat die Doku die
-Seiten über das Projekt und den [Bereich Entwicklung](/docs/development).
+Die [Dokumentation](/docs/) führt von der Installation über die Kontoverwaltung
+bis zu den Servereinstellungen.

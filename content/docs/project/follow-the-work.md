@@ -6,9 +6,8 @@ related: /docs/project/neodesk-and-asterisk
 icon: history
 ---
 
-NeoPBX is being built in the open. There is no release yet, nothing to
-install, and no date for the first release. The code in the repository is
-work in progress and is not meant for real calls.
+NeoPBX is being built in the open. While it has no release, you can [install a
+development build](/docs/getting-started/install). Keep it off real calls.
 
 ## Where the work happens
 
@@ -33,8 +32,7 @@ Open an issue in
 what you did, what you expected and what happened, and leave out passwords,
 keys and addresses.
 
-## How the docs grow
+## Documentation for the development build {#how-the-docs-grow}
 
-Each feature gets its docs page in English and German when it is built, with
-screenshots from a real server. Until then, the docs have the pages about the
-project and the [development section](/docs/development).
+The [documentation](/docs/) covers installation, account administration and
+server settings.

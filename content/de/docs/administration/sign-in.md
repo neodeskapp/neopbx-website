@@ -5,7 +5,7 @@ description: Lege Regeln für Passwort und zweiten Faktor fest, verwalte Sitzung
 order: 5
 ---
 
-Melde dich mit Benutzernamen und Passwort deines NeoPBX-Kontos an. Die Regeln für den Server findest du unter **Einstellungen** im Reiter **Anmeldung**. Bei einer Änderung kann die Konsole erneut nach deinem Passwort und zweiten Faktor fragen.
+Melde dich mit Benutzernamen und Passwort, einem [Passkey](/docs/administration/passkeys) oder deinem [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) an. Die Optionen hängen von den Servereinstellungen ab. Die Regeln für den Server findest du unter **Einstellungen** im Reiter **Anmeldung**. Bei einer Änderung kann die Konsole erneut nach deinem Passwort und zweiten Faktor fragen.
 
 ![Die Einstellungen für Sitzungen, Sperre, zweiten Faktor und Netzzugriff bei der Anmeldung](shot:sign-in-settings)
 
@@ -13,7 +13,7 @@ Melde dich mit Benutzernamen und Passwort deines NeoPBX-Kontos an. Die Regeln f�
 
 Verwende 8 bis 128 Zeichen. Browser und Server zählen Zeichen gleich. Ein Emoji wie 😀 zählt zum Beispiel doppelt. NeoPBX prüft nur die Länge.
 
-Um dein Passwort zu ändern, öffne **Dein Konto** und gehe zu **Passwort**. Gib das aktuelle Passwort und zweimal das neue ein. Wähle **Passwort ändern**. Deine anderen Sitzungen enden.
+Um dein Passwort zu ändern, öffne **Dein Konto** und gehe zu **Passwort**. Gib das aktuelle Passwort und zweimal das neue ein. Wähle **Passwort ändern**. Deine anderen Sitzungen enden. Wenn du dein lokales Passwort vergisst und der [Mailversand eingerichtet ist](/docs/server/mail#password-links-and-notices), nutze **Passwort vergessen?**.
 
 ## Zweiter Faktor {#second-factor}
 
@@ -21,7 +21,7 @@ Gehe in **Dein Konto** zu **Zweiter Faktor** und wähle **Einrichten**. Scanne d
 
 Gib bei der Anmeldung einen Code aus der App oder einen Wiederherstellungscode ein. Dafür hast du fünf Minuten und bis zu fünf Versuche. Jeder Code funktioniert einmal. Hast du sowohl die App als auch die Wiederherstellungscodes verloren, bitte einen Administrator, der dein Konto verwalten darf, den Faktor zu entfernen.
 
-Schalte unter **Einstellungen** und **Anmeldung** die Option **Zweiten Faktor verlangen** ein, um den zweiten Faktor zur Pflicht zu machen. Konten ohne Faktor müssen bei der nächsten Anmeldung einen einrichten.
+Schalte unter **Einstellungen** und **Anmeldung** die Option **Zweiten Faktor verlangen** ein, um den zweiten Faktor zur Pflicht zu machen. Lokale Konten und LDAP-Konten ohne Faktor müssen bei der nächsten Anmeldung einen einrichten. Ein Passkey zählt als zweiter Faktor. Für OpenID-Connect-Konten gelten die Regeln ihres Anbieters.
 
 ## Sperre {#lockout}
 

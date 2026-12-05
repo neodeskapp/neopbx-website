@@ -7,7 +7,7 @@ icon: lock
 related: /docs/administration/console, /docs/administration/audit-log
 ---
 
-Sign in with the username and password for your NeoPBX account. To set rules for the server, open **Settings**, then **Sign-in**. For a change there, the console can ask you to prove your password and second factor again.
+Sign in with your NeoPBX username and password, a [passkey](/docs/administration/passkeys) or your [identity provider or directory](/docs/administration/identity). The options depend on the server settings. To set rules for the server, open **Settings**, then **Sign-in**. For a change there, the console can ask you to prove your password and second factor again.
 
 ![The session, lockout, second-factor and network settings for sign-in](shot:sign-in-settings)
 
@@ -15,7 +15,7 @@ Sign in with the username and password for your NeoPBX account. To set rules for
 
 Use 8 to 128 characters. The browser and server count characters the same way, so an emoji such as 😀 counts as two. NeoPBX only checks the length.
 
-To change your password, open **Your account** and go to **Password**. Enter the current password and the new one twice, then select **Change password**. Your other sessions end.
+To change your password, open **Your account** and go to **Password**. Enter the current password and the new one twice, then select **Change password**. Your other sessions end. If you forget your local password, use **Forgot your password?** when [mail is set up](/docs/server/mail#password-links-and-notices).
 
 ## Second factor
 
@@ -23,7 +23,7 @@ In **Your account**, find **Second factor** and select **Set up**. Scan the QR c
 
 At sign-in, enter a code from the app or use a recovery code. A sign-in challenge lasts five minutes and accepts up to five attempts. A code can only be used once. If you have lost both the app and the recovery codes, ask an administrator who can manage your account to remove the factor.
 
-Under **Settings**, then **Sign-in**, turn on **Require a second factor** to require enrolment. Accounts without a factor have to set one up when they next sign in.
+Under **Settings**, then **Sign-in**, turn on **Require a second factor** to require enrolment. Local and LDAP accounts without a factor have to set one up when they next sign in. A passkey counts as a second factor. Accounts that use OpenID Connect follow their provider’s second-factor rules.
 
 ## Lockout
 

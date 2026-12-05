@@ -20,4 +20,4 @@ Die Seitenleiste gruppiert Seiten nach Aufgaben. Sie zeigt die Seiten, die dein 
 
 Wähle im Kontomenü **Dein Konto**. Unter **Profil** änderst du deinen Namen und deine E-Mail-Adresse. Unter **Sprache und Formate** stellst du die Sprache der Konsole ein und bestimmst, wie Datum, Zahlen und Uhrzeit angezeigt werden, einschließlich der Zeitzone.
 
-Auf derselben Seite kannst du dein [Passwort](/docs/administration/sign-in#passwords) ändern, einen [zweiten Faktor](/docs/administration/sign-in#second-factor) einrichten und deine [Sitzungen](/docs/administration/sign-in#sessions) ansehen oder beenden.
+Auf derselben Seite kannst du dein [Passwort](/docs/administration/sign-in#passwords) ändern, einen [zweiten Faktor](/docs/administration/sign-in#second-factor) einrichten, [Passkeys](/docs/administration/passkeys) verwalten und deine [Sitzungen](/docs/administration/sign-in#sessions) ansehen oder beenden.

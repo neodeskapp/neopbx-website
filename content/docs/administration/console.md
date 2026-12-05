@@ -22,4 +22,4 @@ Open the account menu at the top right. Under **Language**, choose the language 
 
 Select **Your account** from the account menu. Under **Profile** you can change your own name and email address. Under **Language and formats** you can choose the console language and how you see dates, numbers and times, including the time zone.
 
-The same page lets you change your [password](/docs/administration/sign-in#passwords), set up a [second factor](/docs/administration/sign-in#second-factor) and see or end your [sessions](/docs/administration/sign-in#sessions).
+The same page lets you change your [password](/docs/administration/sign-in#passwords), set up a [second factor](/docs/administration/sign-in#second-factor), manage [passkeys](/docs/administration/passkeys) and see or end your [sessions](/docs/administration/sign-in#sessions).

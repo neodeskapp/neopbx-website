@@ -1,0 +1,37 @@
+---
+title: Single Sign-on und Anmeldung per Verzeichnisdienst
+description: Verbinde einen OpenID-Connect-Anbieter oder einen LDAP-Verzeichnisdienst und vergib Konten und Rollen anhand von Gruppen.
+order: 8
+seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
+---
+
+Öffne **Einstellungen**. Unter **Single Sign-on** verbindest du einen OpenID-Connect-Anbieter. Unter **Verzeichnisdienst** richtest du einen LDAP-Verzeichnisdienst oder Active Directory ein. Du brauchst die Berechtigung, Integrationen zu ändern. Lokale Konten verwenden weiterhin ihr NeoPBX-Passwort.
+
+## OpenID-Connect-Anbieter verbinden {#connect-an-openid-connect-provider}
+
+1. Wähle unter **Single Sign-on** die Schaltfläche **Anbieter hinzufügen**. Kopiere die **Redirect-URI** aus dem Formular. Trage sie beim Identitätsanbieter ein. Verwende dabei die Konsolenadresse, die die Benutzer tatsächlich öffnen.
+2. Gib den Namen für die Anmeldeschaltfläche, **Issuer-URL** und **Client-ID** ein. Gib auch das **Client-Secret** ein, falls der Anbieter eines liefert. NeoPBX nutzt standardmäßig das Discovery-Dokument des Issuers. Wenn du unter **Erweitert** einen Endpunkt einträgst, hat dieser Vorrang vor dem Wert aus dem Discovery-Dokument.
+3. Wähle **Discovery testen**, um zu prüfen, ob der Server den Issuer erreicht und seine Signaturschlüssel lesen kann. Liegt der Anbieter in einem privaten Netz, füge unter **Erlaubte private Netze** seine Adresse oder seinen CIDR-Bereich hinzu.
+4. Lege fest, wie NeoPBX [Konten und Rollen](#accounts-and-roles) behandelt. Aktiviere **Auf der Anmeldeseite zeigen** und speichere. Teste den ganzen Ablauf über die Schaltfläche des Anbieters auf der Anmeldeseite.
+
+![Die Einstellungen für Single Sign-on mit dem Beispielanbieter Fernhill Login](shot:single-sign-on)
+
+Du kannst mehrere Anbieter verbinden. Jeder aktive Anbieter hat seine eigene Schaltfläche. Aktiviere **Auch beim Anbieter abmelden**, wenn die Abmeldung dort weitergehen soll und der Anbieter das unterstützt. Solange Konten mit einem Anbieter verknüpft sind, kannst du ihn nicht entfernen.
+
+## LDAP-Verzeichnisdienst verbinden {#connect-an-ldap-directory}
+
+1. Gib unter **Verzeichnisdienst** den **Host**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Stammt das Zertifikat von einer privaten Zertifizierungsstelle, füge ihr PEM-Zertifikat unter **CA-Zertifikat** ein. Liegt der Server in einem privaten Netz, füge seine Adresse oder den Bereich unter **Erlaubte private Netze** hinzu.
+2. Setze unter **Suche** die **Basis-DN** und den **Benutzerfilter** so, dass ein Benutzername genau einen Eintrag findet. `{username}` steht für den eingegebenen Namen. Wenn das Verzeichnis für die Suche eine Anmeldung verlangt, setze **DN des Dienstkontos** und **Passwort des Dienstkontos**. Lässt sich die DN des Benutzers direkt aus dem Benutzernamen ableiten, kannst du eine **DN für direkte Bindung** angeben.
+3. Wähle **Verbindung testen**. Fülle **Gesuchter Benutzername** aus, wenn du auch prüfen willst, ob die Suche die Person und ihre Gruppen findet. Lege Standardrolle und Standardabteilung fest. Aktiviere dann **Mit dem Verzeichnisdienst anmelden** und speichere.
+
+![Die Verbindungseinstellungen des Beispielverzeichnisses von Fernhill IT](shot:directory)
+
+Benutzer geben ihren Benutzernamen und ihr Passwort aus dem Verzeichnisdienst im normalen Anmeldeformular ein. Sperren und Authenticator-Codes von NeoPBX gelten wie bei der lokalen Anmeldung. Wer über die Schaltfläche eines Anbieters einsteigt, folgt dessen Regeln zum zweiten Faktor. Wenn eine Änderung eine erneute Bestätigung verlangt, kann sich ein Anbieterkonto erneut beim Anbieter anmelden.
+
+## Konten und Rollen {#accounts-and-roles}
+
+Schalte **Konten bei der Anmeldung anlegen** ein, wenn NeoPBX neue Konten aus dem Anbieter oder Verzeichnisdienst anlegen soll. Ein vorhandenes Konto mit demselben Benutzernamen behält seine eigene Anmeldemethode. Mit **Konten über die E-Mail-Adresse verknüpfen** kannst du lokale Konten zu einem OpenID-Connect-Anbieter umziehen. Eine bestätigte Adresse muss dazu zu genau einem lokalen Konto passen. Dessen lokales Passwort endet. Konten mit Systemrollen sind ausgenommen.
+
+Lege Standardabteilung und Standardrolle für Personen fest, auf deren Gruppen keine Regel passt. Wähle in der **Gruppenzuordnung** die Gruppe und die Rolle, die sie vergibt. Abteilungsrollen brauchen auch eine Abteilung. Regeln für Anbieter verwenden die Gruppennamen aus dem eingestellten **Gruppen-Claim**. LDAP-Regeln können mit Gruppenname, CN oder voller DN abgleichen.
+
+Sind Gruppenregeln eingerichtet, berechnet NeoPBX diese Rollen bei jeder Anmeldung neu und entfernt Mitgliedschaften, die nicht mehr passen. Pro Abteilung gilt die höchste passende Rolle. Im [Mehrfirmenbetrieb](/docs/administration/departments#multi-company-mode) bleibt eine Abteilung. Der Inhaber kann Regeln für Systemrollen einrichten. Die Rolle Inhaber selbst wird nie über eine Gruppe vergeben.

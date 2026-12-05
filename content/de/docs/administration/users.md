@@ -12,7 +12,9 @@ order: 2
 
 Wähle **Konto hinzufügen**. Gib einen Benutzernamen ein und wähle Abteilung und Rolle. Wähle unter **Erste Anmeldung** entweder **Passwortlink erstellen** oder **Passwort jetzt setzen**.
 
-Ein Passwortlink funktioniert einmal und läuft nach 72 Stunden ab. Kopiere ihn, wenn die Konsole ihn anzeigt, und gib ihn der Person selbst weiter. Sie öffnet ihn und vergibt ein Passwort. Ist der Link abgelaufen, öffne das Menü des Kontos und wähle **Passwortlink…**, um einen neuen zu erstellen.
+Ein Passwortlink funktioniert einmal und läuft nach 72 Stunden ab. Wenn der [Mailversand eingerichtet ist](/docs/server/mail) und das Konto eine E-Mail-Adresse hat, kann NeoPBX den Link verschicken. Du kannst ihn auch kopieren, wenn die Konsole ihn anzeigt, und ihn selbst weitergeben. Sie öffnet ihn und vergibt ein Passwort. Ist der Link abgelaufen, öffne das Menü des Kontos und wähle **Passwortlink…**, um einen neuen zu erstellen.
+
+Bei Konten, die sich über einen [Identitätsanbieter oder Verzeichnisdienst](/docs/administration/identity) anmelden, siehst du die Methode in den Kontodetails unter **Meldet sich an mit**. Ändere das Passwort beim Anbieter oder im Verzeichnisdienst.
 
 ## Zugriff ändern {#change-access}
 

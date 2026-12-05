@@ -14,7 +14,9 @@ Open **People**, then **Users**. Search by name, username or email, or filter by
 
 Select **Add account**. Enter a username and choose the department and role. Under **First sign-in**, choose **Make a password link** or **Set a password now**.
 
-A password link works once and expires after 72 hours. Copy it when the console shows it and pass it to the person yourself. They open it and choose a password. If the link expires, open the account's menu and choose **Password link…** to make a new one.
+A password link works once and expires after 72 hours. If [mail is set up](/docs/server/mail) and the account has an email address, NeoPBX can send the link. You can also copy it when the console shows it and pass it to the person yourself. They open it and choose a password. If the link expires, open the account's menu and choose **Password link…** to make a new one.
+
+For accounts that sign in through an [identity provider or directory](/docs/administration/identity), see **Signs in with** in the account details. Change their passwords at the provider or in the directory.
 
 ## Change access
 

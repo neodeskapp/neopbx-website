@@ -1,11 +1,11 @@
-// Where each page is served. The site has two hosts: the www host (neode.sk) with the
-// home page and everything that is not docs, and the docs host (docs.neode.sk) with the
+// Where each page is served. The site has two hosts: the www host (neopbx.org) with the
+// home page and everything that is not docs, and the docs host (docs.neopbx.org) with the
 // docs, without /docs in the path. The beta keeps the docs under /docs on its own host,
 // so it needs no second certificate; DOCS_URL, or config.docsUrl on production, says
 // which.
 //
 // Inside the build every page keeps its logical address, the one it had when the docs
-// lived under /docs: /docs/getting-started/docker/ and /de/docs/getting-started/docker/.
+// lived under /docs: /docs/project/license/ and /de/docs/project/license/.
 // `url` turns such an address into the one a visitor uses, and the logical address is
 // also what the old links name, so the web server's redirects follow the same rule.
 //
@@ -21,9 +21,9 @@ const prefixes = LOCALES.filter((l) => l.prefix).map((l) => l.prefix.slice(1));
 const LOGICAL_DOCS = new RegExp(`^(/(?:${prefixes.join('|')}))?/docs(/.*)?$`);
 
 export interface Urls {
-	/** The www host, without a trailing slash: https://neode.sk */
+	/** The www host, without a trailing slash: https://neopbx.org */
 	www: string;
-	/** Where the docs index is, without a trailing slash: https://docs.neode.sk, or https://beta.neode.sk/docs */
+	/** Where the docs index is, without a trailing slash: https://docs.neopbx.org, or https://beta.neopbx.org/docs */
 	docs: string;
 	/** Whether the docs have a host of their own */
 	separate: boolean;
@@ -31,7 +31,7 @@ export interface Urls {
 	url: (logical: string) => string;
 	/** The file in dist/ for a logical address's file: de/docs/a/index.html is docs/de/a/index.html */
 	distOf: (rel: string) => string;
-	/** The address a file of dist/ is served at: docs/de/a/index.html is https://docs.neode.sk/de/a/ */
+	/** The address a file of dist/ is served at: docs/de/a/index.html is https://docs.neopbx.org/de/a/ */
 	urlOfFile: (rel: string) => string;
 	/** The file of dist/ an address is served from, or null when it is outside the site */
 	fileOfUrl: (url: string) => string | null;

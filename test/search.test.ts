@@ -9,7 +9,7 @@ const { create } = (globalThis as unknown as { SiteSearch: { create(data: unknow
 
 // [title, section, address, description, the page's other words]
 const pages = [
-	['Ports and firewall', 0, 'operations/ports/', 'The ports NeoPBX uses and what to open in the firewall.', 'tcp udp 21116 21117'],
+	['Ports and firewall', 0, 'operations/ports/', 'The ports NeoPBX uses and what to open in the firewall.', 'tcp udp 5060 5061'],
 	['Remote support', 0, 'use-cases/support/', 'Help people over a remote session, with reports for each one.', 'customers technician'],
 	['Updating', 0, 'operations/updating/', 'Update a Docker, Linux or Windows install and roll back.', 'channel release'],
 	['Layout and dialogs', 1, 'development/layout/', 'How pages and dialogs are laid out.', 'grid spacing'],

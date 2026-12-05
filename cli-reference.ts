@@ -183,7 +183,7 @@ d.groups.forEach((g, i) => {
 		`docs/${REF}/routes-left-out.md`,
 		frontMatter({
 			title: 'Routes without a command',
-			description: 'The console routes the command line leaves out, by reason: routes for devices and clients, pages of the console, signing in and old addresses.',
+			description: 'The API routes the command line leaves out, and the reason for each.',
 			order: 100,
 			quoted: true,
 			icon: 'alt_route'
@@ -193,7 +193,7 @@ d.groups.forEach((g, i) => {
 		`de/docs/${REF}/routes-left-out.md`,
 		frontMatter({
 			title: 'Routen ohne Befehl',
-			description: 'Die Routen der Konsole, die die Kommandozeile auslässt, nach dem Grund: für Geräte und Clients, Seiten der Konsole, Anmeldung und alte Adressen.',
+			description: 'Die Routen der API, die die Kommandozeile auslässt, und der Grund für jede.',
 			order: 100,
 			quoted: true
 		}) + `Die Gründe stehen hier auf Englisch, wie der Generator der Kommandozeile sie schreibt.\n\n${body}`

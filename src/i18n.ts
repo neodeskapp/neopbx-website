@@ -286,7 +286,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 			},
 			development: {
 				label: 'Entwicklung',
-				intro: 'Für alle, die an NeoPBX arbeiten: die Designregeln der Web-Konsole, die Wörter der Oberfläche und die Ports, die NeoPBX nutzt.'
+				intro: 'Lies die Designregeln der Web-Konsole, finde die Ports des Servers oder schlage eine Route in der API-Referenz nach.'
 			}
 		}
 	}

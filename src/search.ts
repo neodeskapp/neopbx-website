@@ -60,6 +60,7 @@ export interface SearchIndex {
 // A table row whose first cell is a setting: an environment variable or a command-line option
 const SETTING = /^\|\s*`(--[a-z][\w-]*|[A-Z][A-Z0-9]*_[A-Z0-9_]+|[A-Z]{3,}[A-Z0-9]*)(?:[ =][^`]*)?`\s*\|(.*?)\|?\s*$/;
 const FLAG_ROW = /^\|\s*`(--[a-z][\w-]*)[^`]*`\s*\|/;
+const isCommandReference = (page: Page) => page.section === 'command-line' && page.quoted;
 const excerpt = (text: string, max = 160) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max) > 80 ? text.lastIndexOf(' ', max) : max)}…`);
 
 /**
@@ -77,7 +78,7 @@ export function buildIndex(pages: Page[], sectionLabels: string[], sectionOf: (p
 		const headings = page.headings.filter((h) => h.level === 2 || h.level === 3);
 		headings.forEach((h, i) => {
 			const body = lines.slice(h.line + 1, headings[i + 1]?.line ?? lines.length);
-			if (page.quoted && h.level === 2 && h.text.startsWith('neopbx ')) {
+			if (isCommandReference(page) && h.level === 2 && h.text.startsWith('neopbx ')) {
 				// A command: its one-line description, and the names of its own flags
 				const first = body.findIndex((l) => l.trim() !== '');
 				const end = body.findIndex((l, j) => j > first && l.trim() === '');
@@ -123,12 +124,13 @@ export function checkIndex(index: SearchIndex, pages: Page[], address: (p: Page)
 	for (const page of pages) if (!addresses.has(address(page))) problems.push(`${where}: the page ${page.slug} is not in the search index`);
 	const commands = new Set(index.e.filter((e) => e[1] === KIND.command).map((e) => `${index.p[e[0]][2]}#${e[3] || slug(e[2])}`));
 	let count = 0;
-	for (const page of pages.filter((p) => p.quoted)) {
+	const reference = pages.filter(isCommandReference);
+	for (const page of reference) {
 		for (const h of page.headings.filter((x) => x.level === 2 && x.text.startsWith('neopbx '))) {
 			count++;
 			if (!commands.has(`${address(page)}#${h.id}`)) problems.push(`${where}: the command "${h.text}" is not in the search index`);
 		}
 	}
-	if (pages.some((p) => p.quoted) && count === 0) problems.push(`${where}: no command found in the command reference`);
+	if (reference.length && count === 0) problems.push(`${where}: no command found in the command reference`);
 	return problems;
 }

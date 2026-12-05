@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/search-rank.js';
+import { buildIndex, checkIndex, KIND } from '../src/search.ts';
+import type { Page } from '../src/types.ts';
 
 interface Result { it: { label: string; href: string; kind: number }; marks: string[] }
 const { create } = (globalThis as unknown as { SiteSearch: { create(data: unknown, base: string): { search(q: string): Result[] } } }).SiteSearch;
@@ -120,4 +122,33 @@ test('the words that matched are given for marking, as they are in the text', ()
 test('a query of only short or filler words still searches', () => {
 	assert.equal(top('how'), 'Layout and dialogs');
 	assert.deepEqual(labels('   '), []);
+});
+
+test('quoted API pages are indexed without requiring a command reference', () => {
+	const api: Page = {
+		file: 'content/openapi.json',
+		rel: 'content/openapi.json',
+		locale: 'en',
+		slug: 'development/api-reference/system',
+		section: 'development',
+		title: 'Server',
+		description: 'Check the server.',
+		order: 1,
+		body: '## GET /api/health\n\nCheck the server.',
+		updated: '2026-12-05',
+		bodyLine: 1,
+		headings: [{ level: 2, id: 'get-api-health', aliases: [], text: 'GET /api/health', line: 0 }],
+		links: [],
+		html: '',
+		quoted: true,
+		generated: true
+	};
+	const address = (page: Page) => page.slug + '/';
+	const apiIndex = buildIndex([api], ['Development'], () => 0, address);
+	assert.deepEqual(checkIndex(apiIndex, [api], address, 'search.json'), []);
+	assert.deepEqual(apiIndex.e.map((e) => [e[1], e[2]]), [[KIND.heading, 'GET /api/health']]);
+
+	const cli: Page = { ...api, slug: 'command-line/reference', section: 'command-line', headings: [] };
+	const cliIndex = buildIndex([api, cli], ['Development', 'Command line'], (page) => page === api ? 0 : 1, address);
+	assert.deepEqual(checkIndex(cliIndex, [api, cli], address, 'search.json'), ['search.json: no command found in the command reference']);
 });

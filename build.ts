@@ -315,8 +315,7 @@ const OPENAPI = at('content/openapi.json');
 
 /**
  * The API reference's pages, made from content/openapi.json under the hand-written
- * development/api-reference.md, whose <!-- api-areas --> becomes the list of them. Until
- * the product has an OpenAPI description there is neither, and nothing is made.
+ * development/api-reference.md, whose <!-- api-areas --> becomes the list of them.
  */
 function addApiReference(pages: Page[], locale: Locale) {
 	const index = pages.find((p) => p.slug === API_REFERENCE);
@@ -325,7 +324,7 @@ function addApiReference(pages: Page[], locale: Locale) {
 		return;
 	}
 	if (!fs.existsSync(OPENAPI)) {
-		problems.push(`${index.rel}: content/openapi.json is missing; copy it with node openapi-sync.ts <neopbx-checkout>`);
+		problems.push(`${index.rel}: content/openapi.json is missing; copy it with node openapi-sync.ts <neopbx-checkout> origin/main`);
 		return;
 	}
 	let spec: OpenAPI;
@@ -336,7 +335,8 @@ function addApiReference(pages: Page[], locale: Locale) {
 		return;
 	}
 	if (!spec.openapi?.startsWith('3.1')) problems.push(`content/openapi.json: OpenAPI ${spec.openapi}, the reference reads 3.1`);
-	const { pages: made, areas } = apiReference(spec, locale.code, () => undefined);
+	const { pages: made, areas, problems: apiProblems } = apiReference(spec, locale.code, () => undefined);
+	problems.push(...apiProblems.map((p) => `content/openapi.json: ${p}`));
 	if (!index.body.includes('<!-- api-areas -->')) problems.push(`${index.rel}: no <!-- api-areas --> for the list of the reference's pages`);
 	const n = apiCounts(spec);
 	index.body = index.body

@@ -149,7 +149,7 @@ async function openSearch(page: Page, query: string) {
 const CHECKS: Record<string, () => Promise<void>> = {
 	/* ---- axe on sample pages ---- */
 	async 'axe sample pages'() {
-		const pages = ['/', '/de/', '/docs/', DOC, '/de/docs/development/design/accessibility/', '/docs/development/design/components/', '/docs/development/design/tokens/', '/docs/development/design/layout/', '/docs/development/design/icons/', '/docs/project/', '/docs/project/follow-the-work/', '/brand/', '/de/brand/', '/imprint/', '/de/privacy/'];
+		const pages = ['/', '/de/', '/docs/', DOC, '/de/docs/development/design/accessibility/', '/docs/development/design/components/', '/docs/development/design/tokens/', '/docs/development/design/layout/', '/docs/development/design/icons/', '/docs/project/', '/docs/project/follow-the-work/', '/docs/development/api-reference/', '/de/docs/development/api-reference/departments/', '/brand/', '/de/brand/', '/imprint/', '/de/privacy/'];
 		for (const p of pages)
 			for (const width of [320, 1280])
 				for (const scheme of ['light', 'dark'] as const) {

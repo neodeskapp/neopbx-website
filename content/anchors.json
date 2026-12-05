@@ -1,4 +1,14 @@
 {
+	"development/api-reference": [
+		"base-address",
+		"json-responses",
+		"lists-times-and-ids",
+		"sign-in-from-a-browser",
+		"use-an-api-token-in-a-script",
+		"status-codes",
+		"areas",
+		"more"
+	],
 	"development/design": [
 		"rules-for-every-screen"
 	],

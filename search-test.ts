@@ -28,6 +28,7 @@ const CASES: Record<string, [string, string][]> = {
 		['first release', '/docs/project/follow-the-work/#hear-about-the-first-release'],
 		// Whole words, a number from a table, a typo, another form of the word
 		['ports', '/docs/development/ports/'],
+		['api reference', '/docs/development/api-reference/'],
 		['5061', '/docs/development/ports/'],
 		['tokns', '/docs/development/design/tokens/'],
 		['dialog', '/docs/development/design/layout/'],
@@ -38,6 +39,7 @@ const CASES: Record<string, [string, string][]> = {
 	],
 	'/de/docs/': [
 		['Lizenz', '/de/docs/project/license/'],
+		['API-Referenz', '/de/docs/development/api-reference/'],
 		['Ports', '/de/docs/development/ports/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],

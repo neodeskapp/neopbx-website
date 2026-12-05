@@ -1,0 +1,62 @@
+{
+	"development/design": [
+		"rules-for-every-screen"
+	],
+	"development/design/accessibility": [
+		"rules",
+		"components-to-use",
+		"how-to-test",
+		"screen-reader-checklist"
+	],
+	"development/design/components": [
+		"buttons-and-menus",
+		"forms",
+		"lists-and-data",
+		"status-and-people",
+		"messages-and-panels"
+	],
+	"development/design/icons": [
+		"one-icon-per-meaning",
+		"how-to-use-them",
+		"updating-the-font"
+	],
+	"development/design/layout": [
+		"the-frame",
+		"spacing",
+		"dialogs-and-sheets",
+		"on-a-phone",
+		"page-layouts",
+		"components-and-sizes",
+		"interface-texts"
+	],
+	"development/design/tokens": [
+		"colours",
+		"type",
+		"space",
+		"shape-shadow-and-motion",
+		"controls-and-rows",
+		"layers"
+	],
+	"development/design/writing": [
+		"rules",
+		"glossary"
+	],
+	"development/ports": [
+		"what-stays-inside"
+	],
+	"project/follow-the-work": [
+		"where-the-work-happens",
+		"hear-about-the-first-release",
+		"report-a-problem",
+		"how-the-docs-grow"
+	],
+	"project/license": [
+		"agpl-30",
+		"code-taken-from-neodesk",
+		"asterisk"
+	],
+	"project/neodesk-and-asterisk": [
+		"neodesk",
+		"asterisk"
+	]
+}

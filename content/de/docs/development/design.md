@@ -1,0 +1,43 @@
+---
+title: Design
+description: Die Designregeln, denen Konsole, Web-Telefon und Apps von NeoPBX folgen: Tokens, Komponenten, Icons, Layout und Dialoge von NeoDesk, und die Wörter.
+order: 1
+---
+
+Diese Seiten sind für alle, die an der Web-Konsole, am Web-Telefon oder an den
+Apps von NeoPBX arbeiten. NeoPBX baut auf den Komponenten von NeoDesk auf und
+folgt dem Design-System von NeoDesk, damit beide Produkte gleich aussehen und
+sich gleich bedienen lassen. Die Seiten beschreiben dieses System so, wie es im
+Code von NeoDesk steht: in `web-ui/src/lib/styles/tokens.css` und den
+Komponenten in `web-ui/src/lib/ui/`, die NeoPBX in sein eigenes `web-ui/`
+übernimmt. Das Logo und seine Farben stehen auf der Seite
+[Logo und Marke](/de/brand/).
+
+- [Design-Tokens](/docs/development/design/tokens): Farben, Schrift, Abstände,
+  Formen, Bewegung und die Größen der Bedienelemente.
+- [Komponenten](/docs/development/design/components): die Bausteine jeder Seite
+  und welcher wofür da ist.
+- [Icons](/docs/development/design/icons): Material Symbols Outlined, ein Icon
+  pro Bedeutung.
+- [Layout und Dialoge](/docs/development/design/layout): der Rahmen der Seite,
+  Abstände, und wann ein Dialog oder ein Sheet passt.
+- [Texte in der Oberfläche](/docs/development/design/writing): die Regeln für
+  Beschriftungen und Meldungen, und welche Wörter gelten.
+- [Barrierefreiheit](/docs/development/design/accessibility): die Regeln, die
+  Komponenten, die sie einhalten, und wie du testest.
+
+## Regeln für jede Ansicht {#rules-for-every-screen}
+
+- Satzanfang groß, sonst wie im Satz, überall. Keine Beschriftungen in
+  Großbuchstaben mit Sperrung.
+- Keine Pillen, Badges oder Chips, und keine Karten in Karten. Schlichter Text
+  auf dem Hintergrund, Linien zwischen Zeilen.
+- Keine Verläufe, keine Unschärfe, kein Leuchten und keine Schatten zur Zierde.
+  Nur was schwebt, etwa Menüs und Dialoge, wirft einen Schatten.
+- Ecken von 2 bis 4 px, auch bei Schaltflächen.
+- Eine Hauptaktion pro Ansicht. Alles andere ist eine schlichte Schaltfläche
+  oder ein Link.
+- Festbreitenschrift nur für das, was man kopiert: Befehle, IDs, Adressen.
+- Eine Spalte, eine linke Kante.
+- Keine nachgebaute Oberfläche und keine Füllbilder. Zeig die Konsole mit
+  einem echten Screenshot.

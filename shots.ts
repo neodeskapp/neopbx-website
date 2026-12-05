@@ -4,21 +4,18 @@
 //   NP_ADMIN_PASSWORD_FILE=<file> node shots.ts extensions    only the named ones
 //
 // It signs in to a running NeoPBX console (NP_URL, default the "base" in shots.json)
-// as NP_ADMIN_USER (default admin) with the password from NP_ADMIN_PASSWORD_FILE
+// as NP_ADMIN_USER (default e2e_owner) with the password from NP_ADMIN_PASSWORD_FILE
 // or NP_ADMIN_PASSWORD, and writes content/screenshots/<name>-<theme>.png.
 // A run of every shot also deletes the screenshots shots.json no longer names.
 // While shots.json names no shots it says so and does nothing, without a console.
 // Playwright comes from PLAYWRIGHT_MODULE, or the playwright package installed next to this file.
-//
-// The sign-in steps follow the console NeoPBX copies from NeoDesk: /login with #username
-// and a password field, and the CSRF token from /api/auth/login-page. Change signIn and
-// callApi when NeoPBX's console signs in differently.
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-// Playwright is not a dependency of the site, so its objects are typed loosely here
+// Playwright may be loaded from a separate installation.
 type Browser = any;
 type Context = any;
 type PwPage = any;
@@ -79,14 +76,14 @@ if (!config.shots.length) {
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(o?: object): Promise<Browser> } };
 const OUT = path.join(root, 'content/screenshots');
 const BASE = (process.env.NP_URL || config.base).replace(/\/$/, '');
-const USER = process.env.NP_ADMIN_USER || 'admin';
-const PASSWORD = process.env.NP_ADMIN_PASSWORD_FILE
-	? fs.readFileSync(process.env.NP_ADMIN_PASSWORD_FILE, 'utf8').trim()
-	: process.env.NP_ADMIN_PASSWORD || '';
+const USER = process.env.NP_ADMIN_USER || 'e2e_owner';
+const passwordFile = process.env.NP_ADMIN_PASSWORD_FILE;
+const PASSWORD = passwordFile ? fs.readFileSync(passwordFile, 'utf8').trim() : process.env.NP_ADMIN_PASSWORD;
 if (!PASSWORD) {
-	console.error('Set NP_ADMIN_PASSWORD_FILE (or NP_ADMIN_PASSWORD) to the console password of ' + USER);
+	console.error('Set NP_ADMIN_PASSWORD_FILE to the console password file for ' + USER);
 	process.exit(2);
 }
+fs.mkdirSync(OUT, { recursive: true });
 
 const only = process.argv.slice(2);
 const shots = only.length ? config.shots.filter((s) => only.includes(s.name)) : config.shots;
@@ -94,12 +91,17 @@ for (const name of only) if (!config.shots.some((s) => s.name === name)) console
 
 async function signIn(context: Context) {
 	const page = await context.newPage();
-	await page.goto(BASE + '/login');
-	await page.locator('#username').fill(USER);
-	await page.locator('input[type=password]').first().fill(PASSWORD);
-	await page.locator('button[type=submit]').first().click();
-	await page.waitForURL((url: URL) => !url.pathname.startsWith('/login'), { timeout: 15000 });
-	await page.close();
+	try {
+		await page.goto(BASE + '/login');
+		await page.locator('#username').fill(USER);
+		await page.locator('input[type=password]').first().fill(PASSWORD);
+		await page.locator('button[type=submit]').first().click();
+		await page.waitForURL((url: URL) => !url.pathname.startsWith('/login'), { timeout: 15000 });
+	} catch {
+		throw new Error(`Could not sign in as ${USER}.`);
+	} finally {
+		await page.close();
+	}
 }
 
 // A fill value "env:NAME" is the environment variable NAME, so a password
@@ -200,25 +202,29 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 	}
 }
 
-// Sends the shot's API requests from a page of the console, so they take the
-// browser's session, its CSRF token and its host resolver rules
+// Send requests from the browser so they share the console's session and host resolver.
 async function callApi(context: Context, calls: [string, string, unknown?][]) {
 	const page = await context.newPage();
-	await page.goto(BASE + '/api/auth/login-page');
-	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-		const { csrfToken } = await (await fetch('/api/auth/login-page')).json();
-		for (const [method, p, body] of calls) {
-			const res = await fetch(p, {
-				method,
-				headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' },
-				body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
-			});
-			if (!res.ok) return `${method} ${p}: ${res.status} ${(await res.text()).slice(0, 200)}`;
-		}
-		return '';
-	}, calls);
-	await page.close();
-	if (failed) throw new Error(failed);
+	try {
+		await page.goto(BASE + '/api/console/bootstrap');
+		const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
+			const bootstrap = await fetch('/api/console/bootstrap');
+			if (!bootstrap.ok) return bootstrap.status;
+			const { data } = await bootstrap.json();
+			for (const [method, target, body] of calls) {
+				const response = await fetch(target, {
+					method,
+					headers: { 'X-CSRF-Token': data.csrf_token, 'Content-Type': 'application/json' },
+					body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
+				});
+				if (!response.ok) return response.status;
+			}
+			return 0;
+		}, calls);
+		if (failed) throw new Error(`Shot API request failed (HTTP ${failed}).`);
+	} finally {
+		await page.close();
+	}
 }
 
 async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {
@@ -228,7 +234,8 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
 	await page.goto(BASE + shot.path);
 	await page.waitForLoadState('load');
-	await page.waitForTimeout(1200);
+	await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: 'attached' });
+	await page.evaluate(() => document.fonts.ready);
 	for (const step of shot.steps || []) {
 		try {
 			await runStep(page, step);
@@ -250,15 +257,15 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 	}
 	const file = path.join(OUT, `${shot.name}-${theme}.png`);
 	if (shot.clip && typeof shot.clip === 'object') {
-		await page.screenshot({ path: file, clip: shot.clip });
+		await page.screenshot({ animations: 'disabled', path: file, clip: shot.clip });
 	} else if (shot.clip) {
 		const box = await page.locator(shot.clip).first().boundingBox();
 		if (!box) throw new Error(`${shot.name}: clip target not visible: ${shot.clip}`);
 		const pad = shot.pad ?? 0;
 		const x = Math.max(0, box.x - pad), y = Math.max(0, box.y - pad);
-		await page.screenshot({ path: file, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
+		await page.screenshot({ animations: 'disabled', path: file, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
 	} else {
-		await page.screenshot({ path: file });
+		await page.screenshot({ animations: 'disabled', path: file });
 	}
 	await page.close();
 	console.log('wrote', path.relative(root, file));
@@ -274,7 +281,7 @@ try {
 		// One signed-in and one anonymous context per device scale the shots use
 		const signedIn: Record<number, Context> = {}, anonymous: Record<number, Context> = {};
 		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
-			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
+			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', reducedMotion: 'reduce', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
 			signedIn[scale] = await browser.newContext(options);
 			await signIn(signedIn[scale]);
 			anonymous[scale] = await browser.newContext(options);

@@ -7,7 +7,7 @@ fold: true
 ---
 
 This reference describes {{API_OPERATIONS}} routes on the NeoPBX server.
-NeoPBX has no release yet. The API can still change. The areas below cover accounts, server settings and the Asterisk connection.
+NeoPBX has no release yet. The API can still change. The areas below cover accounts, identity providers, mail, server settings and the Asterisk connection.
 
 ## Base address
 
@@ -52,6 +52,8 @@ when they contain only digits.
 3. After sign-in, the browser sends the `neopbx.sid` session cookie.
    Read the session's `csrf_token` from `GET /api/console/bootstrap`
    and send it as `X-CSRF-Token` with every write.
+
+For OpenID Connect, start with the routes in [Identity providers and directory](/docs/development/api-reference/identity). The provider sends the browser back to NeoPBX after sign-in.
 
 ## Use an API token in a script
 

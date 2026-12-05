@@ -1,7 +1,7 @@
 ---
 title: neopbx panel-access
 description: 4 Befehle. Lesen und Ändern in einzelnen Bereichen der Konsole.
-order: 6
+order: 8
 quoted: true
 ---
 

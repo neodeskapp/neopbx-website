@@ -1,7 +1,7 @@
 ---
 title: neopbx pbx
 description: 3 commands. Asterisk under the server: the link's state, writing its configuration and restarting it.
-order: 7
+order: 9
 quoted: true
 icon: dns
 ---

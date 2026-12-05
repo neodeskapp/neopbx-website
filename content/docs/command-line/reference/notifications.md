@@ -1,7 +1,7 @@
 ---
 title: neopbx notifications
 description: 3 commands. The notifications of the account the token acts as.
-order: 5
+order: 6
 quoted: true
 icon: notifications_active
 ---

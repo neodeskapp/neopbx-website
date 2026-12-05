@@ -1,7 +1,7 @@
 ---
 title: neopbx pbx
 description: 3 Befehle. Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart.
-order: 7
+order: 9
 quoted: true
 ---
 

@@ -42,13 +42,15 @@ const GERMAN: Record<string, string> = {
 	'api-tokens': 'API-Token für Skripte und die Kommandozeile',
 	audit: 'Wer wann, wo und wie etwas geändert hat',
 	departments: 'Abteilungen, ihre Mitglieder und deren Rollen',
+	ldap: 'Anmeldung über LDAP oder Active Directory und Test der Verbindung',
 	notifications: 'Benachrichtigungen für das Konto deines Tokens',
+	oidc: 'Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen',
 	'panel-access': 'Lesen und Ändern in einzelnen Bereichen der Konsole',
 	pbx: 'Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart',
 	roles: 'Vorgegebene und eigene Rollen mit ihren Berechtigungen',
 	server: 'Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken',
 	sessions: 'Die Browser, in denen ein Konto angemeldet ist',
-	settings: 'Allgemeine Einstellungen, Netzwerk für Anrufe, Darstellung und Anmeldung',
+	settings: 'Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail',
 	users: 'Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern'
 };
 
@@ -60,7 +62,9 @@ const ICONS: Record<string, string> = {
 	'api-tokens': 'key',
 	audit: 'policy',
 	departments: 'apartment',
+	ldap: 'account_tree',
 	notifications: 'notifications_active',
+	oidc: 'login',
 	'panel-access': 'shield',
 	pbx: 'dns',
 	roles: 'admin_panel_settings',

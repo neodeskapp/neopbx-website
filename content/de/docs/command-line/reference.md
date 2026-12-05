@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 60 Befehle in 12 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 73 Befehle in 14 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -18,13 +18,15 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [api-tokens](/docs/command-line/reference/api-tokens) | API-Token für Skripte und die Kommandozeile. | 3 |
 | [audit](/docs/command-line/reference/audit) | Wer wann, wo und wie etwas geändert hat. | 1 |
 | [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 8 |
+| [ldap](/docs/command-line/reference/ldap) | Anmeldung über LDAP oder Active Directory und Test der Verbindung. | 3 |
 | [notifications](/docs/command-line/reference/notifications) | Benachrichtigungen für das Konto deines Tokens. | 3 |
+| [oidc](/docs/command-line/reference/oidc) | Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen. | 7 |
 | [panel-access](/docs/command-line/reference/panel-access) | Lesen und Ändern in einzelnen Bereichen der Konsole. | 4 |
 | [pbx](/docs/command-line/reference/pbx) | Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart. | 3 |
 | [roles](/docs/command-line/reference/roles) | Vorgegebene und eigene Rollen mit ihren Berechtigungen. | 7 |
 | [server](/docs/command-line/reference/server) | Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken. | 4 |
 | [sessions](/docs/command-line/reference/sessions) | Die Browser, in denen ein Konto angemeldet ist. | 3 |
-| [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk für Anrufe, Darstellung und Anmeldung. | 12 |
+| [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail. | 15 |
 | [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 11 |
 
 ## Befehle der Kommandozeile {#commands-of-the-command-line-itself}

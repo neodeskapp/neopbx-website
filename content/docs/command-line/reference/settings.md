@@ -1,7 +1,7 @@
 ---
 title: neopbx settings
-description: 12 commands. Server settings: general, network for calls, appearance, sign-in.
-order: 11
+description: 15 commands. Server settings: general, network for calls, appearance, sign-in.
+order: 13
 quoted: true
 icon: settings
 ---
@@ -103,6 +103,66 @@ Needs the permission server.config; changes something, so the token needs read a
 
 ```bash quoted
 neopbx settings general-set --time-zone Europe/Berlin --default-language de
+```
+
+## neopbx settings mail
+
+Show the mail settings: server, connection, sender and which security notices go out.
+
+The password is never shown; password_set says whether one is stored. Changing the settings needs a step-up in the browser (Settings, Mail), which API tokens cannot do.
+
+```text quoted
+neopbx settings mail [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/settings/mail`.
+
+```bash quoted
+neopbx settings mail
+neopbx settings mail --value configured
+```
+
+## neopbx settings mail-outbox
+
+List the mail queue, newest first: what was sent, what waits and what failed.
+
+A mail is tried up to eight times over about a day. Rows stay 30 days.
+
+```text quoted
+neopbx settings mail-outbox [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission server.config; only reads. Calls `GET /api/settings/mail/outbox`.
+
+```bash quoted
+neopbx settings mail-outbox
+neopbx settings mail-outbox --all --json
+```
+
+## neopbx settings mail-test
+
+Send a test mail now and show the mail server's refusal if there is one.
+
+Without --to the mail goes to the address of the account the token acts as.
+
+```text quoted
+neopbx settings mail-test [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--to TO` | the address to send the test mail to |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/settings/mail/test`.
+
+```bash quoted
+neopbx settings mail-test --to it@example.com
 ```
 
 ## neopbx settings network

@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 60 commands in 12 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 73 commands in 14 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -17,13 +17,15 @@ Look up 60 commands in 12 groups. Each group lists the arguments, flags, require
 | [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents. | 3 |
 | [audit](/docs/command-line/reference/audit) | The audit log: who changed what, when and from where. | 1 |
 | [departments](/docs/command-line/reference/departments) | Departments and their members, with each member's role. | 8 |
+| [ldap](/docs/command-line/reference/ldap) | Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test. | 3 |
 | [notifications](/docs/command-line/reference/notifications) | The notifications of the account the token acts as. | 3 |
+| [oidc](/docs/command-line/reference/oidc) | Sign-in through OpenID Connect identity providers: the providers and their settings. | 7 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections a role or an account may read or change. | 4 |
 | [pbx](/docs/command-line/reference/pbx) | Asterisk under the server: the link's state, writing its configuration and restarting it. | 3 |
 | [roles](/docs/command-line/reference/roles) | Built-in and custom roles with their permissions. | 7 |
 | [server](/docs/command-line/reference/server) | The server itself: whether it runs, its version, its API description, its languages and its metrics. | 4 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers an account is signed in on. | 3 |
-| [settings](/docs/command-line/reference/settings) | Server settings: general, network for calls, appearance, sign-in. | 12 |
+| [settings](/docs/command-line/reference/settings) | Server settings: general, network for calls, appearance, sign-in. | 15 |
 | [users](/docs/command-line/reference/users) | Accounts: create, change, disable, delete, and their system role. | 11 |
 
 ## Commands of the command line itself

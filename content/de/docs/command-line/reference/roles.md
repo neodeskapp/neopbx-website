@@ -1,7 +1,7 @@
 ---
 title: neopbx roles
 description: 7 Befehle. Vorgegebene und eigene Rollen mit ihren Berechtigungen.
-order: 8
+order: 10
 quoted: true
 ---
 

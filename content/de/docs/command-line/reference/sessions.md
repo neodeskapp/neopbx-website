@@ -1,7 +1,7 @@
 ---
 title: neopbx sessions
 description: 3 Befehle. Die Browser, in denen ein Konto angemeldet ist.
-order: 10
+order: 12
 quoted: true
 ---
 

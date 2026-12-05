@@ -471,6 +471,7 @@ Screenshots come from a running NeoPBX console and are in
    with Fernhill IT data. Set the address to that instance's URL and point
    `NP_ADMIN_PASSWORD_FILE` at `e2e_password` in its secrets folder. The
    default account is `e2e_owner`; `NP_ADMIN_USER` selects another account.
+   Use `localhost` in the address so the browser can show passkey controls.
 3. Put it on the page with the name, without the theme:
 
    ```markdown

@@ -14,8 +14,8 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 		de: { title: 'Sprachen', description: 'Rufe die Sprachen der Konsole und ihre Texte ab.' }
 	},
 	auth: {
-		en: { title: 'Sign-in and sessions', description: 'Set up the first account, sign in or out, or check a session.' },
-		de: { title: 'Anmeldung und Sitzungen', description: 'Richte das erste Konto ein, melde dich an oder ab oder prüfe eine Sitzung.' }
+		en: { title: 'Sign-in and sessions', description: 'Set up the first account, sign in with a password or passkey, request a reset or check a session.' },
+		de: { title: 'Anmeldung und Sitzungen', description: 'Richte das erste Konto ein, melde dich mit Passwort oder Passkey an, setze ein Passwort zurück oder prüfe eine Sitzung.' }
 	},
 	console: {
 		en: { title: 'Web console', description: 'Load console data, search for people or change display settings.' },
@@ -52,5 +52,13 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	settings: {
 		en: { title: 'Server settings', description: 'Read or change general settings, the network for calls and the console appearance.' },
 		de: { title: 'Servereinstellungen', description: 'Lies oder ändere allgemeine Einstellungen, das Netzwerk für Anrufe und die Darstellung der Konsole.' }
+	},
+	identity: {
+		en: { title: 'Identity providers and directory', description: 'List sign-in methods or configure and test OpenID Connect providers and the LDAP directory.' },
+		de: { title: 'Identitätsanbieter und Verzeichnisdienst', description: 'Rufe Anmeldemethoden ab oder richte OpenID-Connect-Anbieter und den LDAP-Verzeichnisdienst ein und teste sie.' }
+	},
+	mail: {
+		en: { title: 'Mail API', description: 'Read or change SMTP settings, send a test message and check the outbox.' },
+		de: { title: 'Mail-API', description: 'Lies oder ändere SMTP-Einstellungen, sende eine Testmail und prüfe den Postausgang.' }
 	}
 };

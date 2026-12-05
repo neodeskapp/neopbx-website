@@ -6,7 +6,7 @@ fold: true
 ---
 
 Diese Referenz beschreibt {{API_OPERATIONS}} Routen auf dem NeoPBX-Server.
-NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Konten, Servereinstellungen und die Verbindung zu Asterisk.
+NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Konten, Identitätsanbieter, Mail, Servereinstellungen und die Verbindung zu Asterisk.
 
 ## Basisadresse {#base-address}
 
@@ -58,6 +58,8 @@ Ziffern bestehen.
    Lies das `csrf_token` der Sitzung aus der Antwort auf
    `GET /api/console/bootstrap` und sende es bei jeder schreibenden
    Anfrage als `X-CSRF-Token`.
+
+Die Routen für OpenID Connect findest du unter [Identitätsanbieter und Verzeichnisdienst](/docs/development/api-reference/identity). Nach der Anmeldung leitet der Anbieter den Browser zu NeoPBX zurück.
 
 ## Ein API-Token im Skript nutzen {#use-an-api-token-in-a-script}
 

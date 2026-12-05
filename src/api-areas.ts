@@ -60,5 +60,25 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	mail: {
 		en: { title: 'Mail API', description: 'Read or change SMTP settings, send a test message and check the outbox.' },
 		de: { title: 'Mail-API', description: 'Lies oder ändere SMTP-Einstellungen, sende eine Testmail und prüfe den Postausgang.' }
+	},
+	certificates: {
+		en: { title: 'Certificates', description: 'Choose a certificate source, upload a certificate and key, or issue a certificate with ACME.' },
+		de: { title: 'Zertifikate', description: 'Wähle die Quelle des Zertifikats, lade ein Zertifikat mit Schlüssel hoch oder bestelle es über ACME.' }
+	},
+	extensions: {
+		en: { title: 'Extensions, devices and internal numbers', description: 'Manage extensions and their SIP devices, and look up free and assigned internal numbers.' },
+		de: { title: 'Nebenstellen, Geräte und interne Nummern', description: 'Verwalte Nebenstellen und ihre SIP-Geräte und prüfe, welche internen Nummern frei oder belegt sind.' }
+	},
+	trunks: {
+		en: { title: 'SIP trunks and phone numbers', description: 'Look up provider templates, manage SIP trunks and their DIDs, and set which departments can use each trunk.' },
+		de: { title: 'SIP-Trunks und Rufnummern', description: 'Rufe Anbietervorlagen ab, verwalte SIP-Trunks und ihre Rufnummern (DIDs) und lege je Trunk fest, welche Abteilungen ihn nutzen dürfen.' }
+	},
+	call_rules: {
+		en: { title: 'Call rules and emergency calls', description: 'Manage and test call rules and emergency routes, block numbers and change calling settings.' },
+		de: { title: 'Anrufregeln und Notrufe', description: 'Verwalte und teste Anrufregeln und Notrufwege, sperre Nummern und ändere die Telefonie-Einstellungen.' }
+	},
+	calls: {
+		en: { title: 'Call journal and live calls', description: 'Read the call journal, see live calls, or start and end calls.' },
+		de: { title: 'Anrufliste und laufende Anrufe', description: 'Lies die Anrufliste, sieh dir laufende Anrufe an oder starte und beende Anrufe.' }
 	}
 };

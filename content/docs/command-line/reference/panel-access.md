@@ -1,7 +1,7 @@
 ---
 title: neopbx panel-access
 description: 4 commands. Which console sections a role or an account may read or change.
-order: 8
+order: 9
 quoted: true
 icon: shield
 ---

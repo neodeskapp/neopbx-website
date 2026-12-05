@@ -62,6 +62,40 @@
 	"command-line/reference/audit": [
 		"neopbx-audit-list"
 	],
+	"command-line/reference/call-rules": [
+		"neopbx-call-rules-allow-range",
+		"neopbx-call-rules-block",
+		"neopbx-call-rules-create-inbound",
+		"neopbx-call-rules-create-outbound",
+		"neopbx-call-rules-delete-inbound",
+		"neopbx-call-rules-delete-outbound",
+		"neopbx-call-rules-dry-run",
+		"neopbx-call-rules-list-blocked",
+		"neopbx-call-rules-list-inbound",
+		"neopbx-call-rules-list-outbound",
+		"neopbx-call-rules-list-refused",
+		"neopbx-call-rules-refuse",
+		"neopbx-call-rules-show-inbound",
+		"neopbx-call-rules-show-outbound",
+		"neopbx-call-rules-unblock",
+		"neopbx-call-rules-update-inbound",
+		"neopbx-call-rules-update-outbound"
+	],
+	"command-line/reference/calls": [
+		"neopbx-calls-hangup",
+		"neopbx-calls-list",
+		"neopbx-calls-live",
+		"neopbx-calls-make",
+		"neopbx-calls-show"
+	],
+	"command-line/reference/certificates": [
+		"neopbx-certificates-order",
+		"neopbx-certificates-self-signed",
+		"neopbx-certificates-settings",
+		"neopbx-certificates-status",
+		"neopbx-certificates-upload",
+		"neopbx-certificates-use"
+	],
 	"command-line/reference/departments": [
 		"neopbx-departments-create",
 		"neopbx-departments-delete",
@@ -72,6 +106,38 @@
 		"neopbx-departments-show",
 		"neopbx-departments-update"
 	],
+	"command-line/reference/devices": [
+		"neopbx-devices-create",
+		"neopbx-devices-delete",
+		"neopbx-devices-list",
+		"neopbx-devices-new-password",
+		"neopbx-devices-password",
+		"neopbx-devices-show",
+		"neopbx-devices-update"
+	],
+	"command-line/reference/dids": [
+		"neopbx-dids-create",
+		"neopbx-dids-delete",
+		"neopbx-dids-list",
+		"neopbx-dids-show",
+		"neopbx-dids-update"
+	],
+	"command-line/reference/emergency": [
+		"neopbx-emergency-dry-run",
+		"neopbx-emergency-set",
+		"neopbx-emergency-set-department",
+		"neopbx-emergency-settings",
+		"neopbx-emergency-show",
+		"neopbx-emergency-update-settings"
+	],
+	"command-line/reference/extensions": [
+		"neopbx-extensions-create",
+		"neopbx-extensions-create-many",
+		"neopbx-extensions-delete",
+		"neopbx-extensions-list",
+		"neopbx-extensions-show",
+		"neopbx-extensions-update"
+	],
 	"command-line/reference/ldap": [
 		"neopbx-ldap-change",
 		"neopbx-ldap-show",
@@ -81,6 +147,11 @@
 		"neopbx-notifications-list",
 		"neopbx-notifications-read",
 		"neopbx-notifications-read-all"
+	],
+	"command-line/reference/numbers": [
+		"neopbx-numbers-free",
+		"neopbx-numbers-list",
+		"neopbx-numbers-show"
 	],
 	"command-line/reference/oidc": [
 		"neopbx-oidc-add",
@@ -139,6 +210,17 @@
 		"neopbx-settings-theme-create",
 		"neopbx-settings-theme-delete",
 		"neopbx-settings-theme-update"
+	],
+	"command-line/reference/trunks": [
+		"neopbx-trunks-create",
+		"neopbx-trunks-delete",
+		"neopbx-trunks-departments",
+		"neopbx-trunks-list",
+		"neopbx-trunks-provider",
+		"neopbx-trunks-providers",
+		"neopbx-trunks-show",
+		"neopbx-trunks-status",
+		"neopbx-trunks-update"
 	],
 	"command-line/reference/users": [
 		"neopbx-users-avatar",

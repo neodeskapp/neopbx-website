@@ -1,7 +1,7 @@
 ---
 title: neopbx settings
 description: 15 Befehle. Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail.
-order: 13
+order: 14
 quoted: true
 ---
 

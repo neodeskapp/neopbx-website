@@ -1,7 +1,7 @@
 ---
 title: neopbx oidc
 description: 7 Befehle. Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen.
-order: 7
+order: 8
 quoted: true
 ---
 

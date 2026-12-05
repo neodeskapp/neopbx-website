@@ -1,7 +1,7 @@
 ---
 title: neopbx users
 description: 11 Befehle. Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern.
-order: 14
+order: 15
 quoted: true
 ---
 

@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 73 Befehle in 14 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 137 Befehle in 23 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -17,6 +17,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [account](/docs/command-line/reference/account) | Das Konto, mit dem dein Token arbeitet. | 1 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API-Token für Skripte und die Kommandozeile. | 3 |
 | [audit](/docs/command-line/reference/audit) | Wer wann, wo und wie etwas geändert hat. | 1 |
+| [certificates](/docs/command-line/reference/certificates) | Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen. | 6 |
 | [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 8 |
 | [ldap](/docs/command-line/reference/ldap) | Anmeldung über LDAP oder Active Directory und Test der Verbindung. | 3 |
 | [notifications](/docs/command-line/reference/notifications) | Benachrichtigungen für das Konto deines Tokens. | 3 |
@@ -28,6 +29,14 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [sessions](/docs/command-line/reference/sessions) | Die Browser, in denen ein Konto angemeldet ist. | 3 |
 | [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail. | 15 |
 | [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 11 |
+| [extensions](/docs/command-line/reference/extensions) | Nebenstellen mit ihren internen Nummern, Abteilungen und Konten. | 6 |
+| [devices](/docs/command-line/reference/devices) | Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung. | 7 |
+| [numbers](/docs/command-line/reference/numbers) | Freie und belegte interne Nummern. | 3 |
+| [trunks](/docs/command-line/reference/trunks) | SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen. | 9 |
+| [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 5 |
+| [call-rules](/docs/command-line/reference/call-rules) | Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern. | 17 |
+| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 6 |
+| [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 5 |
 
 ## Befehle der Kommandozeile {#commands-of-the-command-line-itself}
 

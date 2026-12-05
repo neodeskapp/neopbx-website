@@ -1,7 +1,7 @@
 ---
 title: neopbx oidc
 description: 7 commands. Sign-in through OpenID Connect identity providers: the providers and their settings.
-order: 7
+order: 8
 quoted: true
 icon: login
 ---

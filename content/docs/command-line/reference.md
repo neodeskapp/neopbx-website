@@ -7,7 +7,7 @@ quoted: true
 icon: menu_book
 ---
 
-Look up 73 commands in 14 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
+Look up 137 commands in 23 groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.
 
 ## Groups
 
@@ -16,6 +16,7 @@ Look up 73 commands in 14 groups. Each group lists the arguments, flags, require
 | [account](/docs/command-line/reference/account) | You: the account the token acts as. | 1 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents. | 3 |
 | [audit](/docs/command-line/reference/audit) | The audit log: who changed what, when and from where. | 1 |
+| [certificates](/docs/command-line/reference/certificates) | The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt. | 6 |
 | [departments](/docs/command-line/reference/departments) | Departments and their members, with each member's role. | 8 |
 | [ldap](/docs/command-line/reference/ldap) | Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test. | 3 |
 | [notifications](/docs/command-line/reference/notifications) | The notifications of the account the token acts as. | 3 |
@@ -27,6 +28,14 @@ Look up 73 commands in 14 groups. Each group lists the arguments, flags, require
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers an account is signed in on. | 3 |
 | [settings](/docs/command-line/reference/settings) | Server settings: general, network for calls, appearance, sign-in. | 15 |
 | [users](/docs/command-line/reference/users) | Accounts: create, change, disable, delete, and their system role. | 11 |
+| [extensions](/docs/command-line/reference/extensions) | Extensions: the internal numbers of people, with their departments and accounts. | 6 |
+| [devices](/docs/command-line/reference/devices) | Devices of extensions: phones, web callers and apps, each with its own SIP login. | 7 |
+| [numbers](/docs/command-line/reference/numbers) | The number space: which internal numbers are taken and which are free. | 3 |
+| [trunks](/docs/command-line/reference/trunks) | Trunks to providers, the provider templates they are made from, and the departments that may use them. | 9 |
+| [dids](/docs/command-line/reference/dids) | DIDs: the providers' numbers that reach the server, and where their calls go. | 5 |
+| [call-rules](/docs/command-line/reference/call-rules) | Inbound and outbound rules, blocked numbers and refused ranges, with the dry run of a number. | 17 |
+| [emergency](/docs/command-line/reference/emergency) | The emergency route and the calling settings: country, area code, journal retention. | 6 |
+| [calls](/docs/command-line/reference/calls) | The call journal, the calls up now, and making and ending calls. | 5 |
 
 ## Commands of the command line itself
 

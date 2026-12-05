@@ -41,9 +41,17 @@ const GERMAN: Record<string, string> = {
 	account: 'Das Konto, mit dem dein Token arbeitet',
 	'api-tokens': 'API-Token für Skripte und die Kommandozeile',
 	audit: 'Wer wann, wo und wie etwas geändert hat',
+	'call-rules': 'Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern',
+	calls: 'Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen',
+	certificates: "Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen",
 	departments: 'Abteilungen, ihre Mitglieder und deren Rollen',
+	devices: 'Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung',
+	dids: 'Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe',
+	emergency: 'Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste',
+	extensions: 'Nebenstellen mit ihren internen Nummern, Abteilungen und Konten',
 	ldap: 'Anmeldung über LDAP oder Active Directory und Test der Verbindung',
 	notifications: 'Benachrichtigungen für das Konto deines Tokens',
+	numbers: 'Freie und belegte interne Nummern',
 	oidc: 'Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen',
 	'panel-access': 'Lesen und Ändern in einzelnen Bereichen der Konsole',
 	pbx: 'Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart',
@@ -51,6 +59,7 @@ const GERMAN: Record<string, string> = {
 	server: 'Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken',
 	sessions: 'Die Browser, in denen ein Konto angemeldet ist',
 	settings: 'Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail',
+	trunks: 'SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen',
 	users: 'Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern'
 };
 
@@ -61,9 +70,17 @@ const ICONS: Record<string, string> = {
 	account: 'person',
 	'api-tokens': 'key',
 	audit: 'policy',
+	'call-rules': 'alt_route',
+	calls: 'history',
+	certificates: 'verified_user',
 	departments: 'apartment',
+	devices: 'devices',
+	dids: 'pin',
+	emergency: 'warning',
+	extensions: 'person',
 	ldap: 'account_tree',
 	notifications: 'notifications_active',
+	numbers: 'pin',
 	oidc: 'login',
 	'panel-access': 'shield',
 	pbx: 'dns',
@@ -71,6 +88,7 @@ const ICONS: Record<string, string> = {
 	server: 'dns',
 	sessions: 'devices',
 	settings: 'settings',
+	trunks: 'router',
 	users: 'badge'
 };
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx server
 description: 4 commands. The server itself: whether it runs, its version, its API description, its languages and its metrics.
-order: 11
+order: 12
 quoted: true
 icon: dns
 ---

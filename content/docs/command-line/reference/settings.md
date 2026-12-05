@@ -1,7 +1,7 @@
 ---
 title: neopbx settings
 description: 15 commands. Server settings: general, network for calls, appearance, sign-in.
-order: 13
+order: 14
 quoted: true
 icon: settings
 ---

@@ -1,7 +1,7 @@
 ---
 title: neopbx server
 description: 4 Befehle. Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken.
-order: 11
+order: 12
 quoted: true
 ---
 

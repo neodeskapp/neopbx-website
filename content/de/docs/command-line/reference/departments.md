@@ -1,7 +1,7 @@
 ---
 title: neopbx departments
 description: 8 Befehle. Abteilungen, ihre Mitglieder und deren Rollen.
-order: 4
+order: 5
 quoted: true
 ---
 

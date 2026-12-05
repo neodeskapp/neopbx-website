@@ -37,12 +37,42 @@ interface Description {
 
 // The groups' summaries in German, for the German pages' descriptions and intros. A group
 // the command table gains needs its line here, or the script stops.
-const GERMAN: Record<string, string> = {};
+const GERMAN: Record<string, string> = {
+	account: 'Das Konto, mit dem dein Token arbeitet',
+	'api-tokens': 'API-Token für Skripte und die Kommandozeile',
+	audit: 'Wer wann, wo und wie etwas geändert hat',
+	departments: 'Abteilungen, ihre Mitglieder und deren Rollen',
+	ldap: 'Anmeldung über LDAP oder Active Directory und Test der Verbindung',
+	notifications: 'Benachrichtigungen für das Konto deines Tokens',
+	oidc: 'Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen',
+	'panel-access': 'Lesen und Ändern in einzelnen Bereichen der Konsole',
+	pbx: 'Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart',
+	roles: 'Vorgegebene und eigene Rollen mit ihren Berechtigungen',
+	server: 'Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken',
+	sessions: 'Die Browser, in denen ein Konto angemeldet ist',
+	settings: 'Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail',
+	users: 'Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern'
+};
 
 // The icon of each group's page, from src/icons: the icon of the console's page on the same
 // thing where there is one. A group the command table gains needs its line here, or the
 // script stops.
-const ICONS: Record<string, string> = {};
+const ICONS: Record<string, string> = {
+	account: 'person',
+	'api-tokens': 'key',
+	audit: 'policy',
+	departments: 'apartment',
+	ldap: 'account_tree',
+	notifications: 'notifications_active',
+	oidc: 'login',
+	'panel-access': 'shield',
+	pbx: 'dns',
+	roles: 'admin_panel_settings',
+	server: 'dns',
+	sessions: 'devices',
+	settings: 'settings',
+	users: 'badge'
+};
 
 /** The folder with clidocs' output: the one given, or one clidocs writes now from the checkout given */
 function clidocsFolder(given: string | undefined): string {
@@ -102,6 +132,8 @@ function adapt(md: string): string {
 			continue;
 		}
 		const linked = line
+			.replace(/\b(\d+) KiB\b/g, (_, kib: string) => `${(Number(kib) * 1024).toLocaleString('en-US')} bytes`)
+			.replace('Make one in the console under Your account, API tokens.', 'Make one in [API tokens](/docs/administration/api-tokens) in the console.')
 			.replace('[excluded.md](excluded.md)', '[Routes without a command](excluded.md)')
 			.replace(/\]\(([a-z][a-z0-9-]*)\.md\)/g, (_, name: string) => `](/docs/${REF}/${pageOf(name)})`);
 		const row = linked.startsWith('|');
@@ -129,7 +161,20 @@ const groupCount = d.counts.groups;
 // The reference's own page: what clidocs put in index.md, without its h1
 {
 	const body = adapt(read('index.md').replace(/^# .*\n+/, ''));
-	const [summary, ...rest] = body.split('\n\n');
+	const groups = body.slice(body.indexOf('## Groups'));
+	const germanHeadings: Record<string, string> = {
+		'Groups': 'Gruppen {#groups}',
+		'Commands of the command line itself': 'Befehle der Kommandozeile {#commands-of-the-command-line-itself}',
+		'Flags for every command': 'Flags für alle Befehle {#flags-for-every-command}',
+		'Environment': 'Umgebung {#environment}',
+		'Exit codes': 'Exit-Codes {#exit-codes}',
+		'AI agents': 'KI-Agenten {#ai-agents}'
+	};
+	const germanBody = groups
+		.replace(/^## (.+)$/gm, (heading, title: string) => germanHeadings[title] ? `## ${germanHeadings[title]}` : heading)
+		.replace('| Group | What it is for | Commands |', '| Gruppe | Zweck | Befehle |')
+		.replace(/^(\| \[([^\]]+)\]\([^)]+\) \| )[^|]+(\| \d+ \|)$/gm,
+			(row, start: string, group: string, end: string) => GERMAN[group] ? `${start}${GERMAN[group]}. ${end}` : row);
 	put(
 		`docs/${REF}.md`,
 		frontMatter({
@@ -140,7 +185,7 @@ const groupCount = d.counts.groups;
 			quoted: true,
 			icon: 'menu_book'
 		}) +
-			`${summary}\n\nThis reference is made from the server's command table: ${commands} commands in ${groupCount} groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.\n\n${rest.join('\n\n')}`
+			`Look up ${commands} commands in ${groupCount} groups. Each group lists the arguments, flags, required permissions and API routes. See [Install and sign in](/docs/command-line/use-the-cli) to get started.\n\n${groups}`
 	);
 	put(
 		`de/docs/${REF}.md`,
@@ -151,7 +196,7 @@ const groupCount = d.counts.groups;
 			fold: true,
 			quoted: true
 		}) +
-			`Die Referenz aller Befehle der Kommandozeile neopbx, erzeugt aus der Befehlstabelle des Servers: ${commands} Befehle in ${groupCount} Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.\n\nDer Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit \`--help\` zeigt.\n\n${body}`
+			`Schlage ${commands} Befehle in ${groupCount} Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.\n\nDie Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit \`--help\` zeigt.\n\n${germanBody}`
 	);
 }
 
@@ -216,4 +261,4 @@ if (fs.existsSync(anchorsFile)) {
 	fs.writeFileSync(anchorsFile, JSON.stringify(anchors, null, '\t') + '\n');
 }
 
-console.log(`Wrote ${pages.size} pages: ${commands} commands in ${groupCount} groups, ${d.excluded.length} routes left out, from the release ${d.version}`);
+console.log(`Wrote ${pages.size} pages: ${commands} commands in ${groupCount} groups, ${d.excluded.length} routes left out, from product source`);

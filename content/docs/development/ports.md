@@ -1,25 +1,23 @@
 ---
 title: Ports
-description: The ports NeoPBX is planned to use by default: the console and API, SIP, the audio of calls, and Asterisk's own interface on the server itself.
+description: The default ports for the console, reverse proxy and Asterisk in a Docker installation.
 order: 2
 icon: lan
+related: /docs/server/asterisk, /docs/server/settings
 ---
 
-These are the default ports in NeoPBX's plan. Each one is a setting, so a
-server can use other ports. This table is the one place in the docs that
-lists them.
+The Docker containers use the host's network. The console and API share one plain HTTP listener. Asterisk uses its own ports for SIP, media and the local link to the server.
 
-| Port | Protocol | What it carries |
-|---|---|---|
-| 3376 | TCP | The web console, the API, the web caller and phone provisioning, over plain HTTP |
-| 443 | TCP | The same over HTTPS, when NeoPBX holds the certificate itself. The web caller's SIP over WebSocket goes through this port too |
-| 5060 | UDP and TCP | SIP: phones and trunks |
-| 5061 | TCP | SIP over TLS |
-| 10000 to 10999 | UDP | RTP: the audio of calls |
-| 8088 | TCP | Asterisk's HTTP server and the Asterisk REST Interface (ARI), only on 127.0.0.1 |
+| Port | Protocol | What it carries | Setting |
+|---|---|---|---|
+| 3376 | TCP | Console and HTTP API. The Docker image listens on all addresses by default. | `NEOPBX_PORT` and `NEOPBX_HOST` |
+| 443 | TCP | HTTPS for the console and API if you put a reverse proxy in front. | Set in the reverse proxy. |
+| 5060 | UDP and TCP | SIP listener for Asterisk. | `NEOPBX_SIP_PORT` |
+| 5061 | TCP | Configured port for SIP over TLS. The development stack leaves that listener off. | `NEOPBX_SIP_TLS_PORT` |
+| 10000 to 10999 | UDP | Asterisk RTP range for audio and video. | `NEOPBX_RTP_PORT_START` and `NEOPBX_RTP_PORT_END` |
+| 4000 to 4999 | UDP | Asterisk's configured T.38 fax range. | Fixed. |
+| 8088 | TCP | Asterisk HTTP and the Asterisk REST Interface (ARI) on loopback. | `NEOPBX_ASTERISK_ARI_URL` |
 
 ## What stays inside
 
-Asterisk's HTTP server and ARI never listen on an outside address. NeoPBX
-writes Asterisk's configuration itself and binds them to 127.0.0.1, so only
-the NeoPBX server on the same machine reaches them.
+The server writes the loopback address into Asterisk's configuration so it can reach ARI on the same host. Keep ARI on loopback. When you [put HTTPS in front of the console](/docs/getting-started/install#put-https-in-front-of-the-console), restrict direct access to the console port as well.

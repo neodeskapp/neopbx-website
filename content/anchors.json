@@ -1,4 +1,164 @@
 {
+	"administration/api-tokens": [
+		"create-a-token",
+		"use-or-revoke-a-token"
+	],
+	"administration/audit-log": [
+		"find-an-entry",
+		"access-and-retention"
+	],
+	"administration/console": [
+		"search",
+		"language-and-theme",
+		"your-account"
+	],
+	"administration/departments": [
+		"members",
+		"multi-company-mode"
+	],
+	"administration/identity": [
+		"connect-an-openid-connect-provider",
+		"connect-an-ldap-directory",
+		"accounts-and-roles"
+	],
+	"administration/passkeys": [
+		"add-a-passkey",
+		"sign-in-with-a-passkey",
+		"manage-your-keys"
+	],
+	"administration/roles": [
+		"built-in-roles",
+		"make-a-custom-role",
+		"panel-access"
+	],
+	"administration/sign-in": [
+		"passwords",
+		"second-factor",
+		"lockout",
+		"sessions",
+		"network-allow-list",
+		"sign-in-as-another-account"
+	],
+	"administration/users": [
+		"add-an-account",
+		"change-access"
+	],
+	"command-line/reference": [
+		"groups",
+		"commands-of-the-command-line-itself",
+		"flags-for-every-command",
+		"environment",
+		"exit-codes",
+		"ai-agents"
+	],
+	"command-line/reference/account": [
+		"neopbx-account-show"
+	],
+	"command-line/reference/api-tokens": [
+		"neopbx-api-tokens-current",
+		"neopbx-api-tokens-list",
+		"neopbx-api-tokens-revoke"
+	],
+	"command-line/reference/audit": [
+		"neopbx-audit-list"
+	],
+	"command-line/reference/departments": [
+		"neopbx-departments-create",
+		"neopbx-departments-delete",
+		"neopbx-departments-list",
+		"neopbx-departments-member-remove",
+		"neopbx-departments-member-set",
+		"neopbx-departments-members",
+		"neopbx-departments-show",
+		"neopbx-departments-update"
+	],
+	"command-line/reference/ldap": [
+		"neopbx-ldap-change",
+		"neopbx-ldap-show",
+		"neopbx-ldap-test"
+	],
+	"command-line/reference/notifications": [
+		"neopbx-notifications-list",
+		"neopbx-notifications-read",
+		"neopbx-notifications-read-all"
+	],
+	"command-line/reference/oidc": [
+		"neopbx-oidc-add",
+		"neopbx-oidc-change",
+		"neopbx-oidc-discover",
+		"neopbx-oidc-get",
+		"neopbx-oidc-list",
+		"neopbx-oidc-options",
+		"neopbx-oidc-remove"
+	],
+	"command-line/reference/panel-access": [
+		"neopbx-panel-access-role",
+		"neopbx-panel-access-role-set",
+		"neopbx-panel-access-user",
+		"neopbx-panel-access-user-set"
+	],
+	"command-line/reference/pbx": [
+		"neopbx-pbx-apply",
+		"neopbx-pbx-restart",
+		"neopbx-pbx-status"
+	],
+	"command-line/reference/roles": [
+		"neopbx-roles-catalog",
+		"neopbx-roles-create",
+		"neopbx-roles-delete",
+		"neopbx-roles-list",
+		"neopbx-roles-permissions-set",
+		"neopbx-roles-show",
+		"neopbx-roles-update"
+	],
+	"command-line/reference/routes-left-out": [],
+	"command-line/reference/server": [
+		"neopbx-server-health",
+		"neopbx-server-languages",
+		"neopbx-server-metrics",
+		"neopbx-server-openapi"
+	],
+	"command-line/reference/sessions": [
+		"neopbx-sessions-end",
+		"neopbx-sessions-end-all",
+		"neopbx-sessions-list"
+	],
+	"command-line/reference/settings": [
+		"neopbx-settings-accounts",
+		"neopbx-settings-appearance",
+		"neopbx-settings-appearance-set",
+		"neopbx-settings-general",
+		"neopbx-settings-general-set",
+		"neopbx-settings-mail",
+		"neopbx-settings-mail-outbox",
+		"neopbx-settings-mail-test",
+		"neopbx-settings-network",
+		"neopbx-settings-network-set",
+		"neopbx-settings-picture-remove",
+		"neopbx-settings-picture-upload",
+		"neopbx-settings-theme-create",
+		"neopbx-settings-theme-delete",
+		"neopbx-settings-theme-update"
+	],
+	"command-line/reference/users": [
+		"neopbx-users-avatar",
+		"neopbx-users-avatars",
+		"neopbx-users-create",
+		"neopbx-users-delete",
+		"neopbx-users-disable",
+		"neopbx-users-enable",
+		"neopbx-users-list",
+		"neopbx-users-password-link",
+		"neopbx-users-show",
+		"neopbx-users-system-role",
+		"neopbx-users-update"
+	],
+	"command-line/use-the-cli": [
+		"install-the-command-line",
+		"sign-in",
+		"read-output-and-list-pages",
+		"serve-mcp-tools"
+	],
 	"development/api-reference": [
 		"base-address",
 		"json-responses",
@@ -54,6 +214,17 @@
 	"development/ports": [
 		"what-stays-inside"
 	],
+	"getting-started/first-sign-in": [
+		"use-the-account-made-by-the-installer",
+		"set-up-the-first-owner-in-the-browser",
+		"set-the-defaults"
+	],
+	"getting-started/install": [
+		"prepare-a-linux-host",
+		"build-and-save-the-images",
+		"start-neopbx",
+		"put-https-in-front-of-the-console"
+	],
 	"project/follow-the-work": [
 		"where-the-work-happens",
 		"hear-about-the-first-release",
@@ -68,5 +239,34 @@
 	"project/neodesk-and-asterisk": [
 		"neodesk",
 		"asterisk"
+	],
+	"server/appearance": [
+		"name-and-images",
+		"colours-and-themes"
+	],
+	"server/asterisk": [
+		"check-the-connection",
+		"change-the-call-network",
+		"apply-or-restart"
+	],
+	"server/docker-maintenance": [
+		"check-the-containers",
+		"apply-settings-and-updates",
+		"where-the-data-lives",
+		"back-up-the-data"
+	],
+	"server/mail": [
+		"set-up-the-smtp-server",
+		"send-a-test-mail",
+		"password-links-and-notices",
+		"check-the-outbox"
+	],
+	"server/settings": [
+		"where-settings-come-from",
+		"server-environment-variables",
+		"listener-storage-and-console",
+		"language-time-and-metrics",
+		"sign-in-and-request-limits",
+		"asterisk-and-media"
 	]
 }

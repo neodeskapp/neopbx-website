@@ -1,0 +1,25 @@
+---
+title: Einen Passkey nutzen
+description: Füge einen Passkey oder Sicherheitsschlüssel hinzu, melde dich damit an und verwalte die Schlüssel deines Kontos.
+order: 9
+---
+
+Öffne die Konsole unter ihrem Hostnamen mit HTTPS, um Passkeys zu nutzen. Ein Passkey gehört zu diesem Hostnamen. Hat ein Administrator unter **Einstellungen** und **Allgemein** eine **Konsolenadresse** gesetzt, öffne die Konsole unter dieser Adresse, wenn du einen Passkey hinzufügst oder nutzt.
+
+## Passkey hinzufügen {#add-a-passkey}
+
+Öffne **Dein Konto** und gehe zu **Passkeys**. Wähle **Passkey hinzufügen…** und bestätige deine Identität, wenn die Konsole danach fragt. Gib dem Schlüssel einen Namen und folge dem Browserdialog, um ihn auf einem Gerät zu speichern oder einen Sicherheitsschlüssel zu verwenden.
+
+![Der Abschnitt Passkeys in Dein Konto vor dem Hinzufügen eines Schlüssels](shot:passkeys)
+
+Ist das dein erster zweiter Faktor, zeigt NeoPBX Wiederherstellungscodes. Speichere sie, bevor du die Seite verlässt. Jeder Code funktioniert einmal und hilft dir bei der Anmeldung, wenn du den Schlüssel verlierst.
+
+## Mit Passkey anmelden {#sign-in-with-a-passkey}
+
+Wähle auf der Anmeldeseite **Mit Passkey anmelden**. Dein Gerät braucht einen Passkey, den es ohne Benutzernamen findet, und es muss dich prüfen, etwa mit deiner Geräte-PIN oder deinem Fingerabdruck. Wenn du mit einem Passwort beginnst, kannst du im zweiten Schritt **Passkey verwenden** wählen. Falls vorhanden, geht auch ein Authenticator- oder Wiederherstellungscode.
+
+Ein Administrator kann unter **Einstellungen** und **Anmeldung** die Option **Nur mit Passkey anmelden** ausschalten. Dann kannst du einen Passkey weiterhin nach dem Passwort verwenden.
+
+## Schlüssel verwalten {#manage-your-keys}
+
+Mit dem Menü unter **Passkeys** kannst du einen Schlüssel umbenennen oder entfernen. Wenn du die Authenticator-App entfernst, bleiben deine Passkeys erhalten. Verlangt der Server einen zweiten Faktor, behalte für Konten mit Passwort mindestens einen Anmeldefaktor.

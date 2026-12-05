@@ -1,0 +1,145 @@
+---
+title: Routen ohne Befehl
+description: Die Routen der API, die die Kommandozeile auslässt, und der Grund für jede.
+order: 100
+quoted: true
+---
+
+Die Gründe stehen hier auf Englisch, wie der Generator der Kommandozeile sie schreibt.
+
+Every route of the server has a command, or is here with the reason. `neopbx api` still sends any request.
+
+"Forgot password" on the sign-in page, for a person who cannot sign in; the command line signs in with a token. neopbx users password-link --send-mail sends a link for someone else.
+
+- `POST /api/auth/password-reset`
+
+A script of the web console: open the console in a browser.
+
+- `GET /console-boot.js`
+
+Changing the mail settings needs a step-up in the browser, because they hold a password; API tokens cannot use it. neopbx settings mail shows them.
+
+- `PUT /api/settings/mail`
+
+Changing the sign-in settings needs a step-up in the browser; API tokens cannot use it. neopbx settings accounts shows them; on the server, neopbx local console-allow-from clear empties the allow list.
+
+- `PATCH /api/settings/accounts`
+
+First-run setup makes the owner once and signs that browser in with a cookie, which the command line does not keep. Make a token in the console afterwards and run neopbx login.
+
+- `POST /api/setup`
+
+Making API tokens needs a browser session: a token never makes another token. Make one in [API tokens](/docs/administration/api-tokens) in the console.
+
+- `POST /api/tokens`
+
+New recovery codes need a step-up in the browser and are shown once there; API tokens cannot use it.
+
+- `POST /api/me/second-factor/recovery-codes`
+
+Second-factor enrolment shows a QR code for an authenticator app and needs a browser session; API tokens cannot use it.
+
+- `POST /api/me/second-factor/totp`
+- `POST /api/me/second-factor/totp/confirm`
+
+Sign in as happens in a browser after a step-up: API tokens and the command line cannot view NeoPBX as another account.
+
+- `POST /api/impersonation/extend`
+- `POST /api/impersonation/start`
+- `POST /api/impersonation/stop`
+
+Signing in and out, second factors, passwords and step-up happen in the browser; API tokens cannot use them.
+
+- `GET /api/auth/oidc/step-up`
+- `POST /api/auth/login`
+- `POST /api/auth/login/second-factor`
+- `POST /api/auth/passkey`
+- `POST /api/auth/passkey/options`
+- `POST /api/auth/step-up`
+- `POST /api/auth/step-up/passkey`
+
+Signing in and out, second factors, passwords and step-up happen in the browser; API tokens cannot use them. neopbx logout forgets the token, --revoke also revokes it.
+
+- `POST /api/auth/logout`
+
+Signing in and out, second factors, passwords and step-up happen in the browser; API tokens cannot use them. neopbx sessions end-all signs another account out everywhere.
+
+- `POST /api/auth/logout-everywhere`
+
+Starts a sign-in through a provider in the browser; neopbx oidc options lists the providers.
+
+- `GET /api/auth/oidc/{id}/start`
+
+The console's colours and icon, which every page of the web console loads in the browser.
+
+- `GET /branding/favicon.svg`
+- `GET /branding/logo`
+- `GET /branding/logo-dark`
+- `GET /css/branding.css`
+
+The console's idle warning reads its browser session here; a token has no session. neopbx whoami checks the token.
+
+- `GET /api/auth/verify`
+
+The console's texts in one language, which the web app loads for itself. Translators work in the language files; neopbx api GET /api/i18n/strings/&lt;code> still reads them.
+
+- `GET /api/i18n/strings/{code}`
+
+The identity provider calls it during a browser sign-in; nobody calls it by hand.
+
+- `GET /api/auth/oidc/callback`
+
+The language picker of the sign-in page; it sets a cookie for the browser. neopbx account show names your account's language, neopbx users update changes it.
+
+- `PUT /api/console/language`
+
+The search box of the web console, whose answers link to console pages; the list commands take --search.
+
+- `GET /api/search`
+
+The sign-in page's state and its CSRF token, for a browser before it signs in.
+
+- `GET /api/auth/state`
+
+Turning another account's second factor off needs a step-up in the browser; API tokens cannot use it. On the server: neopbx local reset-password USERNAME --remove-second-factor.
+
+- `DELETE /api/users/{id}/second-factor`
+
+Turning your own second factor off needs a step-up in the browser; API tokens cannot use it.
+
+- `DELETE /api/me/second-factor`
+
+Used by the person who got a password link, in the browser, not by an admin. neopbx users password-link makes the link.
+
+- `GET /api/auth/password-links/{token}`
+- `POST /api/auth/password-links/{token}`
+
+What the web console loads for its own pages and layout.
+
+- `GET /api/console/bootstrap`
+- `GET /api/console/strings/{lang}`
+
+Your own accessibility settings for the web console (motion, contrast): they only change how the console looks in a browser, and API tokens cannot change them.
+
+- `PUT /api/accessibility`
+
+Your own account's sign-in data: API tokens cannot change it (a stolen token must not lock its owner out). Change it under Your account in the console.
+
+- `PATCH /api/me`
+- `PUT /api/me/password`
+
+Your own account's sign-in data: API tokens cannot change it (a stolen token must not lock its owner out). Change it under Your account in the console. neopbx sessions end ends another account's session.
+
+- `DELETE /api/me/sessions/{id}`
+
+Your own browsers' sign-ins: API tokens cannot read or end them. See them under Your account in the console. neopbx sessions list shows another account's sessions.
+
+- `GET /api/me/sessions`
+
+Your own passkeys are sign-in data: API tokens cannot read or change them, and adding one needs the browser's authenticator. Manage them under Your account in the console.
+
+- `DELETE /api/me/passkeys/{id}`
+- `GET /api/me/passkeys`
+- `PATCH /api/me/passkeys/{id}`
+- `POST /api/me/passkeys`
+- `POST /api/me/passkeys/options`

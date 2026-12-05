@@ -104,11 +104,12 @@ ${unfolded(s.items, current)
  * back at that height, so it stays under the pointer; a page reached another way keeps
  * the list's position, and a current entry that is out of view is moved to the middle.
  * A list that is not shown (the panel on narrow screens) is left alone until docs.js
- * calls this again when the panel opens. It places the list once on each page.
+ * calls this again when the panel opens. It waits for the sidebar font before showing the list, so wrapped links have their
+ * final height when it places the list.
  */
 const SIDEBAR_SCRIPT = `(function(){
-var side=document.getElementById('sidebar'),done=false;
-function place(){
+var side=document.getElementById('sidebar'),done=false,waiting=false;
+function position(){
 var box=side.getBoundingClientRect();
 if(done||!box.height)return;
 done=true;
@@ -123,6 +124,18 @@ if(!here)return;
 var at=here.getBoundingClientRect(),top=Math.max(box.top,0),bottom=Math.min(box.bottom,innerHeight);
 if(at.top>=top&&at.bottom<=bottom)return;
 side.scrollTop+=clicked?(at.top<top?at.top-top:at.bottom-bottom):at.top-(top+bottom-at.height)/2;
+}
+function place(){
+if(done||waiting||!side.getBoundingClientRect().height)return;
+var font='15px "IBM Plex Sans"';
+if(!document.fonts||document.fonts.check(font)){position();return}
+waiting=true;
+side.style.visibility='hidden';
+document.fonts.load(font).catch(function(){}).then(function(){
+waiting=false;
+position();
+side.style.visibility='';
+});
 }
 window.SiteSidebar=place;
 place();

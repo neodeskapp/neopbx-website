@@ -43,7 +43,7 @@ const WATCH = `(() => {
 	const tick = () => {
 		const side = document.getElementById('sidebar');
 		const here = side && side.querySelector('a[aria-current="page"]');
-		if (here && side.getBoundingClientRect().height) {
+		if (here && side.getBoundingClientRect().height && getComputedStyle(side).visibility === 'visible') {
 			const box = side.getBoundingClientRect(), at = here.getBoundingClientRect();
 			window.__frames.push({ scroll: Math.round(side.scrollTop), top: Math.round(at.top), bottom: Math.round(at.bottom), from: Math.round(Math.max(box.top, 0)), to: Math.round(Math.min(box.bottom, innerHeight)) });
 		}

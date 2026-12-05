@@ -1,0 +1,64 @@
+---
+title: neopbx pbx
+description: 3 Befehle. Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart.
+order: 9
+quoted: true
+---
+
+Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart.
+
+Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx pbx --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx pbx apply
+
+Write Asterisk's configuration now and reload the modules that read it.
+
+The server does this by itself after every change; this command does it at once. Files that differ from the server's data are written again, files changed by hand included; the custom folder is never touched. Files Asterisk reads only at its start are named in restart_files: run neopbx pbx restart for them.
+
+```text quoted
+neopbx pbx apply [flags]
+```
+
+Needs the permission server.config; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/pbx/apply`.
+
+```bash quoted
+neopbx pbx apply
+neopbx pbx apply --value restart_needed
+```
+
+## neopbx pbx restart
+
+Restart Asterisk, once no call is up or at once.
+
+With --when idle Asterisk keeps taking calls and restarts once none is up; with --when now it restarts at once and ends every call. The server never restarts Asterisk by itself.
+
+```text quoted
+neopbx pbx restart --when idle|now [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--when idle\|now` | idle: once no call is up; now: at once, ending every call (required) |
+
+Needs the permission server.config; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; runs something on the server or a phone. Calls `POST /api/pbx/restart`.
+
+```bash quoted
+neopbx pbx restart --when idle --yes
+```
+
+## neopbx pbx status
+
+Show the link to Asterisk: whether it is up, the applied configuration and whether Asterisk needs a restart.
+
+Also shows Asterisk's version and start, the last failed apply, and how many devices are registered and how many calls are up. On a server that runs without Asterisk only enabled is false.
+
+```text quoted
+neopbx pbx status [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/pbx/status`.
+
+```bash quoted
+neopbx pbx status
+neopbx pbx status --value restart
+```

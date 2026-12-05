@@ -5,8 +5,7 @@ order: 2
 ---
 
 NeoPBX steht neben zwei anderen Projekten: NeoDesk, mit dem es Aussehen und
-Code teilt, und Asterisk, das seine Anrufe trägt. Diese Seite beschreibt den
-Entwurf, wie er geplant ist; nichts davon ist schon veröffentlicht.
+Code teilt, und Asterisk, das seine Anrufe trägt. NeoPBX ist noch nicht veröffentlicht.
 
 ## NeoDesk {#neodesk}
 
@@ -33,21 +32,7 @@ andere.
 ## Asterisk {#asterisk}
 
 [Asterisk](https://www.asterisk.org) ist eine Open-Source-Telefonie-Engine.
-NeoPBX nutzt sie für SIP und den Ton der Anrufe und trifft die Entscheidungen
-selbst:
-
-- **Ein eigener Build:** NeoPBX bringt einen eigenen Asterisk-Build mit, fest
-  auf ein Release mit Langzeitunterstützung eingestellt, und nutzt nicht das
-  der Linux-Distribution. Das Docker-Image und die Installation ohne Docker
-  nutzen denselben Build.
-- **Jeder Anruf geht durch NeoPBX:** Asterisk gibt jeden Anruf über das
-  Asterisk REST Interface (ARI) an den Go-Server von NeoPBX, und der Server
-  entscheidet, was damit passiert: Routing, Weiterleitung, Warteschlangen,
-  Voicemail und der Rest. Deshalb ist jede Funktion über die API erreichbar.
-- **Konfiguration aus NeoPBX:** NeoPBX schreibt die Konfiguration von Asterisk
-  aus seinen eigenen Einstellungen. Niemand bearbeitet sie von Hand.
-- **Eine Rückfallebene:** Ist der Go-Server nicht erreichbar, leitet Asterisk
-  Notrufe trotzdem an den Notruf-Trunk weiter und lässt bei eingehenden
-  Anrufen ein Ausweichziel klingeln.
-
-Die Ports, die beide nutzen, stehen unter [Ports](/docs/development/ports).
+Der Docker-Entwicklungsstand nutzt das Asterisk-Image von NeoPBX für SIP und Medien.
+NeoPBX schreibt die Konfiguration, verbindet sich über das Asterisk REST Interface
+(ARI) und verarbeitet Anrufe im Server. Die Konsole zeigt den
+[Zustand der Verbindung](/docs/server/asterisk).

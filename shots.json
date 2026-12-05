@@ -1,8 +1,283 @@
 {
-	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps, annotations}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then. NeoPBX has no console yet, so there are no shots; the first docs page about the console adds them here.",
-	"base": "http://localhost:3376",
-	"viewport": { "width": 1280, "height": 800 },
-	"scale": 1.25,
-	"resolve": {},
-	"shots": []
+  "about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A shot is {name, path, steps, annotations}. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then.",
+  "base": "http://localhost:3376",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scale": 1,
+  "resolve": {},
+  "shots": [
+    {
+      "name": "sign-in",
+      "path": "/login",
+      "steps": [
+        {
+          "waitFor": "#username"
+        },
+        {
+          "waitFor": "role=link[name=\"Sign in with Fernhill Login\"]"
+        },
+        {
+          "replaceText": [
+            "(?:localhost|127\\.0\\.0\\.1)(?::\\d+)?",
+            "pbx.fernhill.example"
+          ]
+        }
+      ],
+      "signedIn": false,
+      "viewport": {
+        "width": 960,
+        "height": 850
+      }
+    },
+    {
+      "name": "console",
+      "path": "/account",
+      "steps": [
+        {
+          "waitFor": "#preferences"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "path": "/users",
+      "steps": [
+        {
+          "waitFor": "text=Clara Fernhill"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "departments",
+      "path": "/departments",
+      "steps": [
+        {
+          "waitFor": "main >> text=Fernhill IT"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "path": "/roles",
+      "steps": [
+        {
+          "waitFor": "main >> text=Owner"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sign-in-settings",
+      "path": "/settings?tab=signin",
+      "steps": [
+        {
+          "waitFor": "#session-idle"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 1040
+      }
+    },
+    {
+      "name": "api-token",
+      "path": "/tokens",
+      "steps": [
+        {
+          "click": "role=button[name=\"New token\"]"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "path": "/audit",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appearance",
+      "path": "/settings?tab=appearance",
+      "steps": [
+        {
+          "waitFor": "text=Theme and colours"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 1040
+      }
+    },
+    {
+      "name": "call-network",
+      "path": "/settings?tab=network",
+      "steps": [
+        {
+          "waitFor": "text=Audio and video"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 1040
+      }
+    },
+    {
+      "name": "phone-system",
+      "path": "/phone-system",
+      "steps": [
+        {
+          "waitFor": "text=Asterisk is switched off on this server"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "single-sign-on",
+      "path": "/settings?tab=sso",
+      "steps": [
+        {
+          "waitFor": "main >> text=Fernhill Login"
+        },
+        {
+          "replaceText": [
+            "http://(?:localhost|127\\.0\\.0\\.1):\\d+(?=/api/auth/oidc/callback)",
+            "https://pbx.fernhill.example"
+          ]
+        },
+        {
+          "replaceText": [
+            "http://127\\.0\\.0\\.1:\\d+",
+            "https://id.fernhill.example"
+          ]
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "directory",
+      "path": "/settings?tab=directory",
+      "steps": [
+        {
+          "waitFor": "#ldap-host"
+        },
+        {
+          "replaceText": [
+            "127\\.0\\.0\\.1(?:(?::\\d+)|(?:/\\d+))?",
+            "directory.fernhill.example"
+          ]
+        },
+        {
+          "replaceText": [
+            "-----BEGIN CERTIFICATE-----[\\s\\S]*?-----END CERTIFICATE-----",
+            "Example CA certificate"
+          ]
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "passkeys",
+      "path": "/account#passkeys",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Add a passkey…\"]"
+        },
+        {
+          "scroll": "#passkeys"
+        }
+      ],
+      "clip": "#passkeys",
+      "pad": 12
+    },
+    {
+      "name": "mail-settings",
+      "path": "/settings?tab=mail",
+      "steps": [
+        {
+          "waitFor": "#mail-host"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    }
+  ]
 }

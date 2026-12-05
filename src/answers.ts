@@ -18,7 +18,7 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Can I use NeoPBX yet?',
-			a: 'No. NeoPBX is being built and has no release. There is nothing to install yet, and the code in the repository is not meant for real calls. See [Follow the work](/docs/project/follow-the-work).'
+			a: 'You can try a development build. NeoPBX has no release yet. Keep the build off real calls. See [Install a development build](/docs/getting-started/install).'
 		},
 		{
 			q: 'How does NeoPBX relate to NeoDesk and Asterisk?',
@@ -36,7 +36,7 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Kann ich NeoPBX schon nutzen?',
-			a: 'Nein. NeoPBX entsteht gerade und hat noch kein Release. Es gibt noch nichts zu installieren, und der Code im Repository ist nicht für echte Anrufe gedacht. Mehr unter [Die Arbeit verfolgen](/docs/project/follow-the-work).'
+			a: 'Du kannst einen Entwicklungsstand ausprobieren. NeoPBX ist noch nicht veröffentlicht. Verwende den Entwicklungsstand ohne echte Anrufe. Mehr unter [Einen Entwicklungsstand installieren](/docs/getting-started/install).'
 		},
 		{
 			q: 'Wie hängt NeoPBX mit NeoDesk und Asterisk zusammen?',

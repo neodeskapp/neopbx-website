@@ -125,9 +125,7 @@ heading of the old page still land on it. The build stops when an old address
 is a page again or leads to no page.
 
 A new section needs a folder under `content/docs` and an entry in
-`site.config.ts`, with its German label and intro in `src/i18n.ts`. A section
-without pages is not shown: `command-line` waits there for the command
-reference.
+`site.config.ts`, with its German label and intro in `src/i18n.ts`. A section without pages is hidden.
 
 ## The brand page
 
@@ -215,9 +213,9 @@ docs changes.
 
 ## The command reference
 
-The product will have a generator, `neopbx-server/cmd/clidocs`, that writes
+The product has a generator, `neopbx-server/cmd/clidocs`, that writes
 the command reference from the command table the `neopbx` command line runs
-on. Until it does, there is no reference.
+on.
 
 ```sh
 node cli-reference.ts ../neopbx
@@ -227,8 +225,7 @@ Given a checkout of neodeskapp/neopbx, the script runs clidocs there
 (`go run ./cmd/clidocs` with the checkout's `VERSION`) and writes
 `content/docs/command-line/reference.md`, one page per command group under
 `content/docs/command-line/reference/` and `routes-left-out.md`, and the same
-in German. Given a folder clidocs wrote, it uses that. While the product has
-no clidocs, it says so and changes nothing. Each group needs its German
+in German. Given a folder clidocs wrote, it uses that. Each group needs its German
 summary in `GERMAN` and its icon in `ICONS` in the script, or the script
 stops. Each run makes the folders new and drops these pages' recorded heading
 ids from `content/anchors.json`.
@@ -470,8 +467,11 @@ Screenshots come from a running NeoPBX console and are in
    NP_URL=<console-address> NP_ADMIN_PASSWORD_FILE=<file> node shots.ts <name>
    ```
 
-   Put the console's address in place of `<console-address>` and a file with
-   the admin password in place of `<file>`.
+   Use the product's [test stack](https://github.com/neodeskapp/neopbx/blob/main/docs/test-stack.md)
+   with Fernhill IT data. Set the address to that instance's URL and point
+   `NP_ADMIN_PASSWORD_FILE` at `e2e_password` in its secrets folder. The
+   default account is `e2e_owner`; `NP_ADMIN_USER` selects another account.
+   Use `localhost` in the address so the browser can show passkey controls.
 3. Put it on the page with the name, without the theme:
 
    ```markdown
@@ -482,8 +482,7 @@ The page shows the version that fits the reader's theme. The alt text says
 what the picture shows, in one sentence. A shot that would show a secret hides
 it with a `mask` annotation, and a password a shot types goes in as `env:NAME`
 from an environment variable, never into `shots.json`. A run of every shot
-deletes the screenshots `shots.json` no longer names. NeoPBX has no console
-yet, so `shots.json` names no shots and `node shots.ts` does nothing.
+deletes the screenshots `shots.json` no longer names.
 
 A picture of something other than the console is hosted on img.rath.li and
 written as `![alt](https://img.rath.li/<path>.png "1520x1867")`, with its size

@@ -416,7 +416,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 	/* ---- 6.1 display headings reflow ---- */
 	async 'reflow'() {
 		const spacing = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
-		for (const p of ['/', '/de/', '/docs/', '/de/docs/', '/brand/', '/de/brand/', '/imprint/', '/de/imprint/', '/privacy/', '/de/privacy/', '/404.html', '/de/404.html', DOC])
+		for (const p of ['/', '/de/', '/docs/', '/de/docs/', '/brand/', '/de/brand/', '/imprint/', '/de/imprint/', '/privacy/', '/de/privacy/', '/404.html', '/de/404.html', DOC, '/de/docs/development/api-reference/departments/', '/docs/development/api-reference/settings/'])
 			for (const spaced of [false, true]) {
 				const { context, page } = await open(p, { width: 320 });
 				if (spaced) await page.addStyleTag({ content: spacing });

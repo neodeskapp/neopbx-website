@@ -24,13 +24,15 @@ const urls = makeUrls(SITE_URL, DOCS_URL);
 const CASES: Record<string, [string, string][]> = {
 	'/docs/': [
 		['licence', '/docs/project/license/'],
-		['asterisk', '/docs/project/neodesk-and-asterisk/'],
+		['asterisk', '/docs/server/asterisk/'],
+		['neodesk and asterisk', '/docs/project/neodesk-and-asterisk/'],
 		['first release', '/docs/project/follow-the-work/#hear-about-the-first-release'],
 		// Whole words, a number from a table, a typo, another form of the word
 		['ports', '/docs/development/ports/'],
 		['api reference', '/docs/development/api-reference/'],
 		['5061', '/docs/development/ports/'],
-		['tokns', '/docs/development/design/tokens/'],
+		['tokns', '/docs/administration/api-tokens/'],
+		['design tokns', '/docs/development/design/tokens/'],
 		['dialog', '/docs/development/design/layout/'],
 		// A setting a table names in its first column
 		['--control-h', '/docs/development/design/tokens/#controls-and-rows'],
@@ -39,6 +41,7 @@ const CASES: Record<string, [string, string][]> = {
 	],
 	'/de/docs/': [
 		['Lizenz', '/de/docs/project/license/'],
+		['Mehrfirmenbetrieb', '/de/docs/administration/departments/#multi-company-mode'],
 		['API-Referenz', '/de/docs/development/api-reference/'],
 		['Ports', '/de/docs/development/ports/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],

@@ -1,0 +1,144 @@
+/* The header and the footer of every page (src/chrome.ts), and the page edge they share
+   with the content. The build puts this file in front of site.css and into the home
+   page's own styles, so both read the same rules. */
+:root {
+  /* The left and right edge of everything: 16 px on a phone, up to 56 px, and a centred
+     column of 1400 px on wide screens */
+  --edge: max(16px, min(4vw, 56px), calc((100vw - 1400px) / 2));
+  --top: 64px;
+}
+
+/* The link that skips the header, shown when it has focus */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 30;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+/* Text for screen readers only */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.top {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--top);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.top .logo { display: block; flex: none; }
+.top .logo img { display: block; width: 118px; height: 28px; }
+.top-tools { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.top { --top-hover: color-mix(in srgb, var(--text) 9%, transparent); }
+.top-nav { display: flex; flex: none; align-items: center; gap: 2px; margin-left: 16px; }
+.top-nav a, .top-menu-panel a { display: flex; align-items: center; gap: 8px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.top-nav svg, .top-menu-panel svg { flex: none; }
+/* Every entry is a 40 px high target that fills on hover */
+.top-nav a { position: relative; height: 40px; padding: 0 12px; border-radius: 4px; }
+.top-nav a:hover { background: var(--top-hover); }
+/* The entry the page is under: a blue line on the header's lower edge */
+.top-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -12px;
+  left: 12px;
+  height: 2px;
+  background: var(--blue);
+}
+.top-menu-panel a[aria-current] { color: var(--blue); }
+/* The GitHub button: the mark and the name, then the repository's stars */
+.top-github-name, .top-stars { display: flex; align-items: center; }
+.top-github-name { gap: 8px; }
+.top-stars { gap: 5px; font-variant-numeric: tabular-nums; }
+.top-stars[hidden] { display: none; }
+.top-stars svg { color: var(--lime); }
+.top-nav .top-github { gap: 0; height: 36px; margin-left: 6px; padding: 0; border: 1px solid var(--control); }
+.top-nav .top-github:hover { border-color: var(--text); }
+.top-nav .top-github-name { padding: 0 11px 0 10px; }
+.top-nav .top-stars { align-self: stretch; padding: 0 11px 0 9px; border-left: 1px solid var(--control); }
+.top-menu-panel .top-stars { margin-left: auto; color: var(--muted); }
+.top-nav .top-lang { margin-left: 17px; color: var(--muted); }
+.top-nav .top-lang::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: -9px; width: 1px; background: var(--rule); }
+.top-nav .top-lang:hover { color: var(--text); }
+.top-menu-panel a:hover { text-decoration: underline; }
+
+/* Narrow screens: the entries go into a menu that opens without scripts */
+.top-menu { display: none; position: static; flex: none; }
+.top-menu summary {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.top-menu summary::-webkit-details-marker { display: none; }
+.top-menu summary:hover { border-color: var(--muted); }
+.top-menu[open] summary { border-color: var(--text); }
+.top-menu-panel {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px var(--edge) 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+.top-menu-panel a { min-height: 48px; border-bottom: 1px solid var(--rule); }
+.top-menu-panel a:last-child { border-bottom: 0; }
+.top-menu-panel .top-lang { color: var(--muted); }
+
+@media (max-width: 1199px) {
+  .top-nav { display: none; }
+  .top-menu { display: block; }
+}
+
+/* Footer */
+.foot {
+  padding: 28px var(--edge) clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.foot { padding-top: clamp(40px, 5vw, 64px); }
+.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px; }
+.foot p { margin: 0; }
+.foot-about { flex: 1 1 280px; max-width: 30em; }
+.foot-about > p:first-child { font-size: 17px; line-height: 1.5; color: var(--text); }
+.eu-made { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.foot .eu-made { margin-top: 14px; }
+.foot-nav { display: grid; grid-template-columns: repeat(4, auto); gap: 32px clamp(32px, 5vw, 72px); }
+.foot-label { margin-bottom: 10px; font-size: 14px; }
+.foot-group ul { list-style: none; margin: 0; padding: 0; }
+.foot-group a { display: block; padding: 5px 0; color: var(--text); font-weight: 500; text-decoration: none; }
+.foot-group a:hover { text-decoration: underline; }
+.eu-flag { flex: none; border-radius: 2px; }
+.eu-field { fill: #003399; }
+.eu-stars { fill: #ffcc00; }
+.foot .wordmark { display: block; width: 100%; height: auto; margin-top: clamp(56px, 8vw, 120px); }
+@media (max-width: 719px) {
+  .foot-nav { flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .foot-group a { padding: 9px 0; }
+}

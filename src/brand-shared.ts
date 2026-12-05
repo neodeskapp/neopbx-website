@@ -1,0 +1,63 @@
+// What the brand page and the design examples share: escaping, colour swatches,
+// contrast ratios, tables, and the frame that shows one example in the dark and the
+// light theme side by side.
+
+import { formatNumber } from './format.ts';
+
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The theme names under the examples, per language. */
+const THEMES: Record<string, { dark: string; light: string }> = {
+	en: { dark: 'Dark', light: 'Light' },
+	de: { dark: 'Dunkel', light: 'Hell' }
+};
+
+/* ---------- colours ---------- */
+
+export const swatch = (hex: string) => `<span class="swatch" style="background:${hex}"></span><code>${hex}</code>`;
+
+const channel = (v: number) => {
+	const c = v / 255;
+	return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (hex: string) => {
+	const n = hex.replace('#', '');
+	const [r, g, b] = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16));
+	return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+/** The WCAG contrast ratio of two #rrggbb colours. */
+export function contrast(a: string, b: string) {
+	const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+	return (hi + 0.05) / (lo + 0.05);
+}
+
+/** A ratio as the page shows it, "7.1:1" or "7,1:1", rounded down so a shown pass is a pass. */
+export const ratio = (a: string, b: string, code: string) =>
+	`${formatNumber(Math.floor(contrast(a, b) * 10) / 10, code, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1`;
+
+/* ---------- examples in both themes ---------- */
+
+/**
+ * One example in the dark and the light theme, side by side, stacked on narrow
+ * screens. The light copy is hidden from screen readers and from the keyboard, so
+ * the example is read and tabbed through once. build gets a suffix for ids.
+ */
+export function pair(code: string, build: (suffix: string) => string, cls = '') {
+	const g = THEMES[code] ?? THEMES.en;
+	return `
+    <div class="ds-pair${cls ? ` ${cls}` : ''}">
+      <div class="ds ds-dark"><p class="ds-theme">${g.dark}</p>${build('d')}</div>
+      <div class="ds ds-light" aria-hidden="true" inert><p class="ds-theme">${g.light}</p>${build('l')}</div>
+    </div>`;
+}
+
+/** A plain table: a head row and rows of cells, which are HTML. */
+export function table(head: string[], rows: string[][], cls = '') {
+	return `    <div class="table-wrap"><table${cls ? ` class="${cls}"` : ''}>
+      <thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>
+${rows.map((r) => `        <tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+      </tbody>
+    </table></div>`;
+}

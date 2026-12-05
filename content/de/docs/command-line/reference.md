@@ -1,0 +1,103 @@
+---
+title: Befehlsreferenz
+description: Alle Befehle der Kommandozeile neopbx nach Gruppen, die Flags, die jeder Befehl kennt, ihre Umgebungsvariablen und ihre Exit-Codes.
+order: 9
+fold: true
+quoted: true
+---
+
+Schlage 60 Befehle in 12 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+
+Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
+
+## Gruppen {#groups}
+
+| Gruppe | Zweck | Befehle |
+|---|---|---|
+| [account](/docs/command-line/reference/account) | Das Konto, mit dem dein Token arbeitet. | 1 |
+| [api-tokens](/docs/command-line/reference/api-tokens) | API-Token für Skripte und die Kommandozeile. | 3 |
+| [audit](/docs/command-line/reference/audit) | Wer wann, wo und wie etwas geändert hat. | 1 |
+| [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 8 |
+| [notifications](/docs/command-line/reference/notifications) | Benachrichtigungen für das Konto deines Tokens. | 3 |
+| [panel-access](/docs/command-line/reference/panel-access) | Lesen und Ändern in einzelnen Bereichen der Konsole. | 4 |
+| [pbx](/docs/command-line/reference/pbx) | Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart. | 3 |
+| [roles](/docs/command-line/reference/roles) | Vorgegebene und eigene Rollen mit ihren Berechtigungen. | 7 |
+| [server](/docs/command-line/reference/server) | Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken. | 4 |
+| [sessions](/docs/command-line/reference/sessions) | Die Browser, in denen ein Konto angemeldet ist. | 3 |
+| [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk für Anrufe, Darstellung und Anmeldung. | 12 |
+| [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 11 |
+
+## Befehle der Kommandozeile {#commands-of-the-command-line-itself}
+
+| Command | What it does |
+|---|---|
+| `neopbx api` | Send any request to the server's API: neopbx api GET /api/health |
+| `neopbx completion` | Print a shell completion script: bash, zsh or fish |
+| `neopbx config` | Show where the settings come from (never the token) |
+| `neopbx describe` | Print every command with its arguments and permissions, as JSON or Markdown |
+| `neopbx help` | Show help for a group or command: neopbx help server health |
+| `neopbx local` | Run a command of the server binary on this machine (migrate, config check, ...) |
+| `neopbx login` | Save the server's address and an API token for the next commands |
+| `neopbx logout` | Forget the saved token (--revoke also revokes it on the server) |
+| `neopbx mcp` | Serve the commands as tools to an AI agent over MCP (stdio); read only unless --allow-writes |
+| `neopbx version` | Print this command line's version (the server's: neopbx server health) |
+| `neopbx whoami` | Show the account and the token the commands use |
+
+## Flags für alle Befehle {#flags-for-every-command}
+
+| Flag | What it does |
+|---|---|
+| `--url URL` | the server's address (or NEOPBX_URL) |
+| `--token-file FILE` | read the API token from a file (or NEOPBX_TOKEN) |
+| `--token TOKEN` | the API token; it shows in the process list, so prefer NEOPBX_TOKEN or the config file |
+| `--config FILE` | the config file (or NEOPBX_CONFIG); default neopbx/config.json in the user's config folder |
+| `--json` | print the server's answer as JSON |
+| `--value FIELD` | print only this field of the answer, one line per row, for scripts; repeat for more fields, separated by a tab |
+| `-o, --output FILE` | save the answer to a file (downloads) |
+| `--limit N` | for a list: how many rows one page holds |
+| `--offset N` | for a list: how many rows to skip |
+| `--all` | for a list: read every page from --offset on |
+| `-q key=value` | add a query parameter; repeat for more |
+| `-f key=value` | add a text field to the request body |
+| `-F key=json` | add a JSON value to the request body: a number, true or false, a list |
+| `--data JSON` | the whole request body, or @file.json |
+| `--file PATH` | the file to upload, for commands that take one |
+| `-y, --yes` | do not ask before deleting or ending something |
+| `--insecure` | do not check the server's certificate |
+| `--ca-cert FILE` | trust this CA certificate for the server (or NEOPBX_CA_CERT) |
+| `--allow-http` | allow plain HTTP to another machine (or NEOPBX_ALLOW_HTTP=1); the token is not encrypted then |
+| `--timeout 60s` | how long to wait for an answer |
+| `-v, --verbose` | print each request's method, address and status to standard error |
+| `-h, --help` | help for the command |
+
+## Umgebung {#environment}
+
+| Variable | What it is |
+|---|---|
+| `NEOPBX_URL` | the server's address |
+| `NEOPBX_TOKEN` | the API token |
+| `NEOPBX_CONFIG` | the config file |
+| `NEOPBX_CA_CERT` | a CA certificate to trust for the server |
+| `NEOPBX_ALLOW_HTTP` | 1 allows plain HTTP to another machine |
+
+## Exit-Codes {#exit-codes}
+
+| Code | Meaning |
+|---|---|
+| 0 | done |
+| 1 | the server said no for another reason, or something unexpected went wrong |
+| 2 | wrong command, argument or flag |
+| 3 | no token, or the token was refused (HTTP 401) |
+| 4 | the account or the token may not do this (HTTP 403) |
+| 5 | nothing has that id or address (HTTP 404) |
+| 6 | the server refused the input or it clashes with what is there (HTTP 400, 409, 413, 422) |
+| 7 | too many requests, try again later (HTTP 429) |
+| 8 | the server failed (HTTP 5xx) |
+| 9 | the server could not be reached, or its certificate was refused |
+| 10 | the config file cannot be used |
+
+## KI-Agenten {#ai-agents}
+
+`neopbx mcp` serves the commands as MCP tools over standard input and output. It offers only the commands that read, without those that show secrets or run something, unless you allow more. Commands that delete, run something or change who may do what wait for your yes. Give the agent a token of its own with only the permissions it needs.
+
+The routes the command line leaves out are in [Routes without a command](/docs/command-line/reference/routes-left-out).

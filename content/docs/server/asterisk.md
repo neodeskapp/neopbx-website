@@ -1,0 +1,30 @@
+---
+title: Asterisk connection
+seoTitle: Monitor the Asterisk connection - NeoPBX docs
+description: Check the link to Asterisk, apply its configuration and see when it needs a restart.
+order: 1
+icon: dns
+related: /docs/server/docker-maintenance, /docs/development/ports
+---
+
+NeoPBX writes Asterisk's configuration and connects to it through the Asterisk REST Interface (ARI) on the same host. Asterisk handles SIP and media. The console stays available if Asterisk stops, and the server keeps trying to reconnect.
+
+## Check the connection
+
+Open **System**, then **Asterisk**. The page shows the link state. When connected, you can see Asterisk's uptime, active calls and registered devices. You can also see when the server last wrote the configuration and whether files on disk match it. **Asterisk is switched off on this server** means the server is running in console-only mode, as in the sample below.
+
+![The Asterisk page on a test server running with Asterisk switched off](shot:phone-system)
+
+## Change the call network
+
+Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, enter the public IP address or hostname in **External address** and add the CIDR ranges for directly connected phones under **Local networks**. See [Ports](/docs/development/ports) for defaults.
+
+![The network settings for SIP, audio and video, and NAT](shot:call-network)
+
+Saving writes the new configuration. RTP range changes take effect after a reload for new calls. SIP transport and NAT changes require an Asterisk restart. You can save the SIP over TLS port today. The TLS listener still needs certificate support.
+
+## Apply or restart
+
+Asterisk reads the files NeoPBX writes. Put local additions in the `custom/` folder in Asterisk's configuration directory. If someone edits a file NeoPBX manages, **Asterisk** reports the difference. Select **Apply now** there to write the managed configuration again.
+
+When a change needs a restart, select **Restart when no call is up** to wait for Asterisk to be idle. **Restart now…** asks for confirmation and ends active calls. Restarting the NeoPBX server alone leaves Asterisk running.

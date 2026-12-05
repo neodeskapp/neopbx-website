@@ -1,12 +1,12 @@
 // The API reference: docs pages made at build time from content/openapi.json, the OpenAPI
 // description of NeoPBX's HTTP API that the server keeps in neopbx-server/openapi.
-// openapi-sync.ts copies it here from a checkout of the product. Until the product has the
-// file, there is no content/openapi.json and no reference.
+// openapi-sync.ts copies it here from a checkout of the product.
 //
-// development/api-reference.md is written by hand; the build puts the list of areas where
-// it says <!-- api-areas -->. Each tag of the description gets a page under it with its
-// operations, and one more page lists the shared schemas. The pages are quoted: their text
-// is the description's own, in English on the German pages too.
+// development/api-reference.md is written by hand. The build replaces its
+// <!-- api-areas --> marker with a list of areas. Each tag in use gets its own
+// page. Route details and schemas quote the OpenAPI description in English.
+
+import { AREA_TEXT } from './api-areas.ts';
 
 /** The parts of an OpenAPI 3.1 document the pages read. */
 interface Schema {
@@ -243,9 +243,11 @@ function operationMarkdown(spec: OpenAPI, o: Op, linkTo: (name: string) => strin
 	if (op.description) out.push('', inline(op.description));
 	const facts: string[] = [];
 	const security = op.security;
-	if (security && security.length === 1 && Object.keys(security[0]).length === 0) facts.push('Answers without a sign-in.');
-	else if (security?.length === 1 && security[0].serverSignIn) facts.push('Needs the sign-in token of a person; API keys are refused.');
-	if (op['x-permission']) facts.push(`Needs ${code(op['x-permission'])}.`);
+	const allowsPublic = security?.some((choice) => Object.keys(choice).length === 0);
+	if (security?.length === 0 || (security?.length === 1 && allowsPublic)) facts.push('Works without signing in.');
+	else if (security?.length === 1 && Object.hasOwn(security[0], 'session')) facts.push('Requires a browser session.');
+	const permission = op['x-permission'];
+	if (permission) facts.push(allowsPublic ? `Permission when signing in: ${code(permission)}.` : `Needs ${code(permission)}.`);
 	if (op['x-role']) facts.push(`Only for the role ${code(op['x-role'])}.`);
 	if (op['x-command']) facts.push(`${code(op['x-command'])} calls it.`);
 	if (op['x-destructive']) facts.push('It cannot be undone.');
@@ -295,10 +297,10 @@ function operationMarkdown(spec: OpenAPI, o: Op, linkTo: (name: string) => strin
 }
 
 export interface Frame {
-	tagTitle: (name: string) => string;
-	tagDescription: (n: number, text: string) => string;
-	/** The paragraph at the top of every area's page */
-	tagIntro: string;
+	routeDetailsNote: string;
+	routeList: string;
+	routeColumns: string[];
+	areaColumns: string[];
 	schemasTitle: string;
 	schemasDescription: string;
 	schemasIntro: string;
@@ -311,9 +313,10 @@ export interface Frame {
 
 export const FRAMES: Record<string, Frame> = {
 	en: {
-		tagTitle: (name) => `API: ${name}`,
-		tagDescription: (n, text) => `${n} operation${n === 1 ? '' : 's'}. ${text}`,
-		tagIntro: 'These routes are on the NeoPBX server, on its HTTP port (3376 unless it was changed). They take an API token as `Authorization: Bearer npt_...`.',
+		routeDetailsNote: '',
+		routeList: 'Routes',
+		routeColumns: ['Route', 'What it does', 'Permission'],
+		areaColumns: ['Area', 'Routes', 'What it covers'],
 		schemasTitle: 'Shared schemas',
 		schemasDescription: 'The objects several routes of the API reference answer or take.',
 		schemasIntro: 'The objects several routes take or answer. The routes link here.',
@@ -324,9 +327,10 @@ export const FRAMES: Record<string, Frame> = {
 		more: 'More'
 	},
 	de: {
-		tagTitle: (name) => `API: ${name}`,
-		tagDescription: (n, text) => `${n} ${n === 1 ? 'Operation' : 'Operationen'}. ${text}`,
-		tagIntro: 'Diese Routen liegen auf dem NeoPBX-Server, auf seinem HTTP-Port (3376, solange er nicht geändert wurde). Sie nehmen ein API-Token als `Authorization: Bearer npt_...`. Die Beschreibungen stehen auf Englisch, wie in der OpenAPI-Beschreibung.',
+		routeDetailsNote: 'Die Routen und ihre Details stehen auf Englisch, wie in der OpenAPI-Beschreibung.',
+		routeList: 'Routen',
+		routeColumns: ['Route', 'Was sie macht', 'Berechtigung'],
+		areaColumns: ['Bereich', 'Routen', 'Worum es geht'],
 		schemasTitle: 'Gemeinsame Schemas',
 		schemasDescription: 'Die Objekte, die mehrere Routen der API-Referenz annehmen oder liefern.',
 		schemasIntro: 'Die Objekte, die mehrere Routen annehmen oder liefern. Die Routen verweisen hierher. Die Beschreibungen stehen auf Englisch.',
@@ -338,13 +342,6 @@ export const FRAMES: Record<string, Frame> = {
 	}
 };
 
-/** A page description that fits a search result: the first sentence of the tag's text, or none. */
-function shortDescription(full: string, bare: string): string {
-	if (full.length <= 155) return full;
-	const first = full.match(/^(.*?\.\s+.*?\.)(\s|$)/)?.[1];
-	return first && first.length <= 155 ? first : bare.trim();
-}
-
 /** Which icon a tag's page shows: the command reference's for the console's groups. */
 export type IconOf = (tag: string) => string | undefined;
 
@@ -352,64 +349,85 @@ export type IconOf = (tag: string) => string | undefined;
  * The pages of the reference in one language: one per tag, the shared schemas and the
  * routes left out, and the list of them for the reference's own page.
  */
-export function apiReference(spec: OpenAPI, lang: string, iconOf: IconOf): { pages: ApiPage[]; areas: string } {
-	const frame = FRAMES[lang] ?? FRAMES.en;
-	const ops = operations(spec);
-	const tags = (spec.tags ?? []).filter((t) => ops.some((o) => o.op.tags[0] === t.name));
+export function apiReference(spec: OpenAPI, lang: string, iconOf: IconOf): { pages: ApiPage[]; areas: string; problems: string[] } {
+	const language = lang === 'de' ? 'de' : 'en';
+	const frame = FRAMES[language];
+	const problems: string[] = [];
+	const byTag = new Map((spec.tags ?? []).map(({ name }) => [name, [] as Op[]]));
+	for (const op of operations(spec)) {
+		const tag = op.op.tags?.[0];
+		const group = tag && byTag.get(tag);
+		if (group) group.push(op);
+		else problems.push(`${op.method} ${op.path} has no declared primary tag`);
+	}
 	const schemasSlug = `${REFERENCE}/schemas`;
 	const linkTo = (name: string) => `/docs/${schemasSlug}#${name.toLowerCase()}`;
 	const pages: ApiPage[] = [];
-	const ordered = tags;
-	ordered.forEach((t, i) => {
-		const mine = ops.filter((o) => o.op.tags[0] === t.name);
-		const description = (t.description ?? '').replace(/\.$/, '');
-		const body = [frame.tagIntro, description ? `${inline(description)}.` : '', ...mine.map((o) => operationMarkdown(spec, o, linkTo))].filter(Boolean).join('\n\n');
+	const areaRows: string[][] = [];
+	for (const [tag, group] of byTag) {
+		if (!group.length) continue;
+		const text = Object.hasOwn(AREA_TEXT, tag) ? AREA_TEXT[tag][language] : undefined;
+		const title = text?.title?.trim();
+		const description = text?.description?.trim();
+		if (!title) problems.push(`API area "${tag}" has no ${language} title in src/api-areas.ts`);
+		if (!description) problems.push(`API area "${tag}" has no ${language} description in src/api-areas.ts`);
+
+		// Keep methods for a path together and put literal paths before placeholders.
+		const routes = group.toSorted((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+		const routeRows = routes.map((o) => [
+			`[${cell(`${o.method} ${o.path}`)}](#${headingId(o)})`,
+			cell(o.op.summary),
+			o.op['x-permission'] ? code(o.op['x-permission']) : ''
+		]);
+		const slug = `${REFERENCE}/${tagSlug(tag)}`;
+		const body = [
+			description && inline(description),
+			frame.routeDetailsNote,
+			`## ${frame.routeList} {#routes}`,
+			table(frame.routeColumns, routeRows),
+			...routes.map((o) => operationMarkdown(spec, o, linkTo))
+		].filter(Boolean).join('\n\n');
+		areaRows.push([`[${title ?? tag}](/docs/${slug})`, String(routes.length), cell(description)]);
 		pages.push({
-			slug: `${REFERENCE}/${tagSlug(t.name)}`,
+			slug,
 			parent: REFERENCE,
-			title: frame.tagTitle(t.name),
-			description: shortDescription(frame.tagDescription(mine.length, description ? `${description}.` : ''), frame.tagDescription(mine.length, '')),
-			order: i + 1,
-			icon: iconOf(t.name) ?? 'api',
+			title: title ?? tag,
+			description: description ?? '',
+			order: pages.length + 1,
+			icon: iconOf(tag) ?? 'api',
 			body
 		});
-	});
+	}
 	const schemas = Object.entries(spec.components?.schemas ?? {});
 	pages.push({
 		slug: schemasSlug,
 		parent: REFERENCE,
 		title: frame.schemasTitle,
 		description: frame.schemasDescription,
-		order: ordered.length + 1,
+		order: pages.length + 1,
 		icon: 'database',
 		body: [frame.schemasIntro, ...schemas.map(([n, s]) => `## ${n}\n\n${schemaBlock(s, linkTo)}`)].join('\n\n')
 	});
 	const left = spec['x-left-out'] ?? [];
 	if (left.length) {
-		const byReason = new Map<string, string[]>();
-		for (const l of left) byReason.set(l.reason, [...(byReason.get(l.reason) ?? []), l.route]);
 		pages.push({
 			slug: `${REFERENCE}/left-out`,
 			parent: REFERENCE,
 			title: frame.leftOutTitle,
 			description: frame.leftOutDescription,
-			order: ordered.length + 2,
+			order: pages.length + 1,
 			icon: 'alt_route',
 			body: [frame.leftOutIntro, table(['Route', 'Why'], left.map((l) => [code(l.route), cell(l.reason)]))].join('\n\n')
 		});
 	}
-	const list = table(
-		[lang === 'de' ? 'Bereich' : 'Area', lang === 'de' ? 'Routen' : 'Routes', lang === 'de' ? 'Was es ist' : 'What it is'],
-		ordered.map((t) => [`[${t.name}](/docs/${REFERENCE}/${tagSlug(t.name)})`, String(ops.filter((o) => o.op.tags[0] === t.name).length), cell(t.description)])
-	);
 	const areas = [
 		`## ${frame.areas} {#areas}`,
-		list,
+		table(frame.areaColumns, areaRows),
 		`## ${frame.more} {#more}`,
 		`- [${frame.schemasTitle}](/docs/${schemasSlug})`,
 		...(left.length ? [`- [${frame.leftOutTitle}](/docs/${REFERENCE}/left-out)`] : [])
 	].join('\n\n');
-	return { pages, areas };
+	return { pages, areas, problems };
 }
 
 /** Counts for the reference's own page. */

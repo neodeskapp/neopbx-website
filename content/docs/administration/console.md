@@ -1,0 +1,25 @@
+---
+title: Use the console
+description: Find pages, search for people or settings, and change your language, theme or account details.
+order: 1
+icon: dashboard
+related: /docs/administration/sign-in, /docs/server/appearance
+---
+
+The sidebar groups pages by task. It shows the pages your account may open. On a phone, use the bottom bar or open **More** to see the rest of the sidebar.
+
+![Your account with the sidebar, search and account menu button](shot:console)
+
+## Search
+
+Open **Search** in the top bar. You can also press Ctrl+K, Command+K on a Mac, or slash. Search finds pages and settings that your account can open, and people you may see by name, username or email. Use the arrow keys to move through results, Enter to open one and Esc to close search.
+
+## Language and theme
+
+Open the account menu at the top right. Under **Language**, choose the language of the console. Under **Theme**, choose **Light**, **Dark**, **As the system**, or **Console default** to use the server's choice. Your language and theme follow your account to other browsers.
+
+## Your account
+
+Select **Your account** from the account menu. Under **Profile** you can change your own name and email address. Under **Language and formats** you can choose the console language and how you see dates, numbers and times, including the time zone.
+
+The same page lets you change your [password](/docs/administration/sign-in#passwords), set up a [second factor](/docs/administration/sign-in#second-factor) and see or end your [sessions](/docs/administration/sign-in#sessions).

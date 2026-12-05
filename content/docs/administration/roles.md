@@ -1,0 +1,38 @@
+---
+title: Roles and panel access
+description: Read the built-in role defaults, create your own roles and limit access to console sections.
+order: 4
+icon: admin_panel_settings
+related: /docs/administration/departments, /docs/administration/users
+---
+
+Open **People**, then **Roles**, and select a role to see its permissions. A system role applies across the server. A department role applies where you assigned it. An account can have one system role plus roles from its memberships.
+
+![The built-in roles and their ranks in the console](shot:roles)
+
+## Built-in roles
+
+The table describes defaults for the parts you can use today. The role editor also lists permissions for areas still in development.
+
+| Role | Scope | What it can do by default |
+|---|---|---|
+| Owner | Server | Uses every permission, assigns system roles and can manage other owners. |
+| System admin | Server | Manages the server, accounts, departments, roles and audit log. Its default permissions exclude recordings, reports and listening in. |
+| Manager | Department | Manages accounts, department members and their roles. Can create API tokens and read the audit log in scope. |
+| Group admin | Department | Manages accounts, department settings and members and their roles. Can create API tokens and read the audit log in scope. |
+| Receptionist | Department | Can see accounts and departments in scope. The role also carries permissions for tasks such as seeing other people's status. |
+| User | Department | Uses their own account. The role also carries permissions for areas such as the shared phonebook. |
+
+An administrator can give a department role below their own rank and manage accounts below them in every department the other account belongs to. A system-wide permission can reach accounts with a lower top rank. The owner can assign any role. You cannot change your own membership.
+
+## Make a custom role
+
+Select **New role**, give it a name and choose **Based on**. The base determines the new role's rank, scope and maximum set of permissions. Select the permissions to grant in the role's details. Department roles can only grant department permissions. To delete a custom role, first move every account that holds it to another role.
+
+You can also change the permissions of built-in roles within their limits. The owner role is fixed.
+
+## Panel access
+
+Open **Panel access** in a role or account to limit individual sections. Choose **No access**, **Read**, or **Read and change**. The cap can reduce access the account already has. It cannot grant a permission.
+
+An account's own setting wins. Otherwise, a section is capped only when every role the account holds sets a cap there. The highest of those levels applies. Owners always keep full access.

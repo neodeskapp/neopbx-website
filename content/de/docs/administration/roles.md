@@ -1,0 +1,36 @@
+---
+title: Rollen und Panelzugriff
+description: Lies die Standardrechte der Rollen, lege eigene Rollen an und begrenze den Zugriff auf Bereiche der Konsole.
+order: 4
+---
+
+Öffne **Personen** und dann **Rollen**. Wähle eine Rolle, um ihre Berechtigungen zu sehen. Eine Systemrolle gilt auf dem ganzen Server. Eine Abteilungsrolle gilt dort, wo du sie vergeben hast. Ein Konto kann eine Systemrolle und zusätzlich Rollen aus seinen Mitgliedschaften haben.
+
+![Die vorgegebenen Rollen und ihre Ränge in der Konsole](shot:roles)
+
+## Vorgegebene Rollen {#built-in-roles}
+
+Die Tabelle beschreibt die Standardrechte für die Bereiche, die du heute nutzen kannst. In der Rollenansicht stehen auch Berechtigungen für Bereiche, die noch in Arbeit sind.
+
+| Rolle | Gilt für | Was sie standardmäßig darf |
+|---|---|---|
+| Inhaber | Server | Nutzt alle Berechtigungen, vergibt Systemrollen und kann andere Inhaber verwalten. |
+| Systemadmin | Server | Verwaltet Server, Konten, Abteilungen, Rollen und Audit-Log. Aufzeichnungen, Berichte und Mithören sind von den Standardrechten ausgenommen. |
+| Manager | Abteilung | Verwaltet Konten, Abteilungsmitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
+| Gruppenadmin | Abteilung | Verwaltet Konten, Abteilungseinstellungen, Mitglieder und ihre Rollen. Kann API-Token erstellen und das Audit-Log im eigenen Bereich lesen. |
+| Rezeption | Abteilung | Kann Konten und Abteilungen im eigenen Bereich sehen. Die Rolle hat auch Rechte für Aufgaben wie das Anzeigen des Status anderer Personen. |
+| Benutzer | Abteilung | Nutzt das eigene Konto. Die Rolle hat auch Rechte für Bereiche wie das gemeinsame Telefonbuch. |
+
+Ein Administrator kann Abteilungsrollen unter seinem Rang vergeben und Konten verwalten, die in allen ihren Abteilungen unter seinem Rang liegen. Eine serverweite Berechtigung kann Konten mit niedrigerem Höchstrang erreichen. Der Inhaber kann jede Rolle vergeben. Deine eigene Mitgliedschaft kannst du nicht ändern.
+
+## Eigene Rolle anlegen {#make-a-custom-role}
+
+Wähle **Neue Rolle**, vergib einen Namen und wähle unter **Basiert auf** eine Grundrolle. Sie bestimmt Rang, Geltungsbereich und Obergrenze der Berechtigungen. Wähle in den Details der Rolle die Rechte aus, die sie haben soll. Abteilungsrollen können nur Abteilungsrechte erhalten. Vergib vor dem Löschen einer eigenen Rolle allen Konten mit dieser Rolle eine andere.
+
+Du kannst auch die Berechtigungen vorgegebener Rollen innerhalb ihrer Grenzen ändern. Die Rolle Inhaber ist fest.
+
+## Panelzugriff {#panel-access}
+
+Öffne bei einer Rolle oder einem Konto **Panelzugriff**, um einzelne Bereiche zu begrenzen. Wähle **Kein Zugriff**, **Lesen** oder **Lesen und ändern**. Damit schränkst du vorhandene Rechte des Kontos ein. Neue Berechtigungen kommen dadurch nicht hinzu.
+
+Die Einstellung am Konto hat Vorrang. Sonst gilt die Begrenzung für einen Bereich nur, wenn jede Rolle des Kontos dort eine setzt. Dann gilt die höchste dieser Stufen. Inhaber behalten immer vollen Zugriff.

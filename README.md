@@ -365,9 +365,11 @@ and production (neopbx.org with docs.neopbx.org) by hand: Actions, Deploy, Run
 workflow, target production. It needs the repository secrets
 `DEPLOY_SSH_KEY`, `DEPLOY_SSH_HOST` and `DEPLOY_KNOWN_HOSTS`; while one is
 missing, the run says so in its summary and deploys nothing. The upload goes
-as a tar stream over ssh to `neopbx-deploy@<host>` with the target (`beta` or
-`production`) as the command; the server side unpacks it into the host's
-folder.
+as a tar stream over ssh to `neodesk-deploy@<host>` with the target (`beta` or
+`production`) as the command. That login is the web server's one upload
+user; the key decides which site an upload may replace, and the server
+unpacks it into the host's folder. The tar must hold `index.html` at the top
+and only files and folders, no links.
 
 `bash deploy.sh beta` (or `production`) builds and uploads by hand, to the ssh
 host in `DEPLOY_SSH_HOST` or the untracked file `.deploy-host`; without either

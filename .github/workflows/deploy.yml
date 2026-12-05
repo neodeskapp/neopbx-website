@@ -94,5 +94,5 @@ jobs:
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           tar -C dist -cf - . | ssh -i ~/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes \
-            "neopbx-deploy@$DEPLOY_SSH_HOST" "$TARGET"
+            "neodesk-deploy@$DEPLOY_SSH_HOST" "$TARGET"
           rm -f ~/.ssh/deploy

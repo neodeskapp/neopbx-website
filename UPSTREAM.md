@@ -71,6 +71,6 @@ layout as they were, icons, writing and accessibility adapted to NeoPBX.
 - The design examples show extensions instead of devices; two of them were
   fixed for axe (a pressed state on a span, a scrolling table without focus).
 - `deploy.sh` and the deploy workflow do nothing while the hosting secrets are
-  missing, and the upload user is `neopbx-deploy`.
+  missing.
 - New: a CI workflow for pull requests with "CI passed", and unit tests for the
   version check, the brand files and the API reference.

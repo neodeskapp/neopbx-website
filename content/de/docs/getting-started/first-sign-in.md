@@ -1,6 +1,6 @@
 ---
 title: Erste Anmeldung
-description: Melde dich mit dem Inhaberkonto aus der Docker-Installation an oder lege den ersten Inhaber in der Konsole an.
+description: Melde dich mit dem Inhaberkonto aus der Installation an oder lege den ersten Inhaber in der Konsole an.
 order: 2
 ---
 
@@ -10,15 +10,17 @@ order: 2
 
 ## Das Konto aus der Installation verwenden {#use-the-account-made-by-the-installer}
 
-Der Standardbenutzername lautet `owner`. Lies das erste Passwort auf dem Host aus.
+Der Standardbenutzername lautet `owner`. Lies bei einer Docker-Installation das erste Passwort auf dem Host aus.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh owner-password
 ```
 
+Bei einer [nativen Installation](/docs/server/native-install) steht das Passwort in der Datei `/var/lib/neopbx/first-owner-password`.
+
 Gib Benutzername und Passwort ein und wähle **Anmelden**. Öffne dein Kontomenü und wähle **Dein Konto**. Gib unter **Passwort** das aktuelle Passwort und zweimal das neue ein. Wähle **Passwort ändern**.
 
-Lösche danach die Datei, die das Installationsskript angelegt hat. Dieser Pfad gilt für den Standardordner der Installation und den Standarddatenordner.
+Lösche danach die Datei, die das Installationsskript angelegt hat. Verwende bei Docker mit Standard-Installationsordner den Pfad unten. Bei einer nativen Installation löschst du die oben genannte Datei.
 
 ```bash
 sudo rm /opt/neopbx/data/neopbx/first-owner-password

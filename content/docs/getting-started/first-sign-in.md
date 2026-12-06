@@ -1,6 +1,6 @@
 ---
 title: First sign-in
-description: Sign in as the Docker installer’s owner or create the first owner in the console.
+description: Sign in as the installer’s owner or create the first owner in the console.
 order: 2
 icon: login
 related: /docs/administration/console, /docs/administration/users
@@ -12,15 +12,17 @@ Open the console address the installer printed. Your first sign-in gives you an 
 
 ## Use the account made by the installer
 
-The default username is `owner`. Read the initial password on the host.
+The default username is `owner`. On a Docker installation, read the initial password on the host.
 
 ```bash
 sudo bash /opt/neopbx/neopbx-docker.sh owner-password
 ```
 
+On a [native install](/docs/server/native-install), read the password from `/var/lib/neopbx/first-owner-password`.
+
 Enter the username and password and select **Sign in**. Open your account menu and select **Your account**. Under **Password**, enter the current password and the new one twice, then select **Change password**.
 
-After the change, delete the file the installer created. This is the path for the default installation folder and data root.
+After the change, delete the file the installer created. On Docker, use the path below for the default installation folder. On a native install, delete the file from the native path above.
 
 ```bash
 sudo rm /opt/neopbx/data/neopbx/first-owner-password

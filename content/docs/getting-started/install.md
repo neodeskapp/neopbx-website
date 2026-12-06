@@ -6,7 +6,9 @@ icon: install_desktop
 related: /docs/getting-started/first-sign-in, /docs/development/ports
 ---
 
-NeoPBX has no release yet. Use a development build to try the console, manage accounts and connect the server to Asterisk. You can also use the API and command line. Keep the build off real calls. Phone provisioning, the web caller and the apps are still to come. Single sign-on, directory sign-in, passkeys and mail are available. Built-in certificate management and backups from the console are still to come.
+NeoPBX has no release yet. A development build can run [calls through Asterisk](/docs/phone-system), the [web caller](/docs/web-caller), [desk phone provisioning](/docs/server/provisioning), [certificate management](/docs/server/certificates) and [backups](/docs/server/backup). The console also supports single sign-on, directory sign-in, passkeys and mail. Use the build for testing.
+
+This page uses Docker Compose. You can also [install natively on Linux](/docs/server/native-install) or [use the Helm chart](/docs/server/kubernetes).
 
 ## Prepare a Linux host
 
@@ -62,13 +64,16 @@ sudo install/install.sh --images-from images
 
 The installer checks the host, loads the images and starts both containers. It puts the Compose file, settings and manager script in `/opt/neopbx` by default. It prints the console address and the location of the first owner's password file. Continue with [First sign-in](/docs/getting-started/first-sign-in).
 
-## Put HTTPS in front of the console
+## Set up HTTPS {#put-https-in-front-of-the-console}
 
-Put a reverse proxy with HTTPS in front of the console before people sign in over the network. The server itself listens on HTTP. If the proxy runs on the same host, set these values in `/opt/neopbx/.env`.
+The Docker installer enables HTTPS with a self-signed certificate. Set the public host and choose a trusted certificate source under [Certificates](/docs/server/certificates).
+
+If a reverse proxy on the same host terminates HTTPS, set these values in `/opt/neopbx/.env`.
 
 ```ini
+NEOPBX_HTTPS=off
 NEOPBX_HOST=127.0.0.1
 NEOPBX_TRUST_PROXY=loopback
 ```
 
-Point the proxy to `http://127.0.0.1:3376` and pass WebSocket upgrades. Keep direct access to the console port within your test network. Apply the environment changes through the [manager script](/docs/server/docker-maintenance#apply-settings-and-updates).
+Point the proxy to http://127.0.0.1:3376 and pass WebSocket upgrades. Apply the environment changes through the [manager script](/docs/server/docker-maintenance#apply-settings-and-updates).

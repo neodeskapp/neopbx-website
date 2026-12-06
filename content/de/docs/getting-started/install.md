@@ -4,7 +4,9 @@ description: Baue NeoPBX aus einem Checkout und installiere es unter Linux mit D
 order: 1
 ---
 
-NeoPBX ist noch nicht veröffentlicht. Probiere mit einem Entwicklungsstand die Konsole aus, verwalte Konten und verbinde den Server mit Asterisk. API und Kommandozeile kannst du ebenfalls nutzen. Verwende den Entwicklungsstand ohne echte Anrufe. Telefonprovisionierung, Web-Telefon und Apps kommen später. Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys und Mailversand sind verfügbar. Zertifikatsverwaltung und Backups in der Konsole kommen später.
+NeoPBX ist noch nicht veröffentlicht. Mit einem Entwicklungsstand kannst du [über Asterisk telefonieren](/docs/phone-system), das [Web-Telefon](/docs/web-caller) verwenden, [Tischtelefone provisionieren](/docs/server/provisioning), [Zertifikate verwalten](/docs/server/certificates) und [Sicherungen erstellen](/docs/server/backup). Die Konsole unterstützt auch Single Sign-on, Anmeldung über einen Verzeichnisdienst, Passkeys und Mailversand. Verwende den Entwicklungsstand zum Testen.
+
+Diese Seite verwendet Docker Compose. Du kannst NeoPBX auch [nativ unter Linux installieren](/docs/server/native-install) oder [mit dem Helm-Chart betreiben](/docs/server/kubernetes).
 
 ## Linux-Host vorbereiten {#prepare-a-linux-host}
 
@@ -62,11 +64,14 @@ Das Skript prüft den Host, lädt die Images und startet beide Container. Es leg
 
 ## HTTPS für die Konsole einrichten {#put-https-in-front-of-the-console}
 
-Setze einen Reverse Proxy mit HTTPS vor die Konsole, bevor sich jemand über das Netz anmeldet. Der Server selbst lauscht auf HTTP. Läuft der Proxy auf demselben Host, setze diese Werte in `/opt/neopbx/.env`.
+Das Docker-Installationsskript aktiviert HTTPS mit einem selbst signierten Zertifikat. Trage den öffentlichen Host ein und wähle unter [Zertifikate](/docs/server/certificates) eine vertrauenswürdige Zertifikatsquelle.
+
+Wenn ein Reverse Proxy auf demselben Host HTTPS übernimmt, setze diese Werte in `/opt/neopbx/.env`.
 
 ```ini
+NEOPBX_HTTPS=off
 NEOPBX_HOST=127.0.0.1
 NEOPBX_TRUST_PROXY=loopback
 ```
 
-Leite Anfragen an `http://127.0.0.1:3376` weiter und reiche WebSocket-Upgrades durch. Beschränke den direkten Zugriff auf den Konsolenport auf dein Testnetz. Übernimm die Änderungen mit dem [Verwaltungsskript](/docs/server/docker-maintenance#apply-settings-and-updates).
+Leite Anfragen an http://127.0.0.1:3376 weiter und reiche WebSocket-Upgrades durch. Übernimm die Änderungen mit dem [Verwaltungsskript](/docs/server/docker-maintenance#apply-settings-and-updates).

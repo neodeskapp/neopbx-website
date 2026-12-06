@@ -38,7 +38,7 @@ const config: SiteConfig = {
 		'meta-externalagent' // Meta: developers.facebook.com, web crawlers
 	],
 	summary:
-		'NeoPBX is a phone system you run yourself: a Go server with a web console, a web caller and apps, on top of Asterisk, planned so that everything can be done through the API, the command line and the web console. It is open source under AGPL-3.0. It is being built now and has no release yet.',
+		'NeoPBX is a self-hosted phone system with Asterisk, SIP phones and a web caller. It has a web console, a command line and an HTTP API. The code is available under AGPL-3.0. NeoPBX has no release yet.',
 	// Docs pages that got another address, old slug to new slug. The old address of each, in
 	// every language, gets a page that sends the visitor on to the new one, and
 	// dist/redirects.txt lists them for the web server's 301s (README.md, Renamed pages).
@@ -49,7 +49,7 @@ const config: SiteConfig = {
 		{
 			slug: 'getting-started',
 			label: 'Getting started',
-			intro: 'NeoPBX has no release yet. Run a development build to try the console, account administration and the Asterisk link. Keep it off real calls.'
+			intro: 'NeoPBX has no release yet. Install a development build and sign in to the console.'
 		},
 		{
 			slug: 'administration',
@@ -57,9 +57,19 @@ const config: SiteConfig = {
 			intro: 'Find your way around the console, manage who has access and look up what changed.'
 		},
 		{
+			slug: 'phone-system',
+			label: 'Phone system',
+			intro: 'Set up extensions, SIP trunks and call routing. Manage groups, queues and office hours, and check calls in the console.'
+		},
+		{
+			slug: 'web-caller',
+			label: 'Web caller',
+			intro: 'Call from the browser, find contacts, set up notifications and install the phone as a web app.'
+		},
+		{
 			slug: 'server',
 			label: 'Server operations',
-			intro: 'Configure the server and Asterisk, find where their data lives and update a Docker install.'
+			intro: 'Configure Asterisk, HTTPS and backups, provision desk phones and run NeoPBX on Docker, Linux or Kubernetes.'
 		},
 		{
 			slug: 'project',

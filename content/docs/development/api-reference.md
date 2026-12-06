@@ -7,14 +7,11 @@ fold: true
 ---
 
 This reference describes {{API_OPERATIONS}} routes on the NeoPBX server.
-NeoPBX has no release yet. The API can still change. The areas below cover accounts, identity providers, mail, server settings and the Asterisk connection.
+NeoPBX has no release yet. The API can still change. The areas below cover account access, call routing, live calls, the web caller, provisioning and server operations.
 
 ## Base address
 
-The API uses the same HTTP listener as the web console. The default port is
-3376. For example, on `http://pbx.example.com:3376`, the health route is
-`http://pbx.example.com:3376/api/health`. Use the scheme, host and port you
-use for your server. Most routes start with `/api`. The route tables show
+The API uses the same address as the web console. For example, the health route on pbx.example.com is `https://pbx.example.com/api/health`. Use the scheme, host and port of your own server. Most routes start with `/api`. The route tables show
 the full paths, including routes such as `/metrics` outside that prefix.
 The [command line](/docs/command-line/reference) can call many of these routes.
 

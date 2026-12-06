@@ -6,14 +6,11 @@ fold: true
 ---
 
 Diese Referenz beschreibt {{API_OPERATIONS}} Routen auf dem NeoPBX-Server.
-NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Konten, Identitätsanbieter, Mail, Servereinstellungen und die Verbindung zu Asterisk.
+NeoPBX ist noch nicht veröffentlicht. Die API kann sich noch ändern. Die Bereiche unten enthalten Routen für Kontozugriff, Anrufwege, laufende Anrufe, das Web-Telefon, Provisionierung und Serverbetrieb.
 
 ## Basisadresse {#base-address}
 
-Die API ist über denselben HTTP-Port erreichbar wie die Web-Konsole. Der
-Standardport ist 3376. Auf `http://pbx.example.com:3376` erreichst du die
-Statusprüfung zum Beispiel unter `http://pbx.example.com:3376/api/health`.
-Verwende das Protokoll, den Host und den Port deines Servers. Die meisten Routen
+Die API verwendet dieselbe Adresse wie die Web-Konsole. Auf pbx.example.com erreichst du die Statusprüfung zum Beispiel unter `https://pbx.example.com/api/health`. Verwende das Protokoll, den Host und den Port deines Servers. Die meisten Routen
 beginnen mit `/api`. Die Tabellen zeigen die vollständigen Pfade, auch für
 Routen wie `/metrics` außerhalb von `/api`. Mit der [Kommandozeile](/docs/command-line/reference) kannst du viele dieser Routen aufrufen.
 

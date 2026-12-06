@@ -1,7 +1,7 @@
 ---
 title: neopbx extensions
-description: 6 commands. Extensions: the internal numbers of people, with their departments and accounts.
-order: 16
+description: 7 commands. Extensions: the internal numbers of people, with their departments and accounts.
+order: 20
 quoted: true
 icon: person
 ---
@@ -9,6 +9,24 @@ icon: person
 Extensions: the internal numbers of people, with their departments and accounts.
 
 `neopbx extensions --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx extensions check-many
+
+Check what extensions create-many would do with each item, without making anything.
+
+```text quoted
+neopbx extensions check-many --items JSON [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--items JSON` | the extensions as a JSON list, as for extensions create-many (required) |
+
+Needs the permission extension.edit; changes something, so the token needs read and write access. Calls `POST /api/extensions/bulk/check`.
+
+```bash quoted
+neopbx extensions check-many --items '[{"number":"210","name":"Reception"}]'
+```
 
 ## neopbx extensions create
 
@@ -87,6 +105,9 @@ neopbx extensions list [flags]
 |---|---|
 | `--search SEARCH` | only extensions whose number or name holds this |
 | `--department DEPARTMENT` | only this department's |
+| `--account ACCOUNT` | only this account's extension |
+| `--enabled` | true: only extensions that are on; false: only those that are off |
+| `--linked` | true: only extensions with an account; false: only those without one |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |
@@ -96,6 +117,7 @@ Needs the permission extension.view; only reads. Calls `GET /api/extensions`.
 ```bash quoted
 neopbx extensions list
 neopbx extensions list --search 20 --value number
+neopbx extensions list --linked false
 ```
 
 ## neopbx extensions show

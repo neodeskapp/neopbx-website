@@ -1,6 +1,6 @@
 ---
 title: neopbx departments
-description: 8 commands. Departments and their members, with each member's role.
+description: 10 commands. Departments and their members, with each member's role.
 order: 5
 quoted: true
 icon: apartment
@@ -146,6 +146,48 @@ Needs the permission department.view; only reads. Calls `GET /api/departments/{i
 ```bash quoted
 neopbx departments members 2
 neopbx departments members 2 --all --value username
+```
+
+## neopbx departments presence
+
+Show who may pick up a department's calls and who else sees its presence.
+
+```text quoted
+neopbx departments presence <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the department's id, from neopbx departments list |
+
+Needs the permission department.view; only reads. Calls `GET /api/departments/{id}/presence`.
+
+```bash quoted
+neopbx departments presence 2
+```
+
+## neopbx departments set-presence
+
+Change a department's presence rules. Give only what changes.
+
+```text quoted
+neopbx departments set-presence <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the department's id, from neopbx departments list |
+
+| Flag | What it is |
+|---|---|
+| `--pickup department\|permission` | who may pick up its calls |
+| `--shared-with A,B` | ids of the departments that also see its presence |
+
+Needs the permission department.edit; changes something, so the token needs read and write access; changes who may do what. Calls `PATCH /api/departments/{id}/presence`.
+
+```bash quoted
+neopbx departments set-presence 2 --pickup permission
+neopbx departments set-presence 2 --shared-with 3,4
 ```
 
 ## neopbx departments show

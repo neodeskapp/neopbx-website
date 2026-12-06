@@ -1,13 +1,33 @@
 ---
 title: neopbx emergency
-description: 6 Befehle. Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
-order: 22
+description: 7 Befehle. Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
+order: 26
 quoted: true
 ---
 
 Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx emergency --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx emergency countries
+
+List the countries with a number plan and their emergency numbers.
+
+```text quoted
+neopbx emergency countries [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission server.config; only reads. Calls `GET /api/calling/countries`.
+
+```bash quoted
+neopbx emergency countries
+```
 
 ## neopbx emergency dry-run
 

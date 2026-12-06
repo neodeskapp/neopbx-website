@@ -1,0 +1,33 @@
+---
+title: Certificates and HTTPS
+description: Choose a certificate source for HTTPS and SIP over TLS and configure direct HTTPS or a proxy.
+order: 9
+icon: verified_user
+---
+
+NeoPBX uses its certificate for the built-in HTTPS listener and for SIP over TLS in Asterisk. Open **Settings** → **Certificates** to see which certificate is in use, its names and when it expires.
+
+![Certificate source settings in the console](shot:server-certificates)
+
+## Choose a source
+
+| Source | When to use it |
+|---|---|
+| Self-signed | The server creates this certificate for a first start or a test. Browsers and phones need to trust it separately. |
+| ACME | NeoPBX gets and renews a certificate from Let's Encrypt or another ACME directory. |
+| Upload | Upload a matching certificate chain and private key. Upload their replacements before expiry. |
+| Files on the server | Point NeoPBX to the certificate and key files another tool maintains. NeoPBX rereads changed files. |
+
+If the selected source cannot supply a valid certificate for the public host, NeoPBX keeps the previous certificate while it is valid or uses the self-signed one. Check the warning and the active certificate after changing a source.
+
+## Enable direct HTTPS
+
+Point DNS for your public name, such as pbx.example.com, at the server. The Docker installer enables HTTPS. For a native install, set `NEOPBX_HTTPS=on` and restart the server. Enter the matching public host and use the same host for the public console URL. The default HTTPS port is 443. Port 80 can redirect to HTTPS and answer ACME HTTP-01 challenges.
+
+For ACME, choose HTTP-01 or TLS-ALPN-01 and make the corresponding port reachable by the certificate authority. Use the staging directory to check setup before ordering from Let's Encrypt's live directory.
+
+## Use a reverse proxy or SIP over TLS
+
+If a proxy terminates HTTPS, set `NEOPBX_HTTPS=off`, point the proxy at the plain HTTP listener, and pass WebSocket upgrades for the web caller. Configure trusted proxy addresses and set the public console address to the HTTPS address people use.
+
+SIP over TLS uses the server's certificate even when a proxy handles HTTPS. Changing the SIP TLS listener requires an Asterisk restart. Renewing the certificate reloads the files for new connections.

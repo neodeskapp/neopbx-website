@@ -1,0 +1,39 @@
+---
+title: Native Installation unter Linux
+description: Installiere Server und Asterisk als systemd-Dienste und verwalte Aktualisierungen ohne Docker.
+order: 10
+---
+
+Verwende das native Installationsskript auf Debian oder Ubuntu mit amd64 oder arm64 und systemd. Das Skript lehnt eine vorhandene NeoPBX-Installation oder ein Asterisk aus der Distribution ab. Halte die benötigten [Ports](/docs/development/ports) frei.
+
+## Aus einem Checkout installieren {#install-from-a-checkout}
+
+Führe diesen Befehl im Produkt-Checkout aus. Das Skript lädt das festgelegte Serverprogramm, das Asterisk-Archiv und die Soundpakete herunter und prüft ihre Prüfsummen.
+
+```bash
+sudo install/install.sh --native --download
+```
+
+Wenn du die passenden Dateien schon hast, lege Serverprogramm, Asterisk-Archiv und Prüfsummendateien in dasselbe Verzeichnis. Lege bei Bedarf die Soundpakete in dessen Unterordner sounds. Ersetze `<artifact-directory>` durch den Pfad zum Verzeichnis mit den Installationsdateien.
+
+```bash
+sudo install/install.sh --native --from <artifact-directory>
+```
+
+Das Skript startet Server und Asterisk als getrennte Dienste. Verwende die Passwortdatei unter `/var/lib/neopbx/first-owner-password` für die [erste Anmeldung](/docs/getting-started/first-sign-in). Eine native Installation startet mit HTTP. [Schalte HTTPS ein oder richte einen Reverse Proxy ein](/docs/server/certificates), bevor du die Konsole über das Netz verwendest.
+
+## Dienste verwalten und aktualisieren {#manage-and-update-the-services}
+
+Die Servereinstellungen stehen in `/etc/neopbx/neopbx.env`, die Daten liegen unter `/var/lib/neopbx`. Starte den Server nach einer Änderung der Umgebungsdatei neu.
+
+```bash
+sudo systemctl restart neopbx-server
+```
+
+Das native Verwaltungsskript zeigt beide Dienste, ihren Zustand und laufende Anrufe in Asterisk.
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh status
+```
+
+Das Skript kann die Dienste auch starten, stoppen, aktualisieren, ein Rollback durchführen und Protokolle anzeigen. Es tauscht Asterisk normalerweise nur aus, wenn keine Gespräche laufen. Bei SQLite behält es vor dem Update eine Kopie der Datenbank. [Sichere PostgreSQL](/docs/server/backup) vor einer Aktualisierung. Die [Anleitung zur nativen Installation](https://github.com/neodeskapp/neopbx/blob/main/docs/install.md#update-and-rollback) beschreibt das Rollback.

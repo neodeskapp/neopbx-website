@@ -1,7 +1,7 @@
 ---
 title: neopbx dids
-description: 5 Befehle. Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe.
-order: 20
+description: 6 Befehle. Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe.
+order: 24
 quoted: true
 ---
 
@@ -24,11 +24,40 @@ neopbx dids create --number NUMBER --trunk TRUNK [flags]
 | `--department DEPARTMENT` | the department that owns it |
 | `--name NAME` | a name for the number |
 | `--destination JSON` | where its calls go, as JSON: {"kind":"extension","id":"5"} |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 
 Needs the permission number.edit; changes something, so the token needs read and write access. Calls `POST /api/dids`.
 
 ```bash quoted
 neopbx dids create --number +493023125010 --trunk 2 --destination '{"kind":"extension","id":"5"}'
+```
+
+## neopbx dids create-range
+
+Add every number from first to last as a DID on one trunk.
+
+Both ends in E.164 with the same number of digits, at most 1000 numbers. All or none: a taken number refuses the range.
+
+```text quoted
+neopbx dids create-range --first FIRST --last LAST --trunk TRUNK [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--first FIRST` | the first number in E.164 (required) |
+| `--last LAST` | the last number in E.164 (required) |
+| `--trunk TRUNK` | the trunk's id (required) |
+| `--department DEPARTMENT` | the department that owns them |
+| `--name NAME` | a name for the numbers |
+| `--destination JSON` | where their calls go, as JSON: {"kind":"extension","id":"5"} |
+
+Needs the permission number.edit; changes something, so the token needs read and write access. Calls `POST /api/dids/range`.
+
+```bash quoted
+neopbx dids create-range --first +493023125100 --last +493023125199 --trunk 2
 ```
 
 ## neopbx dids delete
@@ -60,6 +89,10 @@ neopbx dids list [flags]
 | Flag | What it is |
 |---|---|
 | `--trunk TRUNK` | only this trunk's |
+| `--department DEPARTMENT` | only this department's |
+| `--search SEARCH` | digits of the number or part of the name |
+| `--destination-kind DESTINATION_KIND` | with --destination-id: only DIDs that lead to a destination of this kind, such as extension |
+| `--destination-id DESTINATION_ID` | with --destination-kind: the destination's id |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |
@@ -68,6 +101,7 @@ Needs the permission number.view; only reads. Calls `GET /api/dids`.
 
 ```bash quoted
 neopbx dids list --trunk 2
+neopbx dids list --destination-kind extension --destination-id 5
 ```
 
 ## neopbx dids show
@@ -107,6 +141,10 @@ neopbx dids update <id> [flags]
 | `--department DEPARTMENT` | the department that owns it |
 | `--name NAME` | a name for the number |
 | `--destination JSON` | where its calls go, as JSON: {"kind":"extension","id":"5"} |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 
 Needs the permission number.edit; changes something, so the token needs read and write access. Calls `PATCH /api/dids/{id}`.
 

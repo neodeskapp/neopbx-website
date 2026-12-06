@@ -1,0 +1,24 @@
+---
+title: Office hours and holidays
+description: Route calls by weekly hours, breaks, holidays and temporary overrides.
+order: 10
+icon: schedule
+---
+
+A schedule tells an incoming number, a call rule or a digital receptionist where to send calls when the office is closed, on a break or on holiday.
+
+![The office hours schedules and their current state](shot:calling-office-hours)
+
+## Set weekly hours and holidays
+
+Open **Office hours** and select **Add office hours**. Pick a department and, if needed, a time zone. Leave the time zone blank to use the department's or the server's. On the schedule's page, add working hours and breaks for each weekday. Split an overnight range at midnight.
+
+Add your own holidays, including consecutive or yearly dates, or choose public holiday sets. The catalog includes Germany and its federal states, Austria, Switzerland, France, the Netherlands, England and Wales, and US federal holidays. Add local holidays that your chosen set does not include.
+
+## Send calls by the schedule
+
+Select the schedule on a number, inbound rule or [digital receptionist](/docs/phone-system/receptionists). Set the closed destination and optionally separate destinations for breaks and holidays. If those are empty, they use the closed destination. An inbound rule with no applicable destination outside hours is skipped. A receptionist with no applicable destination outside hours still plays its menu.
+
+## Open or close by hand
+
+Use **Open now…** or **Close now…** on the schedule. Set an end time or leave the override in place until you clear it. An active override takes precedence over holidays, then breaks, then regular office hours.

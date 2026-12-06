@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Schlage 137 Befehle in 23 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
+Schlage 285 Befehle in 39 Gruppen nach. Jede Gruppe listet Argumente, Flags, nötige Berechtigungen und API-Routen. Unter [Installieren und anmelden](/docs/command-line/use-the-cli) findest du den Einstieg.
 
 Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit `--help` zeigt.
 
@@ -18,25 +18,41 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [api-tokens](/docs/command-line/reference/api-tokens) | API-Token für Skripte und die Kommandozeile. | 3 |
 | [audit](/docs/command-line/reference/audit) | Wer wann, wo und wie etwas geändert hat. | 1 |
 | [certificates](/docs/command-line/reference/certificates) | Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen. | 6 |
-| [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 8 |
+| [departments](/docs/command-line/reference/departments) | Abteilungen, ihre Mitglieder und deren Rollen. | 10 |
 | [ldap](/docs/command-line/reference/ldap) | Anmeldung über LDAP oder Active Directory und Test der Verbindung. | 3 |
 | [notifications](/docs/command-line/reference/notifications) | Benachrichtigungen für das Konto deines Tokens. | 3 |
 | [oidc](/docs/command-line/reference/oidc) | Anmeldung über OpenID-Connect-Anbieter und ihre Einstellungen. | 7 |
 | [panel-access](/docs/command-line/reference/panel-access) | Lesen und Ändern in einzelnen Bereichen der Konsole. | 4 |
-| [pbx](/docs/command-line/reference/pbx) | Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart. | 3 |
+| [pbx](/docs/command-line/reference/pbx) | Die Verbindung zu Asterisk, ihre Konfiguration und der Neustart. | 4 |
 | [roles](/docs/command-line/reference/roles) | Vorgegebene und eigene Rollen mit ihren Berechtigungen. | 7 |
 | [server](/docs/command-line/reference/server) | Der Server selbst: ob er läuft, seine Version, die Beschreibung seiner API, seine Sprachen und seine Metriken. | 4 |
 | [sessions](/docs/command-line/reference/sessions) | Die Browser, in denen ein Konto angemeldet ist. | 3 |
 | [settings](/docs/command-line/reference/settings) | Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail. | 15 |
 | [users](/docs/command-line/reference/users) | Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern. | 11 |
-| [extensions](/docs/command-line/reference/extensions) | Nebenstellen mit ihren internen Nummern, Abteilungen und Konten. | 6 |
-| [devices](/docs/command-line/reference/devices) | Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung. | 7 |
-| [numbers](/docs/command-line/reference/numbers) | Freie und belegte interne Nummern. | 3 |
-| [trunks](/docs/command-line/reference/trunks) | SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen. | 9 |
-| [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 5 |
-| [call-rules](/docs/command-line/reference/call-rules) | Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern. | 17 |
-| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 6 |
-| [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 5 |
+| [backups](/docs/command-line/reference/backups) | Sicherungen erstellen, herunterladen und wiederherstellen sowie Zeitplan und Ziele verwalten. | 15 |
+| [phones](/docs/command-line/reference/phones) | Tischtelefone provisionieren, Konfiguration und Abrufe prüfen, Telefone neu starten und Modelle nachschlagen. | 22 |
+| [prompt-sets](/docs/command-line/reference/prompt-sets) | Ansagensätze für eigene Aufnahmen anlegen und verwalten. | 5 |
+| [prompts](/docs/command-line/reference/prompts) | Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen. | 8 |
+| [extensions](/docs/command-line/reference/extensions) | Nebenstellen mit ihren internen Nummern, Abteilungen und Konten. | 7 |
+| [devices](/docs/command-line/reference/devices) | Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung. | 11 |
+| [numbers](/docs/command-line/reference/numbers) | Freie und belegte interne Nummern. | 4 |
+| [trunks](/docs/command-line/reference/trunks) | SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen. | 10 |
+| [dids](/docs/command-line/reference/dids) | Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe. | 6 |
+| [call-rules](/docs/command-line/reference/call-rules) | Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern. | 19 |
+| [emergency](/docs/command-line/reference/emergency) | Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste. | 7 |
+| [calls](/docs/command-line/reference/calls) | Die Anrufliste, laufende Anrufe und Befehle zum Starten und Beenden von Anrufen. | 13 |
+| [queues](/docs/command-line/reference/queues) | Warteschlangen mit ihren Einstellungen, Agenten und aktuellen Anrufen. | 12 |
+| [ring-groups](/docs/command-line/reference/ring-groups) | Interne Nummern, die mehrere Nebenstellen nach einer Strategie klingeln lassen. | 5 |
+| [paging-groups](/docs/command-line/reference/paging-groups) | Nummern, die Durchsagen über die Telefone einer Gruppe abspielen. | 5 |
+| [intercom](/docs/command-line/reference/intercom) | Wahlcode und erlaubte Anrufer für Intercom. | 2 |
+| [statuses](/docs/command-line/reference/statuses) | Status von Nebenstellen mit Nachricht und optionaler Dauer. | 6 |
+| [forwarding](/docs/command-line/reference/forwarding) | Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne. | 9 |
+| [dial-codes](/docs/command-line/reference/dial-codes) | Wahlcodes, mit denen Telefone Funktionen aufrufen. | 2 |
+| [presence](/docs/command-line/reference/presence) | Besetztlampen und Präsenz der Nebenstellen. | 2 |
+| [office-hours](/docs/command-line/reference/office-hours) | Bürozeiten, Pausen und Feiertage verwalten und den aktuellen Zustand von Hand ändern. | 10 |
+| [ivr-menus](/docs/command-line/reference/ivr-menus) | Sprachmenüs der digitalen Rezeption mit Begrüßungen, Tasten und Bürozeiten. | 8 |
+| [phonebook](/docs/command-line/reference/phonebook) | Einträge im persönlichen Telefonbuch und im Firmentelefonbuch, Import und Export. | 8 |
+| [webcaller](/docs/command-line/reference/webcaller) | Das Web-Telefon, die für Push registrierten Browser und die Push-Einstellungen. | 7 |
 
 ## Befehle der Kommandozeile {#commands-of-the-command-line-itself}
 

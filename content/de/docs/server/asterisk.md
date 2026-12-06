@@ -19,7 +19,7 @@ NeoPBX schreibt die Konfiguration für Asterisk und verbindet sich auf demselben
 
 ![Die Netzwerkeinstellungen für SIP, Audio und Video sowie NAT](shot:call-network)
 
-Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereich wirken nach dem Neuladen für neue Anrufe. Änderungen an SIP-Transporten und NAT brauchen einen Neustart von Asterisk. Den Port für SIP über TLS kannst du schon speichern. Damit Asterisk dort lauscht, fehlt noch die Unterstützung für Zertifikate.
+Beim Speichern schreibt NeoPBX die neue Konfiguration. Änderungen am RTP-Bereich wirken nach dem Neuladen für neue Anrufe. Änderungen an SIP-Transporten und NAT brauchen einen Neustart von Asterisk. Die Einstellungen für den SIP-TLS-Listener und sein Zertifikat stehen unter [Zertifikate und HTTPS](/docs/server/certificates#use-a-reverse-proxy-or-sip-over-tls).
 
 ## Konfiguration anwenden oder neu starten {#apply-or-restart}
 

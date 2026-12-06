@@ -1,0 +1,40 @@
+---
+title: Native installation on Linux
+description: Install the server and Asterisk as systemd services and manage updates without Docker.
+order: 10
+icon: install_desktop
+---
+
+Use the native installer on a Debian or Ubuntu amd64 or arm64 host with systemd. The installer refuses an existing NeoPBX install or a distribution-installed Asterisk. Reserve the [ports](/docs/development/ports) it needs.
+
+## Install from a checkout
+
+Run this from the product checkout. It downloads the server binary, Asterisk tarball and sound packs selected by the installer's pins and checks their digests.
+
+```bash
+sudo install/install.sh --native --download
+```
+
+If you already have the matching binaries, put the server binary, Asterisk archive and their checksum files in one directory. Supply the sound pack archives under its sounds subdirectory if needed. Replace `<artifact-directory>` with the path to the artifact directory.
+
+```bash
+sudo install/install.sh --native --from <artifact-directory>
+```
+
+The installer starts the server and Asterisk as separate services. Use the password file at `/var/lib/neopbx/first-owner-password` for the [first sign-in](/docs/getting-started/first-sign-in). Native installs start with plain HTTP. [Enable HTTPS or configure a reverse proxy](/docs/server/certificates) before using the console over the network.
+
+## Manage and update the services
+
+Server settings live in `/etc/neopbx/neopbx.env`. Data lives under `/var/lib/neopbx`. After changing the environment file, restart the server.
+
+```bash
+sudo systemctl restart neopbx-server
+```
+
+Use the native manager to see both services, their health and Asterisk's active calls.
+
+```bash
+sudo bash /opt/neopbx/neopbx.sh status
+```
+
+The manager also supports start, stop, logs, update and rollback. It normally waits for a quiet Asterisk before replacing it. The SQLite update path keeps a copy of the database from before the update. For PostgreSQL, [take a backup](/docs/server/backup) before updating. See the [native install instructions](https://github.com/neodeskapp/neopbx/blob/main/docs/install.md#update-and-rollback) for rollback behaviour.

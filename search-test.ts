@@ -29,6 +29,8 @@ const CASES: Record<string, [string, string][]> = {
 		['first release', '/docs/project/follow-the-work/#hear-about-the-first-release'],
 		// Whole words, a number from a table, a typo, another form of the word
 		['ports', '/docs/development/ports/'],
+		['emergency calls', '/docs/phone-system/emergency/'],
+		['contacts and phonebooks', '/docs/web-caller/contacts/'],
 		['api reference', '/docs/development/api-reference/'],
 		['5061', '/docs/development/ports/'],
 		['tokns', '/docs/administration/api-tokens/'],
@@ -44,6 +46,8 @@ const CASES: Record<string, [string, string][]> = {
 		['Mehrfirmenbetrieb', '/de/docs/administration/departments/#multi-company-mode'],
 		['API-Referenz', '/de/docs/development/api-reference/'],
 		['Ports', '/de/docs/development/ports/'],
+		['Bürozeiten und Feiertage', '/de/docs/phone-system/office-hours/'],
+		['Web-Telefon installieren und Audio einstellen', '/de/docs/web-caller/settings/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],
 		['Release', '/de/docs/project/follow-the-work/#hear-about-the-first-release']

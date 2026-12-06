@@ -1,0 +1,21 @@
+---
+title: Anrufliste und laufende Anrufe
+description: Finde frühere Anrufe, lies ihren Verlauf, exportiere eine CSV-Datei und sieh laufende Gespräche.
+order: 14
+---
+
+Öffne die **Anrufliste**, um Anrufe deiner Nebenstelle zu sehen. Wenn du Anrufe von Abteilungen einsehen darfst, erscheinen auch deren Anrufe.
+
+![Die Anrufliste zeigt Anrufer, Anrufrichtungen und Ergebnisse](shot:calling-log)
+
+## Einen früheren Anruf finden {#find-a-past-call}
+
+Filtere nach Nummer, Datum, Anrufrichtung oder Ergebnis. Je nach Zugriff kannst du zusätzlich nach Nebenstelle, Abteilung oder Trunk filtern. Öffne eine Zeile, um Beginn, Klingeln, Annahme und Ende des Anrufs zu sehen. Der Verlauf zeigt beteiligte Geräte und Trunks sowie Schritte wie Warteschlange, Halten oder Weiterverbinden.
+
+Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kann bis zu 100.000 Anrufe enthalten.
+
+## Laufende Anrufe sehen {#see-calls-in-progress}
+
+Öffne **Laufende Anrufe**, wenn dein Konto Zugriff hat. Du siehst, wer anruft, wer abhebt und ob der Anruf aufgebaut wird, klingelt, läuft oder gehalten wird. Die Liste aktualisiert sich bei Änderungen. Sind Live-Aktualisierungen pausiert, bleibt die Liste stehen, bis du die neuen Einträge lädst oder die Aktualisierungen fortsetzt.
+
+Wenn du Anrufe steuern darfst, öffne das Menü einer Zeile und wähle **Anruf beenden…**. Nach der Bestätigung endet das Gespräch für alle Beteiligten. NeoPBX hält die Aktion im Prüfprotokoll fest.

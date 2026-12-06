@@ -353,6 +353,7 @@ function addApiReference(pages: Page[], locale: Locale) {
 			section: index.section,
 			parent: m.parent,
 			title: m.title,
+			seoTitle: `${m.title} - ${config.name}${locale.code === 'de' ? '-API' : ' API'}`,
 			description: m.description,
 			order: m.order,
 			icon: m.icon,

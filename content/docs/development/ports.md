@@ -6,14 +6,15 @@ icon: lan
 related: /docs/server/asterisk, /docs/server/settings
 ---
 
-The Docker containers use the host's network. The console and API share one plain HTTP listener. Asterisk uses its own ports for SIP, media and the local link to the server.
+The Docker containers use the host's network. The console, API and web caller use the same HTTP and HTTPS listeners. Asterisk uses its own ports for SIP, media and the local link to the server.
 
 | Port | Protocol | What it carries | Setting |
 |---|---|---|---|
 | 3376 | TCP | Console and HTTP API. The Docker image listens on all addresses by default. | `NEOPBX_PORT` and `NEOPBX_HOST` |
-| 443 | TCP | HTTPS for the console and API if you put a reverse proxy in front. | Set in the reverse proxy. |
+| 443 | TCP | HTTPS for the console, API, web caller and provisioning. | `NEOPBX_HTTPS_PORT` when NeoPBX serves HTTPS. |
+| 80 | TCP | HTTP-01 challenges and redirection to HTTPS when NeoPBX serves HTTPS. | `NEOPBX_HTTP_PORT` |
 | 5060 | UDP and TCP | SIP listener for Asterisk. | `NEOPBX_SIP_PORT` |
-| 5061 | TCP | Configured port for SIP over TLS. The development stack leaves that listener off. | `NEOPBX_SIP_TLS_PORT` |
+| 5061 | TCP | SIP over TLS, when enabled. | `NEOPBX_SIP_TLS_PORT` |
 | 10000 to 10999 | UDP | Asterisk RTP range for audio and video. | `NEOPBX_RTP_PORT_START` and `NEOPBX_RTP_PORT_END` |
 | 4000 to 4999 | UDP | Asterisk's configured T.38 fax range. | Fixed. |
 | 8088 | TCP | Asterisk HTTP and the Asterisk REST Interface (ARI) on loopback. | `NEOPBX_ASTERISK_ARI_URL` |

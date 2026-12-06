@@ -80,5 +80,53 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	calls: {
 		en: { title: 'Call journal and live calls', description: 'Read the call journal, see live calls, or start and end calls.' },
 		de: { title: 'Anrufliste und laufende Anrufe', description: 'Lies die Anrufliste, sieh dir laufende Anrufe an oder starte und beende Anrufe.' }
+	},
+	webcaller: {
+		en: { title: 'Web caller', description: 'Read the browser phone profile, obtain SIP credentials and manage push subscriptions and settings.' },
+		de: { title: 'Web-Telefon', description: 'Lies das Profil für das Web-Telefon, rufe SIP-Anmeldedaten ab und verwalte Push-Abos und Einstellungen.' }
+	},
+	backups: {
+		en: { title: 'Backup and restore', description: 'Create, upload, download and restore backups. Manage schedules and storage targets.' },
+		de: { title: 'Sichern und wiederherstellen', description: 'Erstelle Sicherungen, lade sie hoch oder herunter und stelle sie wieder her. Verwalte Zeitpläne und Speicherziele.' }
+	},
+	phones: {
+		en: { title: 'Desk phone provisioning', description: 'Manage phones, models, configuration, provisioning URLs, fetch logs and resync.' },
+		de: { title: 'Tischtelefone provisionieren', description: 'Verwalte Telefone, Modelle, Konfiguration, Provisionierungs-URLs, Abrufprotokolle und erneute Abrufe.' }
+	},
+	prompts: {
+		en: { title: 'Prompts and sound packs', description: 'List and listen to prompts, check installed packs and manage recordings in prompt sets.' },
+		de: { title: 'Ansagen und Soundpakete', description: 'Liste Ansagen auf, hör sie an, prüfe installierte Pakete und verwalte Aufnahmen in Ansagensätzen.' }
+	},
+	presence: {
+		en: { title: 'Presence and device keys', description: 'Read extension presence and manage programmable keys, presence shares and call pickup settings.' },
+		de: { title: 'Präsenz und Gerätetasten', description: 'Lies die Präsenz von Nebenstellen und verwalte programmierbare Tasten, Freigaben und Einstellungen zum Heranholen.' }
+	},
+	statuses: {
+		en: { title: 'Statuses and forwarding', description: 'Set a status, change forwarding rules, set exceptions and schedules, or configure dial codes.' },
+		de: { title: 'Status und Weiterleitung', description: 'Setze einen Status, ändere Weiterleitungen, Ausnahmen und Zeitpläne oder richte Wahlcodes ein.' }
+	},
+	ring_groups: {
+		en: { title: 'Ring groups, paging and intercom', description: 'Manage ring and paging groups, their members and settings, and configure intercom.' },
+		de: { title: 'Ringgruppen, Durchsagen und Intercom', description: 'Verwalte Ring- und Durchsagegruppen, ihre Mitglieder und Einstellungen und richte Intercom ein.' }
+	},
+	office_hours: {
+		en: { title: 'Office hours and holidays', description: 'Manage schedules, check public holidays and open or close schedules by hand.' },
+		de: { title: 'Bürozeiten und Feiertage', description: 'Verwalte Zeitpläne, prüfe Feiertage und öffne oder schließe von Hand.' }
+	},
+	ivr: {
+		en: { title: 'Digital receptionists', description: 'Manage menus, greetings, key actions, timeouts and office hours.' },
+		de: { title: 'Digitale Rezeption', description: 'Verwalte Menüs, Begrüßungen, Tasten, Zeitüberschreitungen und Bürozeiten.' }
+	},
+	queues: {
+		en: { title: 'Queues and agents', description: 'Manage queues, agent logins and breaks, and read the live queue counters.' },
+		de: { title: 'Warteschlangen und Agenten', description: 'Verwalte Warteschlangen, Anmeldungen und Pausen von Agenten und lies die Live-Zähler.' }
+	},
+	overview: {
+		en: { title: 'Phone system status', description: 'Read the Asterisk link, current calls, devices and trunks visible to the account.' },
+		de: { title: 'Zustand der Telefonanlage', description: 'Prüfe die Asterisk-Verbindung und lies die für das Konto sichtbaren Anrufe, Geräte und SIP-Trunks.' }
+	},
+	phonebook: {
+		en: { title: 'Phonebooks', description: 'Manage, import and export contacts and look up a caller by number.' },
+		de: { title: 'Telefonbücher', description: 'Verwalte, importiere und exportiere Kontakte und suche Anrufer anhand ihrer Rufnummer.' }
 	}
 };

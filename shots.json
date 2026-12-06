@@ -458,6 +458,61 @@
           ]
         }
       ]
+    },
+    {
+      "name": "web-caller-phone",
+      "path": "/phone",
+      "steps": [
+        {
+          "waitFor": "role=main >> role=button[name=\"5\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 960,
+        "height": 800
+      }
+    },
+    {
+      "name": "web-caller-contacts",
+      "path": "/phone/contacts",
+      "steps": [
+        {
+          "waitFor": "role=tab[name=\"Company\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        },
+        {
+          "click": "role=tab[name=\"Company\"]"
+        },
+        {
+          "waitFor": "text=Fernhill Supplies"
+        }
+      ]
+    },
+    {
+      "name": "web-caller-settings",
+      "path": "/phone/settings",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"Audio\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
     }
   ]
 }

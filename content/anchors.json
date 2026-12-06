@@ -412,5 +412,21 @@
 		"language-time-and-metrics",
 		"sign-in-and-request-limits",
 		"asterisk-and-media"
+	],
+	"web-caller/calls": [
+		"make-or-answer-a-call",
+		"transfer-a-call"
+	],
+	"web-caller/contacts": [
+		"choose-a-phonebook",
+		"import-or-export-contacts"
+	],
+	"web-caller/notifications": [
+		"get-calls-with-no-tab-open",
+		"check-what-your-browser-supports"
+	],
+	"web-caller/settings": [
+		"choose-and-test-audio-devices",
+		"install-the-web-app"
 	]
 }

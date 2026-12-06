@@ -316,7 +316,10 @@
 	"project/license": [
 		"agpl-30",
 		"code-taken-from-neodesk",
-		"asterisk"
+		"asterisk",
+		"enterprise-features-and-licence-keys",
+		"name-and-logo",
+		"contributions"
 	],
 	"project/neodesk-and-asterisk": [
 		"neodesk",

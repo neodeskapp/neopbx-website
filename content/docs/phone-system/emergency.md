@@ -1,0 +1,30 @@
+---
+title: Emergency calls
+description: Configure the emergency trunk and caller ID, check routing without dialling and understand the Asterisk failsafe.
+order: 5
+icon: warning
+---
+
+With Germany selected under **Settings** → **Calling**, NeoPBX recognises 110 and 112, including the forms with an outside-line zero. It sends the emergency number itself. Emergency calls bypass ordinary outbound rules, block lists, refused ranges, call limits, registration checks and extension call restrictions.
+
+## Set the emergency route
+
+Open **Call rules** → **Emergency calls**. Under **The server's emergency route**, select an **Emergency trunk** and enter an **Emergency caller ID** in international form. Use a trunk whose provider supports emergency calling for the location served and a number the provider can present and emergency services can call back. Under **Departments**, you can set a different trunk or caller ID for a department.
+
+NeoPBX tries the department's selected trunk first, then the server's selected trunk, then other enabled trunks. Among the remaining trunks, it tries those that can carry the configured caller ID first. A failed attempt can move the call to the next trunk, even if the previous one returned busy or refused the call.
+
+The first caller ID set at device, extension, department or server level takes precedence, in that order. If none is set, NeoPBX uses each attempted trunk's main number. A fallback trunk that cannot carry the configured caller ID can present its own number.
+
+## Check the route without calling
+
+Use **Try an emergency call** with the source extension and emergency number. The result shows the trunks and caller IDs NeoPBX would use. It places no call and cannot check whether a provider would accept it.
+
+The **Emergency calls cannot go out** warning appears when the console sees no enabled trunk marked for outgoing calls. The page also warns when the preferred server trunk is missing or unavailable by that same check. These are configuration checks. Confirm the provider's emergency service and caller ID support separately.
+
+![The emergency call settings and a warning about the preferred trunk](shot:calling-emergency)
+
+## What works while NeoPBX is down
+
+When the NeoPBX process is down and Asterisk is still running, Asterisk can use the emergency dialplan NeoPBX last applied. A configured SIP device that can still reach Asterisk can use that route. Asterisk tries its configured trunks in order and can move on after a failure. The dialplan can hold up to 16 trunks per route.
+
+The failsafe needs running Asterisk, a working path from the phone to it and a reachable provider that accepts the call. The browser phone connects through the NeoPBX process, so this path does not keep the browser phone working if that process stops. If Asterisk has no emergency route or no trunk takes the call, the call fails.

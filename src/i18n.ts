@@ -161,9 +161,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Home',
 		docsTitle: '{name} documentation',
 		pageTitle: '{title} - {name} docs',
-		docsLead: 'Try a development build, set up the console and manage access. Find server settings, command examples and API routes below.',
+		docsLead: 'Install a development build, set up the phone system or use the web caller. Find server guides, commands and API routes below.',
 		writtenFor: 'Written for version {version}.',
-		docsDescription: 'Install a NeoPBX development build and find guides for the console, accounts, server settings, command line and API.',
+		docsDescription: 'Install a NeoPBX development build and find guides for calling, the web caller, account access, the server, commands and API.',
 		notFound: 'Page not found',
 		notFoundTitle: 'The part you wanted is missing',
 		notFoundLead: 'Page not found (404). The link may be mistyped, or the page has moved.',
@@ -234,9 +234,9 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		home: 'Startseite',
 		docsTitle: '{name}-Dokumentation',
 		pageTitle: '{title} - {name}-Doku',
-		docsLead: 'Probiere einen Entwicklungsstand aus, richte die Konsole ein und verwalte den Zugang. Unten findest du Servereinstellungen, Befehle und API-Routen.',
+		docsLead: 'Installiere einen Entwicklungsstand, richte die Telefonanlage ein oder nutze das Web-Telefon. Unten findest du Serveranleitungen, Befehle und API-Routen.',
 		writtenFor: 'Geschrieben für Version {version}.',
-		docsDescription: 'Installiere einen NeoPBX-Entwicklungsstand und finde Anleitungen zu Konsole, Konten, Servereinstellungen, Kommandozeile und API.',
+		docsDescription: 'Installiere einen NeoPBX-Entwicklungsstand und finde Anleitungen zu Telefonie, Web-Telefon, Konten, Server, Befehlen und API.',
 		notFound: 'Seite nicht gefunden',
 		notFoundTitle: 'Der Teil, den du suchst, fehlt',
 		notFoundLead: 'Seite nicht gefunden (404). Vielleicht ist der Link falsch geschrieben, oder die Seite ist umgezogen.',
@@ -278,15 +278,23 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		sections: {
 			'getting-started': {
 				label: 'Erste Schritte',
-				intro: 'NeoPBX ist noch nicht veröffentlicht. Teste Konsole, Kontoverwaltung und Asterisk-Verbindung mit einem Entwicklungsstand ohne echte Anrufe.'
+				intro: 'NeoPBX ist noch nicht veröffentlicht. Installiere einen Entwicklungsstand und melde dich in der Konsole an.'
 			},
 			administration: {
 				label: 'Verwaltung',
 				intro: 'Finde dich in der Konsole zurecht, verwalte den Zugang und prüfe, was sich geändert hat.'
 			},
+			'phone-system': {
+				label: 'Telefonanlage',
+				intro: 'Richte Nebenstellen, SIP-Trunks und Anrufwege ein. Verwalte Gruppen, Warteschlangen und Bürozeiten und prüfe Anrufe in der Konsole.'
+			},
+			'web-caller': {
+				label: 'Web-Telefon',
+				intro: 'Telefoniere im Browser, finde Kontakte, richte Benachrichtigungen ein und installiere das Telefon als Web-App.'
+			},
 			server: {
 				label: 'Serverbetrieb',
-				intro: 'Richte Server und Asterisk ein, finde ihre Daten und aktualisiere eine Docker-Installation.'
+				intro: 'Richte Asterisk, HTTPS und Sicherungen ein, provisioniere Tischtelefone und betreibe NeoPBX mit Docker, nativ unter Linux oder auf Kubernetes.'
 			},
 			project: {
 				label: 'Das Projekt',

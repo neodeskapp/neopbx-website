@@ -1,0 +1,23 @@
+---
+title: Bürozeiten und Feiertage
+description: Leite Anrufe nach Wochenzeiten, Pausen, Feiertagen und vorübergehenden Änderungen weiter.
+order: 10
+---
+
+Ein Zeitplan bestimmt, wohin eine Rufnummer, eine eingehende Regel oder die digitale Rezeption Anrufe außerhalb der Öffnungszeiten, während einer Pause oder an einem Feiertag schickt.
+
+![Die Zeitpläne für Bürozeiten mit ihrem aktuellen Zustand](shot:calling-office-hours)
+
+## Wochenzeiten und Feiertage festlegen {#set-weekly-hours-and-holidays}
+
+Öffne **Bürozeiten** und wähle **Geschäftszeiten hinzufügen**. Wähle eine Abteilung und bei Bedarf eine Zeitzone. Bleibt die Zeitzone leer, gilt die der Abteilung oder des Servers. Trage auf der Seite des Zeitplans die Arbeitszeiten und Pausen je Wochentag ein. Teile Zeiten, die über Mitternacht reichen, in zwei Bereiche auf.
+
+Ergänze eigene Feiertage, auch für mehrere Tage am Stück oder jedes Jahr, oder wähle gesetzliche Feiertage aus. Der Katalog umfasst Deutschland und seine Bundesländer, Österreich, die Schweiz, Frankreich, die Niederlande, England und Wales sowie US-Bundesfeiertage. Ergänze lokale Feiertage, die in deiner Auswahl fehlen.
+
+## Anrufe nach Zeitplan weiterleiten {#send-calls-by-the-schedule}
+
+Wähle den Zeitplan bei einer Rufnummer, einer eingehenden Regel oder der [digitalen Rezeption](/docs/phone-system/receptionists). Lege das Ziel für geschlossene Zeiten fest und bei Bedarf eigene Ziele für Pausen und Feiertage. Bleiben sie leer, gilt das Ziel für geschlossene Zeiten. Fehlt bei einer eingehenden Regel außerhalb der Öffnungszeiten ein passendes Ziel, wird sie übersprungen. Eine digitale Rezeption spielt in diesem Fall ihr Menü ab.
+
+## Von Hand öffnen oder schließen {#open-or-close-by-hand}
+
+Wähle im Zeitplan **Jetzt öffnen…** oder **Jetzt schließen…**. Setze ein Ende oder lass die Änderung gelten, bis du sie zurücknimmst. Eine aktive Änderung von Hand hat Vorrang. Danach folgen Feiertage, Pausen und reguläre Öffnungszeiten.

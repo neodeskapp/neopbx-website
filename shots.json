@@ -278,6 +278,186 @@
           ]
         }
       ]
+    },
+    {
+      "name": "calling-extensions",
+      "path": "/extensions",
+      "steps": [
+        {
+          "waitFor": "main >> text=Clara Fernhill"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-trunks",
+      "path": "/trunks",
+      "steps": [
+        {
+          "waitFor": "main >> text=Plusnet main line"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-numbers",
+      "path": "/numbers",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Add numbers\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-outbound",
+      "path": "/call-rules?tab=outbound",
+      "steps": [
+        {
+          "waitFor": "main >> text=Mobile numbers"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-emergency",
+      "path": "/call-rules?tab=emergency",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"The server's emergency route\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-status",
+      "path": "/statuses",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"Statuses\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-ring-groups",
+      "path": "/ring-groups",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Add ring group\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-paging",
+      "path": "/paging-groups",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Add paging group\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-queues",
+      "path": "/queues",
+      "steps": [
+        {
+          "waitFor": "main >> text=Support line"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-office-hours",
+      "path": "/office-hours",
+      "steps": [
+        {
+          "waitFor": "main >> text=Fernhill IT office hours"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-reception",
+      "path": "/receptionists",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Add menu\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calling-log",
+      "path": "/calls",
+      "steps": [
+        {
+          "waitFor": "role=button[name=\"Export CSV\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
     }
   ]
 }

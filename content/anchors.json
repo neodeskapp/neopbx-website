@@ -307,6 +307,68 @@
 		"start-neopbx",
 		"put-https-in-front-of-the-console"
 	],
+	"phone-system/call-log": [
+		"find-a-past-call",
+		"see-calls-in-progress"
+	],
+	"phone-system/emergency": [
+		"set-the-emergency-route",
+		"check-the-route-without-calling",
+		"what-works-while-neopbx-is-down"
+	],
+	"phone-system/extensions": [
+		"add-an-extension",
+		"add-a-device",
+		"find-a-free-number"
+	],
+	"phone-system/hold-and-transfer": [
+		"transfer-directly",
+		"ask-before-transferring"
+	],
+	"phone-system/inbound": [
+		"add-numbers-and-set-a-destination",
+		"route-by-caller"
+	],
+	"phone-system/office-hours": [
+		"set-weekly-hours-and-holidays",
+		"send-calls-by-the-schedule",
+		"open-or-close-by-hand"
+	],
+	"phone-system/outbound": [
+		"add-an-outbound-rule",
+		"try-a-number",
+		"block-calls-and-refuse-ranges"
+	],
+	"phone-system/paging": [
+		"set-up-a-paging-group",
+		"use-intercom"
+	],
+	"phone-system/presence": [
+		"set-up-blf",
+		"pick-up-a-call"
+	],
+	"phone-system/queues": [
+		"choose-who-rings",
+		"set-waiting-and-callbacks",
+		"check-the-service-level"
+	],
+	"phone-system/receptionists": [
+		"set-up-a-menu",
+		"route-calls-to-the-menu"
+	],
+	"phone-system/ring-groups": [
+		"add-a-ring-group",
+		"send-unanswered-calls-on"
+	],
+	"phone-system/statuses": [
+		"decide-what-rings",
+		"set-forwarding-and-exceptions"
+	],
+	"phone-system/trunks": [
+		"use-a-provider-template",
+		"set-up-a-generic-trunk",
+		"check-registration"
+	],
 	"project/follow-the-work": [
 		"where-the-work-happens",
 		"hear-about-the-first-release",

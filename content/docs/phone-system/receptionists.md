@@ -1,0 +1,20 @@
+---
+title: Digital receptionists
+description: Play a greeting and route calls by the keys callers press and by office hours.
+order: 11
+icon: smart_toy
+---
+
+A digital receptionist answers and plays a menu. Callers press a key to choose where they go next.
+
+![The digital receptionist menus and their numbers](shot:calling-reception)
+
+## Set up a menu
+
+Open **Digital receptionists** and select **Add menu**. Give the menu an internal number and choose its department. Open the menu and add a greeting. You can choose a prompt or upload a WAV recording per language.
+
+Under the keys, choose what each one does. A key can send the call to a destination, replay the menu, end the call, go back or select a language. You can also allow callers to dial an extension during the greeting. Use language rules if you want the caller's number to select a language.
+
+## Route calls to the menu
+
+Set how long the menu waits for a key, how often it repeats and what happens after an invalid choice or timeout. Choose the menu as a destination for a number or an inbound rule. If the menu follows [office hours](/docs/phone-system/office-hours) and has a destination for the current closed, break or holiday state, it sends the call there before playing any greeting.

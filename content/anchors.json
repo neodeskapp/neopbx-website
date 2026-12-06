@@ -393,17 +393,50 @@
 		"change-the-call-network",
 		"apply-or-restart"
 	],
+	"server/backup": [
+		"make-and-schedule-backups",
+		"restore-a-backup",
+		"back-up-a-docker-installation-with-its-settings"
+	],
+	"server/certificates": [
+		"choose-a-source",
+		"enable-direct-https",
+		"use-a-reverse-proxy-or-sip-over-tls"
+	],
 	"server/docker-maintenance": [
 		"check-the-containers",
 		"apply-settings-and-updates",
 		"where-the-data-lives",
 		"back-up-the-data"
 	],
+	"server/kubernetes": [
+		"prepare-the-node",
+		"install-the-chart",
+		"plan-for-downtime-and-recovery"
+	],
 	"server/mail": [
 		"set-up-the-smtp-server",
 		"send-a-test-mail",
 		"password-links-and-notices",
 		"check-the-outbox"
+	],
+	"server/native-install": [
+		"install-from-a-checkout",
+		"manage-and-update-the-services"
+	],
+	"server/prompts": [
+		"use-sound-packs",
+		"replace-an-announcement",
+		"music-on-hold"
+	],
+	"server/provisioning": [
+		"assign-a-phone-and-get-its-url",
+		"check-the-vendor-and-firmware"
+	],
+	"server/real-network-test": [
+		"configure-a-test-trunk",
+		"run-the-checks",
+		"probe-a-generic-trunk"
 	],
 	"server/settings": [
 		"where-settings-come-from",

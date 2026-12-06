@@ -513,6 +513,36 @@
           ]
         }
       ]
+    },
+    {
+      "name": "server-backups",
+      "path": "/settings?tab=backups",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"Backups\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "server-certificates",
+      "path": "/settings?tab=certificates",
+      "steps": [
+        {
+          "waitFor": "role=heading[name=\"Source\"]"
+        },
+        {
+          "replaceText": [
+            "(?<![\\d.])\\d+\\.\\d+\\.\\d+(?![\\d.])",
+            ""
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 title: neopbx pbx
-description: 3 commands. Asterisk under the server: the link's state, writing its configuration and restarting it.
+description: 4 commands. Asterisk under the server: the link's state, writing its configuration and restarting it.
 order: 10
 quoted: true
 icon: dns
@@ -25,6 +25,23 @@ Needs the permission server.config; changes something, so the token needs read a
 ```bash quoted
 neopbx pbx apply
 neopbx pbx apply --value restart_needed
+```
+
+## neopbx pbx overview
+
+Show the state of the phone system: the link to Asterisk, the calls now, the devices and the trunks.
+
+Each part follows your permissions: devices by device.view and your own extension's, trunks by trunk.view, calls by call.view and your own.
+
+```text quoted
+neopbx pbx overview [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/overview`.
+
+```bash quoted
+neopbx pbx overview
+neopbx pbx overview --json
 ```
 
 ## neopbx pbx restart

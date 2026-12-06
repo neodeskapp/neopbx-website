@@ -1,7 +1,7 @@
 ---
 title: neopbx trunks
-description: 9 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
-order: 19
+description: 10 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
+order: 23
 quoted: true
 ---
 
@@ -25,10 +25,15 @@ neopbx trunks create --name NAME [flags]
 | `--department DEPARTMENT` | the department of those DIDs |
 | `--variant VARIANT` | the template's variant; the first when left out |
 | `--transport TRANSPORT` | udp, tcp or tls; the template's recommendation when left out |
+| `--inputs-stdin` | read the inputs from standard input (its first line), so it stays out of the command line |
+| `--inputs-fd N` | read the inputs from the open file descriptor N, 3 or higher (its first line) |
 | `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy |
 | `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
 | `--password PASSWORD` | the SIP password |
-| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, caller_id_mode and more |
+| `--settings-stdin` | read the settings from standard input (its first line), so it stays out of the command line |
+| `--settings-fd N` | read the settings from the open file descriptor N, 3 or higher (its first line) |
+| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
 | `--inbound` | false refuses calls from the provider |
@@ -39,7 +44,9 @@ neopbx trunks create --name NAME [flags]
 Needs the permission trunk.edit; changes something, so the token needs read and write access. Calls `POST /api/trunks`.
 
 ```bash quoted
-neopbx trunks create --name Plusnet --template plusnet-ipfonie-extended --inputs '{"login":"3023125"}' --password-stdin --numbers +493023125000
+{ echo '{"login":"3023125"}'; cat password.txt; } | neopbx trunks create --name Plusnet --template plusnet-ipfonie-extended --inputs-stdin --password-stdin --numbers +493023125000
+{ jq -c . trunk.json; cat password.txt; } | neopbx trunks create --name Carrier --template generic --settings-stdin --password-stdin --numbers +493023125000
+neopbx trunks create --name Carrier --template generic --settings-stdin --password-fd 3 --numbers +493023125000 < trunk-one-line.json 3< password.txt
 ```
 
 ## neopbx trunks delete
@@ -141,6 +148,26 @@ Needs the permission trunk.view; only reads. Calls `GET /api/providers`.
 neopbx trunks providers --country DE
 ```
 
+## neopbx trunks register
+
+Have Asterisk send a trunk's registration again now.
+
+The provider answers after the command returns; neopbx trunks status shows the result.
+
+```text quoted
+neopbx trunks register <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the trunk's id, from neopbx trunks list |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/trunks/{id}/register`.
+
+```bash quoted
+neopbx trunks register 2
+```
+
 ## neopbx trunks show
 
 Show one trunk, without its password.
@@ -194,10 +221,15 @@ neopbx trunks update <id> [flags]
 | `--name NAME` | the trunk's name |
 | `--variant VARIANT` | the template's variant; the first when left out |
 | `--transport TRANSPORT` | udp, tcp or tls; the template's recommendation when left out |
+| `--inputs-stdin` | read the inputs from standard input (its first line), so it stays out of the command line |
+| `--inputs-fd N` | read the inputs from the open file descriptor N, 3 or higher (its first line) |
 | `--inputs JSON` | the template's fields as JSON: login, auth_login, domain, host, proxy |
 | `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
 | `--password PASSWORD` | the SIP password |
-| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, caller_id_mode and more |
+| `--settings-stdin` | read the settings from standard input (its first line), so it stays out of the command line |
+| `--settings-fd N` | read the settings from the open file descriptor N, 3 or higher (its first line) |
+| `--settings JSON` | a generic trunk's fields as JSON: mode, host, port, username, auth_username, from_domain, outbound_proxy, caller_id_mode, number_format, inbound_source and more |
 | `--main-number MAIN_NUMBER` | the number (E.164) presented when an extension's own may not be |
 | `--call-limit N` | calls at once; 0 for no limit |
 | `--inbound` | false refuses calls from the provider |
@@ -209,4 +241,5 @@ Needs the permission trunk.edit; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx trunks update 2 --call-limit 8
+neopbx trunks update 2 --password-stdin < password.txt
 ```

@@ -1,7 +1,7 @@
 ---
 title: neopbx call-rules
-description: 17 Befehle. Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern.
-order: 21
+description: 19 Befehle. Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern.
+order: 25
 quoted: true
 ---
 
@@ -63,6 +63,10 @@ neopbx call-rules create-inbound --did DID --caller-pattern CALLER_PATTERN --des
 | `--destination JSON` | where matching calls go, as JSON: {"kind":"extension","id":"5"} (required) |
 | `--name NAME` | the rule's name |
 | `--position N` | the rule's place; lower is tried first |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 
 Needs the permission route.edit; changes something, so the token needs read and write access. Calls `POST /api/inbound-rules`.
 
@@ -131,6 +135,29 @@ Needs the permission route.edit; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx call-rules delete-outbound 2 --yes
+```
+
+## neopbx call-rules destinations
+
+List the destinations calls can go to: every internal number with what owns it.
+
+```text quoted
+neopbx call-rules destinations [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--kind KIND` | only this kind, such as extension |
+| `--search SEARCH` | part of the number or the name |
+| `--department DEPARTMENT` | only this department's |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/destinations`.
+
+```bash quoted
+neopbx call-rules destinations --search reception
 ```
 
 ## neopbx call-rules dry-run
@@ -237,6 +264,26 @@ Needs the permission route.view; only reads. Calls `GET /api/refused-ranges`.
 neopbx call-rules list-refused
 ```
 
+## neopbx call-rules order-outbound
+
+Put the outbound rules into a new order.
+
+Name every outbound rule you see, once, in the order they are to be tried.
+
+```text quoted
+neopbx call-rules order-outbound --ids A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the rules' ids in their new order (required) |
+
+Needs the permission route.edit; changes something, so the token needs read and write access. Calls `PUT /api/outbound-rules/order`.
+
+```bash quoted
+neopbx call-rules order-outbound --ids 3,1,2
+```
+
 ## neopbx call-rules refuse
 
 Refuse outbound calls to a range.
@@ -328,6 +375,10 @@ neopbx call-rules update-inbound <id> [flags]
 | `--destination JSON` | where matching calls go, as JSON: {"kind":"extension","id":"5"} |
 | `--name NAME` | the rule's name |
 | `--position N` | the rule's place |
+| `--schedule SCHEDULE` | the office hours calls follow (a schedule's id); empty for none |
+| `--closed-destination JSON` | where calls go while the office hours are not open, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--break-destination JSON` | where calls go during a break, as JSON: {"kind":"extension","id":"5"}, or null for none |
+| `--holiday-destination JSON` | where calls go on a holiday, as JSON: {"kind":"extension","id":"5"}, or null for none |
 
 Needs the permission route.edit; changes something, so the token needs read and write access. Calls `PATCH /api/inbound-rules/{id}`.
 

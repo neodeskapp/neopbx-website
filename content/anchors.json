@@ -62,6 +62,23 @@
 	"command-line/reference/audit": [
 		"neopbx-audit-list"
 	],
+	"command-line/reference/backups": [
+		"neopbx-backups-create",
+		"neopbx-backups-delete",
+		"neopbx-backups-download",
+		"neopbx-backups-get",
+		"neopbx-backups-list",
+		"neopbx-backups-restore",
+		"neopbx-backups-schedule",
+		"neopbx-backups-schedule-set",
+		"neopbx-backups-status",
+		"neopbx-backups-target-add",
+		"neopbx-backups-target-change",
+		"neopbx-backups-target-delete",
+		"neopbx-backups-target-get",
+		"neopbx-backups-target-list",
+		"neopbx-backups-target-test"
+	],
 	"command-line/reference/call-rules": [
 		"neopbx-call-rules-allow-range",
 		"neopbx-call-rules-block",
@@ -69,11 +86,13 @@
 		"neopbx-call-rules-create-outbound",
 		"neopbx-call-rules-delete-inbound",
 		"neopbx-call-rules-delete-outbound",
+		"neopbx-call-rules-destinations",
 		"neopbx-call-rules-dry-run",
 		"neopbx-call-rules-list-blocked",
 		"neopbx-call-rules-list-inbound",
 		"neopbx-call-rules-list-outbound",
 		"neopbx-call-rules-list-refused",
+		"neopbx-call-rules-order-outbound",
 		"neopbx-call-rules-refuse",
 		"neopbx-call-rules-show-inbound",
 		"neopbx-call-rules-show-outbound",
@@ -82,11 +101,19 @@
 		"neopbx-call-rules-update-outbound"
 	],
 	"command-line/reference/calls": [
+		"neopbx-calls-export",
+		"neopbx-calls-filters",
+		"neopbx-calls-handling",
 		"neopbx-calls-hangup",
+		"neopbx-calls-hold",
 		"neopbx-calls-list",
 		"neopbx-calls-live",
 		"neopbx-calls-make",
-		"neopbx-calls-show"
+		"neopbx-calls-merge",
+		"neopbx-calls-resume",
+		"neopbx-calls-show",
+		"neopbx-calls-transfer",
+		"neopbx-calls-update-handling"
 	],
 	"command-line/reference/certificates": [
 		"neopbx-certificates-order",
@@ -103,26 +130,38 @@
 		"neopbx-departments-member-remove",
 		"neopbx-departments-member-set",
 		"neopbx-departments-members",
+		"neopbx-departments-presence",
+		"neopbx-departments-set-presence",
 		"neopbx-departments-show",
 		"neopbx-departments-update"
 	],
 	"command-line/reference/devices": [
 		"neopbx-devices-create",
 		"neopbx-devices-delete",
+		"neopbx-devices-key-targets",
+		"neopbx-devices-keys",
 		"neopbx-devices-list",
 		"neopbx-devices-new-password",
 		"neopbx-devices-password",
+		"neopbx-devices-registrations",
+		"neopbx-devices-set-keys",
 		"neopbx-devices-show",
 		"neopbx-devices-update"
 	],
+	"command-line/reference/dial-codes": [
+		"neopbx-dial-codes-list",
+		"neopbx-dial-codes-set"
+	],
 	"command-line/reference/dids": [
 		"neopbx-dids-create",
+		"neopbx-dids-create-range",
 		"neopbx-dids-delete",
 		"neopbx-dids-list",
 		"neopbx-dids-show",
 		"neopbx-dids-update"
 	],
 	"command-line/reference/emergency": [
+		"neopbx-emergency-countries",
 		"neopbx-emergency-dry-run",
 		"neopbx-emergency-set",
 		"neopbx-emergency-set-department",
@@ -131,12 +170,38 @@
 		"neopbx-emergency-update-settings"
 	],
 	"command-line/reference/extensions": [
+		"neopbx-extensions-check-many",
 		"neopbx-extensions-create",
 		"neopbx-extensions-create-many",
 		"neopbx-extensions-delete",
 		"neopbx-extensions-list",
 		"neopbx-extensions-show",
 		"neopbx-extensions-update"
+	],
+	"command-line/reference/forwarding": [
+		"neopbx-forwarding-add-exception",
+		"neopbx-forwarding-add-schedule",
+		"neopbx-forwarding-change-exception",
+		"neopbx-forwarding-delete-exception",
+		"neopbx-forwarding-delete-schedule",
+		"neopbx-forwarding-exceptions",
+		"neopbx-forwarding-get",
+		"neopbx-forwarding-schedule",
+		"neopbx-forwarding-set"
+	],
+	"command-line/reference/intercom": [
+		"neopbx-intercom-set",
+		"neopbx-intercom-show"
+	],
+	"command-line/reference/ivr-menus": [
+		"neopbx-ivr-menus-create",
+		"neopbx-ivr-menus-delete",
+		"neopbx-ivr-menus-greeting",
+		"neopbx-ivr-menus-list",
+		"neopbx-ivr-menus-remove-greeting",
+		"neopbx-ivr-menus-show",
+		"neopbx-ivr-menus-update",
+		"neopbx-ivr-menus-upload-greeting"
 	],
 	"command-line/reference/ldap": [
 		"neopbx-ldap-change",
@@ -151,7 +216,20 @@
 	"command-line/reference/numbers": [
 		"neopbx-numbers-free",
 		"neopbx-numbers-list",
-		"neopbx-numbers-show"
+		"neopbx-numbers-show",
+		"neopbx-numbers-space"
+	],
+	"command-line/reference/office-hours": [
+		"neopbx-office-hours-create",
+		"neopbx-office-hours-delete",
+		"neopbx-office-hours-holiday-set",
+		"neopbx-office-hours-holiday-sets",
+		"neopbx-office-hours-holidays",
+		"neopbx-office-hours-list",
+		"neopbx-office-hours-override",
+		"neopbx-office-hours-resume",
+		"neopbx-office-hours-show",
+		"neopbx-office-hours-update"
 	],
 	"command-line/reference/oidc": [
 		"neopbx-oidc-add",
@@ -162,6 +240,13 @@
 		"neopbx-oidc-options",
 		"neopbx-oidc-remove"
 	],
+	"command-line/reference/paging-groups": [
+		"neopbx-paging-groups-create",
+		"neopbx-paging-groups-delete",
+		"neopbx-paging-groups-list",
+		"neopbx-paging-groups-show",
+		"neopbx-paging-groups-update"
+	],
 	"command-line/reference/panel-access": [
 		"neopbx-panel-access-role",
 		"neopbx-panel-access-role-set",
@@ -170,8 +255,85 @@
 	],
 	"command-line/reference/pbx": [
 		"neopbx-pbx-apply",
+		"neopbx-pbx-overview",
 		"neopbx-pbx-restart",
 		"neopbx-pbx-status"
+	],
+	"command-line/reference/phonebook": [
+		"neopbx-phonebook-add",
+		"neopbx-phonebook-delete",
+		"neopbx-phonebook-export",
+		"neopbx-phonebook-import",
+		"neopbx-phonebook-list",
+		"neopbx-phonebook-lookup",
+		"neopbx-phonebook-show",
+		"neopbx-phonebook-update"
+	],
+	"command-line/reference/phones": [
+		"neopbx-phones-config",
+		"neopbx-phones-create",
+		"neopbx-phones-delete",
+		"neopbx-phones-discovered",
+		"neopbx-phones-fetch-log",
+		"neopbx-phones-fetches",
+		"neopbx-phones-get",
+		"neopbx-phones-list",
+		"neopbx-phones-model",
+		"neopbx-phones-models",
+		"neopbx-phones-open-window",
+		"neopbx-phones-provisioning",
+		"neopbx-phones-qr",
+		"neopbx-phones-reboot",
+		"neopbx-phones-redirect",
+		"neopbx-phones-resync",
+		"neopbx-phones-rotate-url",
+		"neopbx-phones-settings",
+		"neopbx-phones-settings-set",
+		"neopbx-phones-unredirect",
+		"neopbx-phones-update",
+		"neopbx-phones-vendors"
+	],
+	"command-line/reference/presence": [
+		"neopbx-presence-list",
+		"neopbx-presence-show"
+	],
+	"command-line/reference/prompt-sets": [
+		"neopbx-prompt-sets-create",
+		"neopbx-prompt-sets-delete",
+		"neopbx-prompt-sets-list",
+		"neopbx-prompt-sets-rename",
+		"neopbx-prompt-sets-show"
+	],
+	"command-line/reference/prompts": [
+		"neopbx-prompts-groups",
+		"neopbx-prompts-languages",
+		"neopbx-prompts-list",
+		"neopbx-prompts-listen",
+		"neopbx-prompts-original",
+		"neopbx-prompts-packs",
+		"neopbx-prompts-revert",
+		"neopbx-prompts-upload"
+	],
+	"command-line/reference/queues": [
+		"neopbx-queues-agent",
+		"neopbx-queues-agent-state",
+		"neopbx-queues-create",
+		"neopbx-queues-delete",
+		"neopbx-queues-get",
+		"neopbx-queues-list",
+		"neopbx-queues-live",
+		"neopbx-queues-login",
+		"neopbx-queues-mine",
+		"neopbx-queues-reset-counters",
+		"neopbx-queues-set-agent-state",
+		"neopbx-queues-update"
+	],
+	"command-line/reference/ring-groups": [
+		"neopbx-ring-groups-create",
+		"neopbx-ring-groups-delete",
+		"neopbx-ring-groups-list",
+		"neopbx-ring-groups-show",
+		"neopbx-ring-groups-update"
 	],
 	"command-line/reference/roles": [
 		"neopbx-roles-catalog",
@@ -211,6 +373,14 @@
 		"neopbx-settings-theme-delete",
 		"neopbx-settings-theme-update"
 	],
+	"command-line/reference/statuses": [
+		"neopbx-statuses-get",
+		"neopbx-statuses-list",
+		"neopbx-statuses-mine",
+		"neopbx-statuses-names",
+		"neopbx-statuses-set",
+		"neopbx-statuses-set-names"
+	],
 	"command-line/reference/trunks": [
 		"neopbx-trunks-create",
 		"neopbx-trunks-delete",
@@ -218,6 +388,7 @@
 		"neopbx-trunks-list",
 		"neopbx-trunks-provider",
 		"neopbx-trunks-providers",
+		"neopbx-trunks-register",
 		"neopbx-trunks-show",
 		"neopbx-trunks-status",
 		"neopbx-trunks-update"
@@ -234,6 +405,15 @@
 		"neopbx-users-show",
 		"neopbx-users-system-role",
 		"neopbx-users-update"
+	],
+	"command-line/reference/webcaller": [
+		"neopbx-webcaller-me",
+		"neopbx-webcaller-push",
+		"neopbx-webcaller-push-list",
+		"neopbx-webcaller-push-remove",
+		"neopbx-webcaller-push-test",
+		"neopbx-webcaller-settings",
+		"neopbx-webcaller-settings-set"
 	],
 	"command-line/use-the-cli": [
 		"install-the-command-line",

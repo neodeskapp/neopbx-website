@@ -1,7 +1,7 @@
 ---
 title: neopbx emergency
-description: 6 commands. The emergency route and the calling settings: country, area code, journal retention.
-order: 22
+description: 7 commands. The emergency route and the calling settings: country, area code, journal retention.
+order: 26
 quoted: true
 icon: warning
 ---
@@ -9,6 +9,26 @@ icon: warning
 The emergency route and the calling settings: country, area code, journal retention.
 
 `neopbx emergency --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx emergency countries
+
+List the countries with a number plan and their emergency numbers.
+
+```text quoted
+neopbx emergency countries [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission server.config; only reads. Calls `GET /api/calling/countries`.
+
+```bash quoted
+neopbx emergency countries
+```
 
 ## neopbx emergency dry-run
 

@@ -21,6 +21,35 @@ gelten die Dateien. Nichts davon ist Rechtsberatung.
 - Die Lizenz gilt für den Code im Repository
   [neodeskapp/neopbx](https://github.com/neodeskapp/neopbx).
 
+## Enterprise-Funktionen und Lizenzschlüssel {#enterprise-features-and-licence-keys}
+
+Der gesamte Quellcode von NeoPBX liegt im Repository unter der AGPL-3.0. Das
+gilt auch für Enterprise-Funktionen: Funktionen, die ein Server nur mit einem
+Lizenzschlüssel einschaltet. Ihr Code ist öffentlich und steht unter derselben
+Lizenz wie alles andere, und es gibt keine zweite Ausgabe mit geschlossenem
+Code.
+
+Lizenzschlüssel verkauft die Firma, die das Projekt betreibt; sie steht im
+[Impressum](https://neopbx.org/de/imprint/). Noch wird kein Schlüssel verkauft,
+und kein Server kann eine Funktion öffnen, die einen braucht.
+
+## Name und Logo {#name-and-logo}
+
+Der Name NeoPBX und sein Logo fallen nicht unter die AGPL-3.0. Die
+[Markenrichtlinie](https://github.com/neodeskapp/neopbx/blob/main/TRADEMARKS.md) sagt, wofür du sie verwenden darfst: Ein unverändertes
+offizielles Release behält den Namen, eine veränderte Version braucht einen
+anderen Namen und ein anderes Logo.
+
+## Beiträge {#contributions}
+
+Mitwirkende behalten das Urheberrecht an ihren Beiträgen und unterschreiben eine
+[Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neodeskapp/cla/blob/main/CLA.md), damit ihre
+Arbeit auch unter anderen Bedingungen als der AGPL-3.0 lizenziert werden kann.
+Ein Bot fragt beim ersten Pull Request nach der Unterschrift; eine Unterschrift
+gilt für alle Repositorys der Organisation neodeskapp.
+[CONTRIBUTING.md](https://github.com/neodeskapp/neopbx/blob/main/CONTRIBUTING.md)
+beschreibt die Schritte.
+
 ## Code aus NeoDesk {#code-taken-from-neodesk}
 
 Teile von NeoPBX sind Kopien von Code aus

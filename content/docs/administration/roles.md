@@ -36,3 +36,7 @@ You can also change the permissions of built-in roles within their limits. The o
 Open **Panel access** in a role or account to limit individual sections. Choose **No access**, **Read**, or **Read and change**. The cap can reduce access the account already has. It cannot grant a permission.
 
 An account's own setting wins. Otherwise, a section is capped only when every role the account holds sets a cap there. The highest of those levels applies. Owners always keep full access.
+
+## Access to recordings, reports and supervision
+
+The built-in **Manager** can see call recordings and reports in their departments and listen in on eligible calls. **System admin** has server administration rights without those three grants by default. People can listen to recordings of their own calls. Assigning a person as a [queue supervisor](/docs/phone-system/supervision) lets them manage that queue's agents and listen to its calls within the queue rules.

@@ -543,6 +543,222 @@
           ]
         }
       ]
+    },
+    {
+      "name": "docs-mailboxes",
+      "path": "/voicemail/boxes",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "role=button[name=\"Shared\"]"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "docs-recording-rules",
+      "path": "/recording-rules",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-parking",
+      "path": "/parking",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-fax",
+      "path": "/fax?tab=boxes",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-phones",
+      "path": "/phones",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-music",
+      "path": "/music-on-hold",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-reports",
+      "path": "/reports",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-switchboard",
+      "path": "/switchboard",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "docs-integrations",
+      "path": "/integrations",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "replaceText": [
+            "https://tickets\\.fernhill\\.example",
+            "https://tickets.example.com"
+          ]
+        },
+        {
+          "replaceText": [
+            "10\\.20\\.0\\.15",
+            "192.0.2.15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "docs-flows",
+      "path": "/call-flows",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Order line"
+        },
+        {
+          "waitFor": "role=button[name=\"Save draft\"]"
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 860
+      }
+    },
+    {
+      "name": "docs-chat",
+      "path": "/chat",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "text=Project Elbe"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "name": "docs-meetings",
+      "path": "/meetings",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "role=button[name=\"New meeting\"]"
+        },
+        {
+          "waitFor": "role=dialog"
+        }
+      ],
+      "clip": "role=dialog",
+      "viewport": {
+        "width": 1280,
+        "height": 920
+      }
+    },
+    {
+      "name": "docs-wallboard",
+      "path": "/wallboard",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "click": "text=Support floor"
+        },
+        {
+          "waitFor": "role=button[name=\"Full screen\"]"
+        }
+      ]
+    },
+    {
+      "name": "docs-hot-desking",
+      "path": "/hot-desking",
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "waitFor": "text=Mira Novak"
+        }
+      ]
     }
   ]
 }

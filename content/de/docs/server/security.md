@@ -1,0 +1,30 @@
+---
+title: Angriffsschutz und Adresslisten
+description: Steuere den Zugriff nach Adresse und setze Grenzen für fehlgeschlagene Anmeldungen, SIP-Registrierungen und externe Anrufe.
+order: 13
+---
+
+Über die Adressliste erlaubst du vertrauenswürdige Netze oder sperrst Adressen, von denen Missbrauch ausgeht. Automatische Sperren greifen nach wiederholt fehlgeschlagenen Anmeldungen und SIP-Registrierungen.
+
+## Adressen und automatische Sperren einstellen {#set-addresses-and-automatic-blocks}
+
+1. Öffne **Sicherheit** und dann **Adressen**. Wähle **Adresse hinzufügen**, gib eine IP-Adresse oder einen CIDR-Bereich ein und erlaube oder sperre den Zugriff. Bei vorübergehenden Einträgen setzt du ein Ablaufdatum.
+2. Prüfe eine Adresse gegen die Liste, um den zutreffenden Eintrag zu sehen. Wenn du nur eine Quelle sperren willst, nimm deren einzelne Adresse.
+3. Lege unter **Automatische Sperren** die Grenzwerte und die Sperrdauer für Konsole und SIP fest. Unter **Ereignisse** siehst du die Sperren. Unter **Feeds** kannst du eine Adressliste hinterlegen, die regelmäßig abgerufen wird.
+
+Der Server prüft die Quelladresse des Konsolen- und SIP-Verkehrs, den er verarbeitet. Wenn du einen Reverse-Proxy einsetzt, hinterlege [vertrauenswürdige Proxys](/docs/server/settings#listener-storage-and-console), damit die Konsole die tatsächliche Clientadresse erkennt. Erlaubte Adressen haben Vorrang vor gesperrten. NeoPBX verhindert, dass du deine aktuelle Adresse aussperrst. Laufende Gespräche können weitergehen. Den Medienverkehr schützt weiterhin deine Netzwerk-Firewall.
+
+## Externe Anrufe begrenzen {#limit-outside-calls}
+
+Öffne **Anrufgrenzen** und setze Grenzen für den Server oder einzelne Abteilungen. Ist eine Grenze erreicht, kann NeoPBX neue externe Anrufe ablehnen. Notrufe sind ausgenommen. Unter **Passwörter** findest du die Passwortregeln und markierte Konten.
+
+## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+
+Diese Einstellungen kannst du mit `server.config` öffnen und ändern. Vor Änderungen bittet die Konsole dich, deine Identität erneut zu bestätigen.
+
+Rufe die gesperrten Adressen mit den [Sicherheitsbefehlen](/docs/command-line/reference/security) ab.
+
+
+```bash
+neopbx security list --action block
+```

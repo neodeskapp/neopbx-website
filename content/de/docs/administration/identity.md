@@ -18,6 +18,17 @@ seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 
 Du kannst mehrere Anbieter verbinden. Jeder aktive Anbieter hat seine eigene Schaltfläche. Aktiviere **Auch beim Anbieter abmelden**, wenn die Abmeldung dort weitergehen soll und der Anbieter das unterstützt. Solange Konten mit einem Anbieter verknüpft sind, kannst du ihn nicht entfernen.
 
+## Symbol für die Anmeldeschaltfläche hinzufügen {#add-an-icon-to-a-sign-in-button}
+
+Öffne unter **Single Sign-on** einen gespeicherten Anbieter. Wähle neben dem Namen der Schaltfläche eine PNG-, WebP- oder SVG-Datei. Sie darf höchstens 131.072 Byte groß sein. Vorschau und Anmeldeschaltfläche ändern sich sofort. Mit **Symbol entfernen…** und einer Bestätigung löschst du das Symbol.
+
+Mit den [Befehlen für Identitätsanbieter](/docs/command-line/reference/oidc) kannst du ein Symbol hochladen. Ersetze die Anbieter-ID und den Dateinamen aus dem Beispiel durch deine eigenen.
+
+
+```bash
+neopbx oidc set-icon 1 --file icon.svg
+```
+
 ## LDAP-Verzeichnisdienst verbinden {#connect-an-ldap-directory}
 
 1. Gib unter **Verzeichnisdienst** den **Host**, den **Port** und die Einstellung für **Sicherheit** an. Verschlüssle die Verbindung mit **StartTLS** oder **LDAPS**. Stammt das Zertifikat von einer privaten Zertifizierungsstelle, füge ihr PEM-Zertifikat unter **CA-Zertifikat** ein. Liegt der Server in einem privaten Netz, füge seine Adresse oder den Bereich unter **Erlaubte private Netze** hinzu.

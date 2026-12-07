@@ -19,3 +19,5 @@ Wähle **CSV exportieren**, um die gefilterte Liste zu speichern. Der Export kan
 Öffne **Laufende Anrufe**, wenn dein Konto Zugriff hat. Du siehst, wer anruft, wer abhebt und ob der Anruf aufgebaut wird, klingelt, läuft oder gehalten wird. Die Liste aktualisiert sich bei Änderungen. Sind Live-Aktualisierungen pausiert, bleibt die Liste stehen, bis du die neuen Einträge lädst oder die Aktualisierungen fortsetzt.
 
 Wenn du Anrufe steuern darfst, öffne das Menü einer Zeile und wähle **Anruf beenden…**. Nach der Bestätigung endet das Gespräch für alle Beteiligten. NeoPBX hält die Aktion im Prüfprotokoll fest.
+
+Audiodateien findest du unter [Gesprächsaufzeichnung](/docs/phone-system/recording). Summen über Anrufe, Warteschlangen oder Agenten findest du unter [Berichte](/docs/administration/reports).

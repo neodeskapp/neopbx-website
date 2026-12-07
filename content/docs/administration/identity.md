@@ -19,6 +19,17 @@ Open **Settings** to connect an OpenID Connect provider under **Single sign-on**
 
 You can connect more than one provider. Each enabled provider has its own button. To have sign-out continue at the provider, enable **Sign out at the provider too** when the provider supports it. A provider with accounts still linked to it cannot be removed.
 
+## Add an icon to a sign-in button
+
+Open a saved provider under **Single sign-on**. Choose a PNG, WebP or SVG file next to the button name. The limit is 131,072 bytes. The preview and sign-in button update immediately. To clear it, select **Remove icon…** and confirm.
+
+Use [identity commands](/docs/command-line/reference/oidc) to upload an icon. Replace the example provider ID and filename with your own.
+
+
+```bash
+neopbx oidc set-icon 1 --file icon.svg
+```
+
 ## Connect an LDAP directory
 
 1. Under **Directory**, enter the **Host**, **Port** and **Security** setting. Use **StartTLS** or **LDAPS** to encrypt the connection. For a certificate signed by a private authority, enter its PEM certificate under **CA certificate**. For a server on a private network, add its address or range under **Allowed private networks**.

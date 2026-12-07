@@ -18,3 +18,12 @@ Under the keys, choose what each one does. A key can send the call to a destinat
 ## Route calls to the menu
 
 Set how long the menu waits for a key, how often it repeats and what happens after an invalid choice or timeout. Choose the menu as a destination for a number or an inbound rule. If the menu follows [office hours](/docs/phone-system/office-hours) and has a destination for the current closed, break or holiday state, it sends the call there before playing any greeting.
+
+## Permissions and command line
+
+Use `ivr.view` to see menus in the departments it covers and `ivr.edit` to change them. List the menus with the [IVR commands](/docs/command-line/reference/ivr-menus).
+
+
+```bash
+neopbx ivr-menus list
+```

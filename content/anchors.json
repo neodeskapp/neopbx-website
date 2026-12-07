@@ -10,26 +10,37 @@
 	"administration/console": [
 		"search",
 		"language-and-theme",
-		"your-account"
+		"your-account",
+		"find-calling-and-server-tools"
 	],
 	"administration/departments": [
 		"members",
 		"multi-company-mode"
 	],
+	"administration/event-log": [
+		"find-and-export-events",
+		"permissions-and-command-line"
+	],
 	"administration/identity": [
 		"connect-an-openid-connect-provider",
 		"connect-an-ldap-directory",
-		"accounts-and-roles"
+		"accounts-and-roles",
+		"add-an-icon-to-a-sign-in-button"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",
 		"sign-in-with-a-passkey",
 		"manage-your-keys"
 	],
+	"administration/reports": [
+		"run-and-export-a-report",
+		"permissions-and-command-line"
+	],
 	"administration/roles": [
 		"built-in-roles",
 		"make-a-custom-role",
-		"panel-access"
+		"panel-access",
+		"access-to-recordings-reports-and-supervision"
 	],
 	"administration/sign-in": [
 		"passwords",
@@ -79,6 +90,40 @@
 		"neopbx-backups-target-list",
 		"neopbx-backups-target-test"
 	],
+	"command-line/reference/bridges": [
+		"neopbx-bridges-code",
+		"neopbx-bridges-create",
+		"neopbx-bridges-delete",
+		"neopbx-bridges-list",
+		"neopbx-bridges-new-password",
+		"neopbx-bridges-pair",
+		"neopbx-bridges-show",
+		"neopbx-bridges-status",
+		"neopbx-bridges-update"
+	],
+	"command-line/reference/call-flows": [
+		"neopbx-call-flows-check",
+		"neopbx-call-flows-components",
+		"neopbx-call-flows-create",
+		"neopbx-call-flows-delete",
+		"neopbx-call-flows-delete-secret",
+		"neopbx-call-flows-list",
+		"neopbx-call-flows-publish",
+		"neopbx-call-flows-restore",
+		"neopbx-call-flows-rollback",
+		"neopbx-call-flows-save-draft",
+		"neopbx-call-flows-schema",
+		"neopbx-call-flows-secrets",
+		"neopbx-call-flows-set-secret",
+		"neopbx-call-flows-settings",
+		"neopbx-call-flows-settings-update",
+		"neopbx-call-flows-show",
+		"neopbx-call-flows-templates",
+		"neopbx-call-flows-test",
+		"neopbx-call-flows-update",
+		"neopbx-call-flows-version",
+		"neopbx-call-flows-versions"
+	],
 	"command-line/reference/call-rules": [
 		"neopbx-call-rules-allow-range",
 		"neopbx-call-rules-block",
@@ -101,6 +146,8 @@
 		"neopbx-call-rules-update-outbound"
 	],
 	"command-line/reference/calls": [
+		"neopbx-calls-divert",
+		"neopbx-calls-dtmf",
 		"neopbx-calls-export",
 		"neopbx-calls-filters",
 		"neopbx-calls-handling",
@@ -110,8 +157,11 @@
 		"neopbx-calls-live",
 		"neopbx-calls-make",
 		"neopbx-calls-merge",
+		"neopbx-calls-record",
+		"neopbx-calls-recording",
 		"neopbx-calls-resume",
 		"neopbx-calls-show",
+		"neopbx-calls-state",
 		"neopbx-calls-transfer",
 		"neopbx-calls-update-handling"
 	],
@@ -122,6 +172,62 @@
 		"neopbx-certificates-status",
 		"neopbx-certificates-upload",
 		"neopbx-certificates-use"
+	],
+	"command-line/reference/chat": [
+		"neopbx-chat-add-member",
+		"neopbx-chat-close",
+		"neopbx-chat-contact-update",
+		"neopbx-chat-contacts",
+		"neopbx-chat-delete",
+		"neopbx-chat-delete-message",
+		"neopbx-chat-edit-message",
+		"neopbx-chat-export",
+		"neopbx-chat-file",
+		"neopbx-chat-list",
+		"neopbx-chat-members",
+		"neopbx-chat-messages",
+		"neopbx-chat-people",
+		"neopbx-chat-preferences",
+		"neopbx-chat-preferences-set",
+		"neopbx-chat-quick-replies",
+		"neopbx-chat-quick-reply-add",
+		"neopbx-chat-quick-reply-delete",
+		"neopbx-chat-quick-reply-update",
+		"neopbx-chat-read",
+		"neopbx-chat-remove-member",
+		"neopbx-chat-reopen",
+		"neopbx-chat-search",
+		"neopbx-chat-send",
+		"neopbx-chat-set-role",
+		"neopbx-chat-settings",
+		"neopbx-chat-settings-set",
+		"neopbx-chat-show",
+		"neopbx-chat-sms",
+		"neopbx-chat-sms-number-add",
+		"neopbx-chat-sms-number-delete",
+		"neopbx-chat-sms-number-update",
+		"neopbx-chat-sms-numbers",
+		"neopbx-chat-sms-set",
+		"neopbx-chat-start",
+		"neopbx-chat-take",
+		"neopbx-chat-transfer",
+		"neopbx-chat-unread",
+		"neopbx-chat-update",
+		"neopbx-chat-upload"
+	],
+	"command-line/reference/conferences": [
+		"neopbx-conferences-add",
+		"neopbx-conferences-delete",
+		"neopbx-conferences-end",
+		"neopbx-conferences-invite",
+		"neopbx-conferences-list",
+		"neopbx-conferences-lock",
+		"neopbx-conferences-mute",
+		"neopbx-conferences-mute-all",
+		"neopbx-conferences-participants",
+		"neopbx-conferences-remove",
+		"neopbx-conferences-show",
+		"neopbx-conferences-update"
 	],
 	"command-line/reference/departments": [
 		"neopbx-departments-create",
@@ -169,6 +275,16 @@
 		"neopbx-emergency-show",
 		"neopbx-emergency-update-settings"
 	],
+	"command-line/reference/event-log": [
+		"neopbx-event-log-export",
+		"neopbx-event-log-list",
+		"neopbx-event-log-purge",
+		"neopbx-event-log-retention",
+		"neopbx-event-log-set-retention"
+	],
+	"command-line/reference/events": [
+		"neopbx-events-types"
+	],
 	"command-line/reference/extensions": [
 		"neopbx-extensions-check-many",
 		"neopbx-extensions-create",
@@ -177,6 +293,28 @@
 		"neopbx-extensions-list",
 		"neopbx-extensions-show",
 		"neopbx-extensions-update"
+	],
+	"command-line/reference/fax": [
+		"neopbx-fax-box-create",
+		"neopbx-fax-box-delete",
+		"neopbx-fax-box-list",
+		"neopbx-fax-box-show",
+		"neopbx-fax-box-update",
+		"neopbx-fax-cancel",
+		"neopbx-fax-delete",
+		"neopbx-fax-delete-many",
+		"neopbx-fax-detection-list",
+		"neopbx-fax-detection-remove",
+		"neopbx-fax-detection-set",
+		"neopbx-fax-download",
+		"neopbx-fax-limits",
+		"neopbx-fax-list",
+		"neopbx-fax-mark-read",
+		"neopbx-fax-retry",
+		"neopbx-fax-send",
+		"neopbx-fax-settings",
+		"neopbx-fax-settings-set",
+		"neopbx-fax-show"
 	],
 	"command-line/reference/forwarding": [
 		"neopbx-forwarding-add-exception",
@@ -188,6 +326,18 @@
 		"neopbx-forwarding-get",
 		"neopbx-forwarding-schedule",
 		"neopbx-forwarding-set"
+	],
+	"command-line/reference/hot-desking": [
+		"neopbx-hot-desking-list",
+		"neopbx-hot-desking-login",
+		"neopbx-hot-desking-logout",
+		"neopbx-hot-desking-set-user",
+		"neopbx-hot-desking-settings",
+		"neopbx-hot-desking-share",
+		"neopbx-hot-desking-show",
+		"neopbx-hot-desking-unshare",
+		"neopbx-hot-desking-update-settings",
+		"neopbx-hot-desking-user"
 	],
 	"command-line/reference/intercom": [
 		"neopbx-intercom-set",
@@ -207,6 +357,58 @@
 		"neopbx-ldap-change",
 		"neopbx-ldap-show",
 		"neopbx-ldap-test"
+	],
+	"command-line/reference/media": [
+		"neopbx-media-device-reset",
+		"neopbx-media-device-set",
+		"neopbx-media-ice-servers",
+		"neopbx-media-overrides",
+		"neopbx-media-set",
+		"neopbx-media-settings",
+		"neopbx-media-trunk-reset",
+		"neopbx-media-trunk-set"
+	],
+	"command-line/reference/meetings": [
+		"neopbx-meetings-action",
+		"neopbx-meetings-create",
+		"neopbx-meetings-delete",
+		"neopbx-meetings-dial-out",
+		"neopbx-meetings-get",
+		"neopbx-meetings-ics",
+		"neopbx-meetings-invite",
+		"neopbx-meetings-list",
+		"neopbx-meetings-participant-action",
+		"neopbx-meetings-participants",
+		"neopbx-meetings-personal",
+		"neopbx-meetings-personal-setup",
+		"neopbx-meetings-recording-delete",
+		"neopbx-meetings-recording-download",
+		"neopbx-meetings-recordings",
+		"neopbx-meetings-settings",
+		"neopbx-meetings-settings-set",
+		"neopbx-meetings-status",
+		"neopbx-meetings-update"
+	],
+	"command-line/reference/monitor": [
+		"neopbx-monitor-sessions",
+		"neopbx-monitor-set-mode",
+		"neopbx-monitor-settings",
+		"neopbx-monitor-start",
+		"neopbx-monitor-stop",
+		"neopbx-monitor-update-settings"
+	],
+	"command-line/reference/music": [
+		"neopbx-music-create",
+		"neopbx-music-delete",
+		"neopbx-music-department-set",
+		"neopbx-music-departments",
+		"neopbx-music-list",
+		"neopbx-music-listen",
+		"neopbx-music-order",
+		"neopbx-music-remove",
+		"neopbx-music-show",
+		"neopbx-music-sort",
+		"neopbx-music-upload"
 	],
 	"command-line/reference/notifications": [
 		"neopbx-notifications-list",
@@ -236,9 +438,12 @@
 		"neopbx-oidc-change",
 		"neopbx-oidc-discover",
 		"neopbx-oidc-get",
+		"neopbx-oidc-icon",
 		"neopbx-oidc-list",
 		"neopbx-oidc-options",
-		"neopbx-oidc-remove"
+		"neopbx-oidc-remove",
+		"neopbx-oidc-remove-icon",
+		"neopbx-oidc-set-icon"
 	],
 	"command-line/reference/paging-groups": [
 		"neopbx-paging-groups-create",
@@ -252,6 +457,17 @@
 		"neopbx-panel-access-role-set",
 		"neopbx-panel-access-user",
 		"neopbx-panel-access-user-set"
+	],
+	"command-line/reference/parking": [
+		"neopbx-parking-add",
+		"neopbx-parking-delete",
+		"neopbx-parking-list",
+		"neopbx-parking-park",
+		"neopbx-parking-retrieve",
+		"neopbx-parking-settings",
+		"neopbx-parking-show",
+		"neopbx-parking-update",
+		"neopbx-parking-update-settings"
 	],
 	"command-line/reference/pbx": [
 		"neopbx-pbx-apply",
@@ -326,7 +542,40 @@
 		"neopbx-queues-mine",
 		"neopbx-queues-reset-counters",
 		"neopbx-queues-set-agent-state",
+		"neopbx-queues-set-supervisors",
+		"neopbx-queues-supervisors",
 		"neopbx-queues-update"
+	],
+	"command-line/reference/recording-rules": [
+		"neopbx-recording-rules-create",
+		"neopbx-recording-rules-delete",
+		"neopbx-recording-rules-get",
+		"neopbx-recording-rules-list",
+		"neopbx-recording-rules-update"
+	],
+	"command-line/reference/recordings": [
+		"neopbx-recordings-delete",
+		"neopbx-recordings-download",
+		"neopbx-recordings-get",
+		"neopbx-recordings-list",
+		"neopbx-recordings-play",
+		"neopbx-recordings-settings",
+		"neopbx-recordings-update-settings"
+	],
+	"command-line/reference/report-schedules": [
+		"neopbx-report-schedules-create",
+		"neopbx-report-schedules-delete",
+		"neopbx-report-schedules-get",
+		"neopbx-report-schedules-list",
+		"neopbx-report-schedules-runs",
+		"neopbx-report-schedules-send",
+		"neopbx-report-schedules-update"
+	],
+	"command-line/reference/reports": [
+		"neopbx-reports-export",
+		"neopbx-reports-filters",
+		"neopbx-reports-list",
+		"neopbx-reports-run"
 	],
 	"command-line/reference/ring-groups": [
 		"neopbx-ring-groups-create",
@@ -344,7 +593,41 @@
 		"neopbx-roles-show",
 		"neopbx-roles-update"
 	],
+	"command-line/reference/route-points": [
+		"neopbx-route-points-calls",
+		"neopbx-route-points-create",
+		"neopbx-route-points-delete",
+		"neopbx-route-points-list",
+		"neopbx-route-points-reject",
+		"neopbx-route-points-route",
+		"neopbx-route-points-show",
+		"neopbx-route-points-update"
+	],
 	"command-line/reference/routes-left-out": [],
+	"command-line/reference/security": [
+		"neopbx-security-add",
+		"neopbx-security-call-limits",
+		"neopbx-security-call-limits-set",
+		"neopbx-security-change",
+		"neopbx-security-check",
+		"neopbx-security-countries",
+		"neopbx-security-department-limits-set",
+		"neopbx-security-events",
+		"neopbx-security-feed-add",
+		"neopbx-security-feed-fetch",
+		"neopbx-security-feed-remove",
+		"neopbx-security-feed-set",
+		"neopbx-security-feeds",
+		"neopbx-security-list",
+		"neopbx-security-password-policy",
+		"neopbx-security-password-policy-set",
+		"neopbx-security-remove",
+		"neopbx-security-settings",
+		"neopbx-security-settings-set",
+		"neopbx-security-show",
+		"neopbx-security-status",
+		"neopbx-security-weak-passwords"
+	],
 	"command-line/reference/server": [
 		"neopbx-server-health",
 		"neopbx-server-languages",
@@ -373,6 +656,20 @@
 		"neopbx-settings-theme-delete",
 		"neopbx-settings-theme-update"
 	],
+	"command-line/reference/sites": [
+		"neopbx-sites-code",
+		"neopbx-sites-create",
+		"neopbx-sites-delete",
+		"neopbx-sites-devices",
+		"neopbx-sites-discovered",
+		"neopbx-sites-list",
+		"neopbx-sites-phones",
+		"neopbx-sites-set-devices",
+		"neopbx-sites-show",
+		"neopbx-sites-status",
+		"neopbx-sites-unpair",
+		"neopbx-sites-update"
+	],
 	"command-line/reference/statuses": [
 		"neopbx-statuses-get",
 		"neopbx-statuses-list",
@@ -380,6 +677,14 @@
 		"neopbx-statuses-names",
 		"neopbx-statuses-set",
 		"neopbx-statuses-set-names"
+	],
+	"command-line/reference/supervisor": [
+		"neopbx-supervisor-queue",
+		"neopbx-supervisor-queues",
+		"neopbx-supervisor-set-agent"
+	],
+	"command-line/reference/switchboard": [
+		"neopbx-switchboard-show"
 	],
 	"command-line/reference/trunks": [
 		"neopbx-trunks-create",
@@ -406,6 +711,41 @@
 		"neopbx-users-system-role",
 		"neopbx-users-update"
 	],
+	"command-line/reference/voicemail": [
+		"neopbx-voicemail-box",
+		"neopbx-voicemail-boxes",
+		"neopbx-voicemail-create-box",
+		"neopbx-voicemail-delete",
+		"neopbx-voicemail-delete-box",
+		"neopbx-voicemail-delete-greeting",
+		"neopbx-voicemail-forward",
+		"neopbx-voicemail-greeting-audio",
+		"neopbx-voicemail-greetings",
+		"neopbx-voicemail-listen",
+		"neopbx-voicemail-mark",
+		"neopbx-voicemail-message",
+		"neopbx-voicemail-messages",
+		"neopbx-voicemail-mine",
+		"neopbx-voicemail-move",
+		"neopbx-voicemail-record-greeting",
+		"neopbx-voicemail-set-box",
+		"neopbx-voicemail-set-pin",
+		"neopbx-voicemail-set-settings",
+		"neopbx-voicemail-settings",
+		"neopbx-voicemail-unlock",
+		"neopbx-voicemail-upload-greeting",
+		"neopbx-voicemail-usage"
+	],
+	"command-line/reference/wallboards": [
+		"neopbx-wallboards-create",
+		"neopbx-wallboards-delete",
+		"neopbx-wallboards-get",
+		"neopbx-wallboards-kiosk-link",
+		"neopbx-wallboards-kiosk-revoke",
+		"neopbx-wallboards-list",
+		"neopbx-wallboards-live",
+		"neopbx-wallboards-update"
+	],
 	"command-line/reference/webcaller": [
 		"neopbx-webcaller-me",
 		"neopbx-webcaller-push",
@@ -414,6 +754,18 @@
 		"neopbx-webcaller-push-test",
 		"neopbx-webcaller-settings",
 		"neopbx-webcaller-settings-set"
+	],
+	"command-line/reference/webhooks": [
+		"neopbx-webhooks-create",
+		"neopbx-webhooks-delete",
+		"neopbx-webhooks-deliveries",
+		"neopbx-webhooks-delivery",
+		"neopbx-webhooks-list",
+		"neopbx-webhooks-redeliver",
+		"neopbx-webhooks-rotate-secret",
+		"neopbx-webhooks-show",
+		"neopbx-webhooks-test",
+		"neopbx-webhooks-update"
 	],
 	"command-line/use-the-cli": [
 		"install-the-command-line",
@@ -430,6 +782,11 @@
 		"status-codes",
 		"areas",
 		"more"
+	],
+	"development/call-control": [
+		"set-up-a-route-point",
+		"connect-a-client-over-http",
+		"permissions-and-command-line"
 	],
 	"development/design": [
 		"rules-for-every-screen"
@@ -476,6 +833,11 @@
 	"development/ports": [
 		"what-stays-inside"
 	],
+	"development/webhooks": [
+		"add-a-webhook",
+		"check-failed-deliveries",
+		"permissions-and-command-line"
+	],
 	"getting-started/first-sign-in": [
 		"use-the-account-made-by-the-installer",
 		"set-up-the-first-owner-in-the-browser",
@@ -487,9 +849,23 @@
 		"start-neopbx",
 		"put-https-in-front-of-the-console"
 	],
+	"phone-system/bridges": [
+		"connect-two-systems",
+		"permissions-and-command-line"
+	],
+	"phone-system/call-flows": [
+		"build-a-flow",
+		"publish-for-callers",
+		"permissions-and-command-line"
+	],
 	"phone-system/call-log": [
 		"find-a-past-call",
 		"see-calls-in-progress"
+	],
+	"phone-system/conference-rooms": [
+		"set-up-a-room",
+		"run-the-conference",
+		"permissions-and-command-line"
 	],
 	"phone-system/emergency": [
 		"set-the-emergency-route",
@@ -501,9 +877,18 @@
 		"add-a-device",
 		"find-a-free-number"
 	],
+	"phone-system/fax": [
+		"receive-faxes",
+		"send-a-fax",
+		"permissions-and-command-line"
+	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
 		"ask-before-transferring"
+	],
+	"phone-system/hot-desking": [
+		"share-a-phone",
+		"permissions-and-command-line"
 	],
 	"phone-system/inbound": [
 		"add-numbers-and-set-a-destination",
@@ -512,7 +897,8 @@
 	"phone-system/office-hours": [
 		"set-weekly-hours-and-holidays",
 		"send-calls-by-the-schedule",
-		"open-or-close-by-hand"
+		"open-or-close-by-hand",
+		"permissions-and-command-line"
 	],
 	"phone-system/outbound": [
 		"add-an-outbound-rule",
@@ -522,6 +908,11 @@
 	"phone-system/paging": [
 		"set-up-a-paging-group",
 		"use-intercom"
+	],
+	"phone-system/parking": [
+		"add-a-slot",
+		"park-and-retrieve-a-call",
+		"permissions-and-command-line"
 	],
 	"phone-system/presence": [
 		"set-up-blf",
@@ -534,7 +925,13 @@
 	],
 	"phone-system/receptionists": [
 		"set-up-a-menu",
-		"route-calls-to-the-menu"
+		"route-calls-to-the-menu",
+		"permissions-and-command-line"
+	],
+	"phone-system/recording": [
+		"choose-which-calls-to-record",
+		"play-and-keep-recordings",
+		"permissions-and-command-line"
 	],
 	"phone-system/ring-groups": [
 		"add-a-ring-group",
@@ -544,10 +941,24 @@
 		"decide-what-rings",
 		"set-forwarding-and-exceptions"
 	],
+	"phone-system/supervision": [
+		"assign-a-queue-supervisor",
+		"put-a-wallboard-on-a-display",
+		"permissions-and-command-line"
+	],
+	"phone-system/switchboard": [
+		"take-or-transfer-a-call",
+		"permissions-and-command-line"
+	],
 	"phone-system/trunks": [
 		"use-a-provider-template",
 		"set-up-a-generic-trunk",
 		"check-registration"
+	],
+	"phone-system/voicemail": [
+		"set-up-a-mailbox",
+		"listen-to-messages",
+		"permissions-and-command-line"
 	],
 	"project/follow-the-work": [
 		"where-the-work-happens",
@@ -603,6 +1014,10 @@
 		"password-links-and-notices",
 		"check-the-outbox"
 	],
+	"server/media": [
+		"set-defaults-and-overrides",
+		"permissions-and-command-line"
+	],
 	"server/native-install": [
 		"install-from-a-checkout",
 		"manage-and-update-the-services"
@@ -621,6 +1036,11 @@
 		"run-the-checks",
 		"probe-a-generic-trunk"
 	],
+	"server/security": [
+		"set-addresses-and-automatic-blocks",
+		"limit-outside-calls",
+		"permissions-and-command-line"
+	],
 	"server/settings": [
 		"where-settings-come-from",
 		"server-environment-variables",
@@ -633,9 +1053,27 @@
 		"make-or-answer-a-call",
 		"transfer-a-call"
 	],
+	"web-caller/chat": [
+		"message-colleagues",
+		"connect-sms",
+		"permissions-and-command-line"
+	],
+	"web-caller/click-to-call": [
+		"install-and-pair-the-extension",
+		"dial-from-the-command-line"
+	],
 	"web-caller/contacts": [
 		"choose-a-phonebook",
 		"import-or-export-contacts"
+	],
+	"web-caller/desktop-app": [
+		"connect-the-app",
+		"start-from-a-terminal"
+	],
+	"web-caller/meetings": [
+		"enable-the-meeting-service",
+		"schedule-and-run-a-meeting",
+		"permissions-and-command-line"
 	],
 	"web-caller/notifications": [
 		"get-calls-with-no-tab-open",

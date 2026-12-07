@@ -17,7 +17,7 @@ Open **System**, then **Asterisk**. The page shows the link state. When connecte
 
 ## Change the call network
 
-Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, enter the public IP address or hostname in **External address** and add the CIDR ranges for directly connected phones under **Local networks**. See [Ports](/docs/development/ports) for defaults.
+Open **Settings**, then **Network**, to set SIP ports and the UDP range for audio and video. If the server is behind NAT, enter the public IP address or hostname in **External address** and add the CIDR ranges for directly connected phones under **Local networks**. Enter an IPv4 address or a hostname that resolves to IPv4. With an external address set, NeoPBX adds its own private, shared, loopback and link-local IPv4 addresses to the local networks Asterisk uses. Asterisk uses those entries to advertise the external address for audio to outside peers. Review the additions in **Network**. NeoPBX detects addresses in the network namespace it shares with Asterisk. A specific SIP bind limits the automatic list to that address. See [Ports](/docs/development/ports) for defaults.
 
 ![The network settings for SIP, audio and video, and NAT](shot:call-network)
 

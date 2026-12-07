@@ -23,3 +23,9 @@ Open the account menu at the top right. Under **Language**, choose the language 
 Select **Your account** from the account menu. Under **Profile** you can change your own name and email address. Under **Language and formats** you can choose the console language and how you see dates, numbers and times, including the time zone.
 
 The same page lets you change your [password](/docs/administration/sign-in#passwords), set up a [second factor](/docs/administration/sign-in#second-factor), manage [passkeys](/docs/administration/passkeys) and see or end your [sessions](/docs/administration/sign-in#sessions).
+
+## Find calling and server tools
+
+**Phone system** includes [Phones](/docs/server/provisioning), [Hot desking](/docs/phone-system/hot-desking), [Call flows](/docs/phone-system/call-flows) and [Music on hold](/docs/server/prompts#music-on-hold). **Lines** includes [Bridges](/docs/phone-system/bridges). Under **Calls**, look for [Voicemail](/docs/phone-system/voicemail), [Recordings](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Reports](/docs/administration/reports), [Chat](/docs/web-caller/chat) and [Meetings](/docs/web-caller/meetings). Use **Show more** if a section lists only its first pages.
+
+Under **System**, open [Security](/docs/server/security), [Integrations](/docs/development/webhooks), [API](/docs/development/call-control) or [Event log](/docs/administration/event-log).

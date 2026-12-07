@@ -1,0 +1,33 @@
+---
+title: Call recording
+description: Choose which calls to record, set a notice and control how long audio is kept.
+order: 16
+icon: video_library
+---
+
+Use recording rules to capture calls automatically or let the people on a call start a recording when needed.
+
+![The recording rules list with scope, direction and notice](shot:docs-recording-rules)
+
+## Choose which calls to record
+
+1. Open **Recording rules** and select **Add rule**. Under **Applies to**, pick an extension, queue, trunk, department or the whole server. Choose a direction under **Calls**.
+2. Set **Recording** to **Always**, **On demand** or **Never**. Under **Before the recording**, choose **Notice** or **Notice with objection** if callers should hear a prompt. With objection enabled, set **Key to object**.
+3. Set how long the rule keeps recordings and whether **The parties may pause and stop it**. Select **Save rule**.
+
+A rule for a specific extension takes precedence over one for a queue, trunk, department or server. Emergency calls need a rule for emergency calls. When a caller objects, the conversation can continue without an automatic recording. Each pause ends the current WAV file. Resuming starts another file.
+
+## Play and keep recordings
+
+Open **Recordings** and select a call to play or download its audio. Under **Settings**, open **Recordings** to set the server retention, free disk space, encryption for new files and an archive target. By default the server keeps recordings for 90 days. If storage is full or below its free-space reserve, new recordings stop.
+
+## Permissions and command line
+
+Each extension can play and download its own call recordings. Use `recording.view` and `recording.delete` for access and deletion in the departments they cover. Changing rules needs `recording.edit`. Trunk and server rules require that permission from a system role. Server defaults need `server.config`.
+
+List extension rules with the [recording rule commands](/docs/command-line/reference/recording-rules). See [recordings](/docs/command-line/reference/recordings) for audio and retention commands.
+
+
+```bash
+neopbx recording-rules list --applies-to extension
+```

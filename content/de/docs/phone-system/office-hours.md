@@ -21,3 +21,12 @@ Wähle den Zeitplan bei einer Rufnummer, einer eingehenden Regel oder der [digit
 ## Von Hand öffnen oder schließen {#open-or-close-by-hand}
 
 Wähle im Zeitplan **Jetzt öffnen…** oder **Jetzt schließen…**. Setze ein Ende oder lass die Änderung gelten, bis du sie zurücknimmst. Eine aktive Änderung von Hand hat Vorrang. Danach folgen Feiertage, Pausen und reguläre Öffnungszeiten.
+
+## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+
+Mit `officehours.view` siehst du die Zeitpläne der jeweiligen Abteilungen. Mit `officehours.edit` verwaltest du sie. Zum Öffnen und Schließen von Hand brauchst du `officehours.override`. Rufe die Liste mit den [Bürozeiten-Befehlen](/docs/command-line/reference/office-hours) ab.
+
+
+```bash
+neopbx office-hours list
+```

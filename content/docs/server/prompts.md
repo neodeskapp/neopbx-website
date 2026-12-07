@@ -22,3 +22,16 @@ For a [digital receptionist](/docs/phone-system/receptionists), you can also upl
 ## Music on hold
 
 The default hold class uses the installed music pack. Without it, NeoPBX writes a soft chime. Queues can choose a music class. Keep NeoPBX's media folder available to Asterisk at the same path so it can play the files.
+
+Open **Music on hold** and select **Add class**. Give the class a name and choose the play order. Open it, select **Add a file** and upload a WAV or MP3. You can listen to or reorder the files in the same sheet. Assign the class as the server default, to a department, or by name in a queue. When an extension puts a call on hold, its department's class takes precedence over the server default.
+
+![Music classes and the department choices that use them](shot:docs-music)
+
+Use `prompt.view` to see music and prompts. Changing a class takes `prompt.edit` over every department. Changing a department's choice needs it for that department. Changing the server default needs `server.config`. A class takes up to 50 files of up to 20 MB or 10 minutes each. You cannot edit classes from sound packs or delete a class while it is in use.
+
+List classes with the [music commands](/docs/command-line/reference/music).
+
+
+```bash
+neopbx music list
+```

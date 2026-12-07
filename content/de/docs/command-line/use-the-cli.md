@@ -59,3 +59,5 @@ Richte deinen MCP-Client so ein, dass er `neopbx` mit `mcp` als erstem Argument 
 Standardmäßig bietet der Server Lesebefehle an, deren Antworten keine Geheimnisse enthalten. `--groups` begrenzt die Gruppen, die der Client sieht. `--compact` bietet eine Befehlsliste und ein Werkzeug zum Ausführen des ausgewählten Befehls an. `--allow-writes` ergänzt Schreibbefehle. Befehle, die auf dem Server eine Aktion auslösen, brauchen zusätzlich `--allow-exec`. Für Befehle, die Geheimnisse zurückgeben, brauchst du `--allow-secrets`. Uploads sind über MCP nicht verfügbar.
 
 Befehle zum Löschen, Auslösen von Aktionen oder Ändern von Zugriffen fragen nach deiner Zustimmung, wenn der Client das unterstützt. Ohne diese Unterstützung stehen die Befehle standardmäßig nicht zur Verfügung. Die API prüft weiterhin die Berechtigungen des Tokens.
+
+Für einen Client über HTTP findest du den [MCP-Endpunkt in der Konsole](/docs/development/call-control#connect-a-client-over-http).

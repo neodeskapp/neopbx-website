@@ -1,0 +1,32 @@
+---
+title: Gesprächsaufzeichnung
+description: Lege fest, welche Gespräche aufgezeichnet werden, welchen Hinweis Anrufer hören und wie lange Aufnahmen bleiben.
+order: 16
+---
+
+Mit Aufzeichnungsregeln zeichnest du Gespräche automatisch auf oder lässt die Beteiligten bei Bedarf eine Aufnahme starten.
+
+![Die Aufzeichnungsregeln mit Geltungsbereich, Anrufrichtung und Hinweis](shot:docs-recording-rules)
+
+## Gespräche für die Aufzeichnung auswählen {#choose-which-calls-to-record}
+
+1. Öffne **Aufzeichnungsregeln** und wähle **Regel hinzufügen**. Wähle unter **Gilt für** eine Nebenstelle, Warteschlange, einen Trunk, eine Abteilung oder den ganzen Server. Wähle unter **Gespräche** die Anrufrichtung.
+2. Stelle **Aufzeichnung** auf **Immer**, **Auf Wunsch** oder **Nie**. Sollen Anrufer eine Ansage hören, wähle unter **Vor der Aufzeichnung** die Option **Hinweis** oder **Hinweis mit Widerspruch**. Lege im zweiten Fall die **Taste zum Widersprechen** fest.
+3. Lege die Aufbewahrung fest. Entscheide, ob **Die Beteiligten dürfen sie anhalten und beenden** gelten soll. Wähle **Regel speichern**.
+
+Die Regel einer Nebenstelle hat Vorrang vor Regeln einer Warteschlange, eines Trunks, einer Abteilung oder des Servers. Für Notrufe brauchst du eine eigene Regel. Widerspricht ein Anrufer, kann das Gespräch ohne automatische Aufzeichnung weitergehen. Beim Anhalten endet die aktuelle WAV-Datei. Beim Fortsetzen beginnt eine neue.
+
+## Aufzeichnungen abspielen und aufbewahren {#play-and-keep-recordings}
+
+Öffne **Aufzeichnungen** und wähle ein Gespräch aus, um den Ton abzuspielen oder herunterzuladen. Unter **Einstellungen** öffnest du **Aufzeichnungen**. Dort stellst du die Aufbewahrungsdauer, den freien Speicherplatz, die Verschlüsselung neuer Dateien und ein Archivziel ein. Der Server bewahrt Aufzeichnungen standardmäßig 90 Tage auf. Ist der Speicher voll oder die Reserve unterschritten, beginnen keine neuen Aufzeichnungen.
+
+## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+
+Jede Nebenstelle kann ihre eigenen Gesprächsaufzeichnungen abspielen und herunterladen. Für Zugriff und Löschung in einer Abteilung brauchst du `recording.view` bzw. `recording.delete`. Regeln änderst du mit `recording.edit`. Für Trunk- und Serverregeln muss die Berechtigung aus einer Systemrolle kommen. Für Servervorgaben brauchst du `server.config`.
+
+Rufe mit den [Aufzeichnungsregeln](/docs/command-line/reference/recording-rules) die Regeln für Nebenstellen ab. Befehle für Audiodateien und Aufbewahrung findest du unter [Aufzeichnungen](/docs/command-line/reference/recordings).
+
+
+```bash
+neopbx recording-rules list --applies-to extension
+```

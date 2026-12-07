@@ -1,0 +1,32 @@
+---
+title: Webhooks
+description: Sende signierte Ereignisse der Telefonanlage an einen anderen Dienst und prüfe die Zustellung.
+order: 5
+---
+
+Ein Webhook schickt ausgewählte NeoPBX-Ereignisse an einen HTTP-Endpunkt. So erfährt ein anderer Dienst, wenn sich etwa ein Anruf, ein Gerät oder eine Warteschlange ändert.
+
+![Die Konsole zeigt eingerichtete Webhooks und ihre letzte Zustellung](shot:docs-integrations)
+
+## Webhook einrichten {#add-a-webhook}
+
+1. Öffne **Integrationen** und wähle **Webhook hinzufügen**. Vergib einen Namen und gib die Empfängeradresse ein, etwa https://example.com/pbx/events. Wähle eine Abteilung oder lass das Feld für serverweite Ereignisse leer.
+2. Wähle die Ereignisse aus und schalte den Webhook ein. Liegt der Empfänger in einem privaten Netz, nimm seinen Adressbereich in die erlaubten Netze auf.
+3. Wähle **Hinzufügen** und kopiere den Signaturschlüssel zum Empfänger. Die Konsole zeigt ihn nur einmal. Wähle im Zeilenmenü **Test senden** und prüfe das Zustellprotokoll. Auf der Seite **API** findest du Beispiele für den Inhalt der Ereignisse.
+
+Prüfe am Empfänger die Signatur anhand der unveränderten Anfrage. Verarbeite jede Ereignis-ID nur einmal und antworte zügig mit einem erfolgreichen HTTP-Status. Die [Webhook-Referenz](/docs/development/api-reference/webhooks) listet die API-Routen. Die [Anleitung zur Signaturprüfung](https://github.com/neodeskapp/neopbx/blob/main/docs/webhooks.md#checking-the-signature) zeigt die Header und die signierten Daten.
+
+## Fehlgeschlagene Zustellungen prüfen {#check-failed-deliveries}
+
+Im Zustellprotokoll siehst du den Status des Empfängers, die bisherigen Versuche und den nächsten Versuch. Nach zwölf fehlgeschlagenen Versuchen endet die automatische Zustellung. Du kannst sie von Hand erneut abschicken. Ereignisse können in anderer Reihenfolge eintreffen. Abgeschlossene Zustellungen bleiben 30 Tage im Protokoll. Eigene Header und gegenseitige TLS-Authentifizierung stehen nicht zur Verfügung.
+
+## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+
+Zum Lesen brauchst du `integration.view`, zum Ändern `integration.edit`. Beide Berechtigungen müssen aus einer Systemrolle kommen. Bei einer Änderung in der Konsole bestätigst du deine Identität.
+
+Rufe die eingerichteten Webhooks mit den [Webhook-Befehlen](/docs/command-line/reference/webhooks) ab. Die [Ereignisbefehle](/docs/command-line/reference/events) zeigen die Ereignistypen.
+
+
+```bash
+neopbx webhooks list
+```

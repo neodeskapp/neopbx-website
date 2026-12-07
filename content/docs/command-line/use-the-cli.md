@@ -61,3 +61,5 @@ Configure your MCP client to start `neopbx` with `mcp` as its first argument. It
 By default, the server offers read commands whose responses contain no secrets. `--groups` limits the groups the client sees, and `--compact` offers a command list and one tool that runs the selected command. `--allow-writes` adds write commands. Commands that run an action on the server also need `--allow-exec`. Commands that return secrets need `--allow-secrets`. Uploads are unavailable through MCP.
 
 Commands that delete, run an action or change access ask the person to approve when the client supports it. Without that support these commands are unavailable by default. The API still checks what the token may do.
+
+To connect to the server over HTTP instead, use the [MCP endpoint in the console](/docs/development/call-control#connect-a-client-over-http).

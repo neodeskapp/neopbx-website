@@ -17,3 +17,12 @@ Lege für jede Taste fest, was sie auslöst. Eine Taste kann an ein Ziel weiterl
 ## Anrufe an das Menü leiten {#route-calls-to-the-menu}
 
 Lege fest, wie lange das Menü auf eine Taste wartet, wie oft es sich wiederholt und was bei falscher oder fehlender Eingabe passiert. Wähle das Menü als Ziel einer Rufnummer oder eingehenden Regel. Folgt das Menü [Bürozeiten](/docs/phone-system/office-hours) und gibt es für den aktuellen Zustand ein Ziel, leitet es den Anruf vor der Begrüßung dorthin weiter.
+
+## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+
+Mit `ivr.view` siehst du die Menüs der jeweiligen Abteilungen und mit `ivr.edit` änderst du sie. Rufe die Menüs mit den [IVR-Befehlen](/docs/command-line/reference/ivr-menus) ab.
+
+
+```bash
+neopbx ivr-menus list
+```

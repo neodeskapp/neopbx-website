@@ -21,7 +21,8 @@ let data: Buffer;
 if (ref) {
 	try {
 		data = execFileSync('git', ['-C', checkout, 'show', '--no-textconv', '--end-of-options', from], {
-			stdio: ['ignore', 'pipe', 'pipe']
+			stdio: ['ignore', 'pipe', 'pipe'],
+			maxBuffer: 16 * 1024 * 1024
 		});
 	} catch {
 		console.error(`Could not read ${from} from the product checkout. Fetch the ref and check that it contains the OpenAPI file.`);

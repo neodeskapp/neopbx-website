@@ -1,7 +1,7 @@
 ---
 title: neopbx ldap
 description: 3 commands. Sign-in with the password of an LDAP directory or Active Directory: its settings and a connection test.
-order: 6
+order: 7
 quoted: true
 icon: account_tree
 ---

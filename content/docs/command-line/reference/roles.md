@@ -1,7 +1,7 @@
 ---
 title: neopbx roles
 description: 7 commands. Built-in and custom roles with their permissions.
-order: 11
+order: 12
 quoted: true
 icon: admin_panel_settings
 ---

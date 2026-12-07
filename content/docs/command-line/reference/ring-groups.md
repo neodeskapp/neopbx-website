@@ -1,7 +1,7 @@
 ---
 title: neopbx ring-groups
 description: 5 commands. Ring groups: a number that rings its members by a strategy.
-order: 29
+order: 31
 quoted: true
 icon: group
 ---

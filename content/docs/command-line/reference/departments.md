@@ -1,7 +1,7 @@
 ---
 title: neopbx departments
 description: 10 commands. Departments and their members, with each member's role.
-order: 5
+order: 6
 quoted: true
 icon: apartment
 ---

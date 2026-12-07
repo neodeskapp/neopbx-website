@@ -1,7 +1,7 @@
 ---
 title: neopbx devices
 description: 11 commands. Devices of extensions: phones, web callers and apps, each with its own SIP login.
-order: 21
+order: 22
 quoted: true
 icon: devices
 ---

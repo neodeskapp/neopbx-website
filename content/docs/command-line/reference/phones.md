@@ -1,7 +1,7 @@
 ---
 title: neopbx phones
 description: 22 commands. Desk phones: provisioning, keys, resync and reboot, the fetch log, models and vendors.
-order: 17
+order: 18
 quoted: true
 icon: devices
 ---
@@ -43,6 +43,7 @@ neopbx phones create --mac MAC --model MODEL [flags]
 | `--mac MAC` | the phone's MAC address, 12 hex digits with or without separators (required) |
 | `--model MODEL` | a model id from neopbx phones models, such as yealink-t54w (required) |
 | `--device-id DEVICE_ID` | the device whose SIP identity the phone uses |
+| `--new-device JSON` | a new desk phone device for the phone instead of --device-id, as JSON: {"extension_id":"5","name":"Front desk"} |
 | `--keys JSON` | the programmable keys as a JSON list of {index, kind, value, label, line} |
 | `--settings JSON` | the phone's own settings as a JSON object (language, time_zone, codecs, firmware, syslog, ...) |
 
@@ -51,11 +52,14 @@ Needs the permission device.edit; changes something, so the token needs read and
 ```bash quoted
 neopbx phones create --mac 00:15:65:aa:bb:01 --model yealink-t54w --device-id 17
 neopbx phones create --mac 000413aabb01 --model snom-d385 --device-id 18 --keys '[{"index":3,"kind":"blf","value":"202"}]'
+neopbx phones create --mac 805ec0a1b201 --model yealink-t54w --new-device '{"extension_id":"5"}'
 ```
 
 ## neopbx phones delete
 
 Remove a desk phone; its URL stops working at once.
+
+A phone on a redirect service is taken off it first; when the service cannot be told, the delete is refused unless --keep-redirect is given.
 
 ```text quoted
 neopbx phones delete <id> [flags]
@@ -64,6 +68,10 @@ neopbx phones delete <id> [flags]
 | Argument | What it is |
 |---|---|
 | `<id>` | the phone's id, from neopbx phones list |
+
+| Flag | What it is |
+|---|---|
+| `--keep-redirect` | delete even when the redirect service cannot be told |
 
 Needs the permission device.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/phones/{id}`.
 

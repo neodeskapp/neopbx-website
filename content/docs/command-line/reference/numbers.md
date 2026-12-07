@@ -1,7 +1,7 @@
 ---
 title: neopbx numbers
 description: 4 commands. The number space: which internal numbers are taken and which are free.
-order: 22
+order: 23
 quoted: true
 icon: pin
 ---

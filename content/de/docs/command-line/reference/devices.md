@@ -1,7 +1,7 @@
 ---
 title: neopbx devices
 description: 11 Befehle. Telefone, Web-Clients und Apps einer Nebenstelle, jeweils mit eigener SIP-Anmeldung.
-order: 21
+order: 22
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx ring-groups
 description: 5 Befehle. Interne Nummern, die mehrere Nebenstellen nach einer Strategie klingeln lassen.
-order: 29
+order: 31
 quoted: true
 ---
 

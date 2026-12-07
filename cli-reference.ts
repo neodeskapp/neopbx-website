@@ -76,7 +76,32 @@ const GERMAN: Record<string, string> = {
 	statuses: 'Status von Nebenstellen mit Nachricht und optionaler Dauer',
 	trunks: 'SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen',
 	users: 'Konten anlegen, bearbeiten, deaktivieren und löschen sowie Systemrollen ändern',
-	webcaller: 'Das Web-Telefon, die für Push registrierten Browser und die Push-Einstellungen'
+	webcaller: 'Das Web-Telefon, die für Push registrierten Browser und die Push-Einstellungen',
+	'call-flows': 'Anrufabläufe entwerfen, veröffentlichen und testen',
+	'security': 'Adressen sperren oder erlauben, automatische Sperren und Grenzen für externe Anrufe einstellen',
+	'parking': 'Parkplätze und Wahlcodes verwalten, Anrufe parken und zurückholen',
+	'conferences': 'Telefonkonferenzen und ihre Teilnehmer verwalten',
+	'hot-desking': 'Tischtelefone teilen und Nebenstellen dort an- und abmelden',
+	'recordings': 'Gesprächsaufzeichnungen abspielen, herunterladen und löschen',
+	'recording-rules': 'Aufzeichnungsregeln mit Hinweisen und Aufbewahrung festlegen',
+	'voicemail': 'Mailboxen, Nachrichten, Ansagen und Abhöreinstellungen verwalten',
+	'meetings': 'Videokonferenzen, persönliche Räume und Aufnahmen verwalten',
+	'webhooks': 'Webhooks und ihre Zustellungen verwalten',
+	'events': 'Ereignisse für Webhooks und den Ereignis-Socket nachschlagen',
+	'route-points': 'Routingpunkte verwalten und wartende Anrufe weiterleiten',
+	'monitor': 'Gespräche mithören, flüstern und sich zuschalten',
+	'supervisor': 'Warteschlangen, Agenten und wartende Anrufer im Monitor sehen',
+	'wallboards': 'Wallboards und ihre Kiosk-Links verwalten',
+	'switchboard': 'Nebenstellen und wartende Anrufe in der Vermittlung sehen',
+	'bridges': 'Telefonanlagen verbinden und Rufnummernbereiche freigeben',
+	'sites': 'Standorte und ihre Gateway-Verbindungen verwalten',
+	'media': 'Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen',
+	'music': 'Wartemusik und ihre Zuordnung zu Abteilungen verwalten',
+	'fax': 'Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen',
+	'reports': 'Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren',
+	'report-schedules': 'Berichte nach Zeitplan per Mail verschicken',
+	'event-log': 'Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen',
+	'chat': 'Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten'
 };
 
 // The icon of each group's page, from src/icons: the icon of the console's page on the same
@@ -121,7 +146,32 @@ const ICONS: Record<string, string> = {
 	statuses: 'support_agent',
 	trunks: 'router',
 	users: 'badge',
-	webcaller: 'devices'
+	webcaller: 'devices',
+	'call-flows': 'flowchart',
+	'security': 'shield',
+	'parking': 'pin',
+	'conferences': 'groups',
+	'hot-desking': 'devices',
+	'recordings': 'video_library',
+	'recording-rules': 'policy',
+	'voicemail': 'mail',
+	'meetings': 'video_settings',
+	'webhooks': 'link',
+	'events': 'api',
+	'route-points': 'alt_route',
+	'monitor': 'support_agent',
+	'supervisor': 'monitoring',
+	'wallboards': 'dashboard',
+	'switchboard': 'swap_vert',
+	'bridges': 'hub',
+	'sites': 'lan',
+	'media': 'tune',
+	'music': 'video_library',
+	'fax': 'receipt_long',
+	'reports': 'bar_chart',
+	'report-schedules': 'schedule',
+	'event-log': 'history',
+	'chat': 'chat'
 };
 
 /** The folder with clidocs' output: the one given, or one clidocs writes now from the checkout given */
@@ -258,10 +308,11 @@ d.groups.forEach((g, i) => {
 	const body = adapt(commandsPart.replace(/^### /gm, '## '));
 	const n = g.commands.length;
 	const summary = g.summary.replace(/\.$/, '');
+	const description = g.name === 'security' ? 'Manage address lists, automatic blocks, feeds, password rules and call limits' : summary;
 	const intro = `\`neopbx ${g.name} --help\` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/${REF}#flags-for-every-command).`;
 	put(
 		`docs/${REF}/${g.name}.md`,
-		frontMatter({ title: `neopbx ${g.name}`, description: `${n} command${n === 1 ? '' : 's'}. ${summary}.`, order: i + 1, quoted: true, icon: ICONS[g.name] }) + `${summary}.\n\n${intro}\n\n${body}`
+		frontMatter({ title: `neopbx ${g.name}`, description: `${n} command${n === 1 ? '' : 's'}. ${description}.`, order: i + 1, quoted: true, icon: ICONS[g.name] }) + `${summary}.\n\n${intro}\n\n${body}`
 	);
 	const de = GERMAN[g.name];
 	put(

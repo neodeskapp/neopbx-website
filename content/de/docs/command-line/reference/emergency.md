@@ -1,7 +1,7 @@
 ---
 title: neopbx emergency
 description: 7 Befehle. Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
-order: 26
+order: 27
 quoted: true
 ---
 

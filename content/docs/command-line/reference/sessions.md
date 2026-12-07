@@ -1,7 +1,7 @@
 ---
 title: neopbx sessions
 description: 3 commands. Console sign-ins: the browsers an account is signed in on.
-order: 13
+order: 14
 quoted: true
 icon: devices
 ---

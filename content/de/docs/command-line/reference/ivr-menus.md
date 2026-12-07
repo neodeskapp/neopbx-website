@@ -1,7 +1,7 @@
 ---
 title: neopbx ivr-menus
 description: 8 Befehle. Sprachmenüs der digitalen Rezeption mit Begrüßungen, Tasten und Bürozeiten.
-order: 37
+order: 39
 quoted: true
 ---
 

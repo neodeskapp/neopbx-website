@@ -1,7 +1,7 @@
 ---
 title: neopbx forwarding
 description: 9 Befehle. Weiterleitungen je Status für unbeantwortete und besetzte Anrufe sowie nicht registrierte Geräte, Ausnahmen und Zeitpläne.
-order: 33
+order: 35
 quoted: true
 ---
 

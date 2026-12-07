@@ -1,7 +1,7 @@
 ---
 title: neopbx call-rules
 description: 19 commands. Inbound and outbound rules, blocked numbers and refused ranges, with the dry run of a number.
-order: 25
+order: 26
 quoted: true
 icon: alt_route
 ---

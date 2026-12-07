@@ -1,7 +1,7 @@
 ---
 title: neopbx forwarding
 description: 9 commands. Where an extension's calls go per status on no answer, busy and not registered, its exceptions and its status schedule.
-order: 33
+order: 35
 quoted: true
 icon: alt_route
 ---

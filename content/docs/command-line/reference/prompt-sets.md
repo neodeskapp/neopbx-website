@@ -1,7 +1,7 @@
 ---
 title: neopbx prompt-sets
 description: 5 commands. Prompt sets: recordings admins upload that take the place of the sound packs' prompts.
-order: 18
+order: 19
 quoted: true
 icon: folder
 ---

@@ -1,7 +1,7 @@
 ---
 title: neopbx paging-groups
 description: 5 Befehle. Nummern, die Durchsagen über die Telefone einer Gruppe abspielen.
-order: 30
+order: 32
 quoted: true
 ---
 

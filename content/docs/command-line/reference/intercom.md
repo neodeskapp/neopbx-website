@@ -1,7 +1,7 @@
 ---
 title: neopbx intercom
 description: 2 commands. Intercom: the code that calls an extension and lets it answer by itself.
-order: 31
+order: 33
 quoted: true
 icon: cell_tower
 ---

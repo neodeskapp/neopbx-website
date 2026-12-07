@@ -1,7 +1,7 @@
 ---
 title: neopbx notifications
 description: 3 Befehle. Benachrichtigungen für das Konto deines Tokens.
-order: 7
+order: 8
 quoted: true
 ---
 

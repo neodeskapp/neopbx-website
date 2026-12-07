@@ -1,7 +1,7 @@
 ---
 title: neopbx certificates
 description: 6 commands. The server's certificate for HTTPS and SIP over TLS: its source, uploads and Let's Encrypt.
-order: 4
+order: 5
 quoted: true
 icon: verified_user
 ---

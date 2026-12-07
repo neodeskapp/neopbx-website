@@ -1,7 +1,7 @@
 ---
 title: neopbx pbx
 description: 4 commands. Asterisk under the server: the link's state, writing its configuration and restarting it.
-order: 10
+order: 11
 quoted: true
 icon: dns
 ---
@@ -68,7 +68,7 @@ neopbx pbx restart --when idle --yes
 
 Show the link to Asterisk: whether it is up, the applied configuration and whether Asterisk needs a restart.
 
-Also shows Asterisk's version and start, the last failed apply, and how many devices are registered and how many calls are up. On a server that runs without Asterisk only enabled is false.
+Also shows Asterisk's version and start, the last failed apply, NAT media warnings, and how many devices are registered and how many calls are up. On a server that runs without Asterisk only enabled is false.
 
 ```text quoted
 neopbx pbx status [flags]

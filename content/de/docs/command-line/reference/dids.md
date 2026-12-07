@@ -1,7 +1,7 @@
 ---
 title: neopbx dids
 description: 6 Befehle. Rufnummern (DIDs) der Anbieter und die Ziele ihrer eingehenden Anrufe.
-order: 24
+order: 25
 quoted: true
 ---
 

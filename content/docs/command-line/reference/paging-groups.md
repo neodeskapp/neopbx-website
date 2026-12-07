@@ -1,7 +1,7 @@
 ---
 title: neopbx paging-groups
 description: 5 commands. Paging groups: a number that speaks through its members' phones, one way.
-order: 30
+order: 32
 quoted: true
 icon: cell_tower
 ---

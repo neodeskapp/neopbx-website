@@ -1,7 +1,7 @@
 ---
 title: neopbx office-hours
 description: 10 Befehle. Bürozeiten, Pausen und Feiertage verwalten und den aktuellen Zustand von Hand ändern.
-order: 36
+order: 38
 quoted: true
 ---
 

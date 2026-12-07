@@ -1,7 +1,7 @@
 ---
 title: neopbx office-hours
 description: 10 commands. Office hours: weekly hours, breaks, holidays and public holiday sets, opened or closed by hand.
-order: 36
+order: 38
 quoted: true
 icon: schedule
 ---

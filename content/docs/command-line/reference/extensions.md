@@ -1,7 +1,7 @@
 ---
 title: neopbx extensions
 description: 7 commands. Extensions: the internal numbers of people, with their departments and accounts.
-order: 20
+order: 21
 quoted: true
 icon: person
 ---

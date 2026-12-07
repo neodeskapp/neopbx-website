@@ -34,3 +34,7 @@ Du kannst auch die Berechtigungen vorgegebener Rollen innerhalb ihrer Grenzen ä
 Öffne bei einer Rolle oder einem Konto **Panelzugriff**, um einzelne Bereiche zu begrenzen. Wähle **Kein Zugriff**, **Lesen** oder **Lesen und ändern**. Damit schränkst du vorhandene Rechte des Kontos ein. Neue Berechtigungen kommen dadurch nicht hinzu.
 
 Die Einstellung am Konto hat Vorrang. Sonst gilt die Begrenzung für einen Bereich nur, wenn jede Rolle des Kontos dort eine setzt. Dann gilt die höchste dieser Stufen. Inhaber behalten immer vollen Zugriff.
+
+## Zugriff auf Aufzeichnungen, Berichte und Anrufaufsicht {#access-to-recordings-reports-and-supervision}
+
+Mit der vorgegebenen Rolle **Manager** kannst du in deinen Abteilungen Aufzeichnungen und Berichte öffnen und zulässige Anrufe mithören. **Systemadmin** hat standardmäßig Rechte zur Serververwaltung ohne diese drei Berechtigungen. Jeder kann Aufzeichnungen der eigenen Gespräche anhören. Als [Warteschlangenaufsicht](/docs/phone-system/supervision) kannst du die Agenten dieser Warteschlange verwalten und ihre Gespräche nach den Regeln der Warteschlange mithören.

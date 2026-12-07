@@ -128,5 +128,89 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	phonebook: {
 		en: { title: 'Phonebooks', description: 'Manage, import and export contacts and look up a caller by number.' },
 		de: { title: 'Telefonbücher', description: 'Verwalte, importiere und exportiere Kontakte und suche Anrufer anhand ihrer Rufnummer.' }
+	},
+	bridges: {
+		en: { title: 'Phone system bridges', description: 'Pair phone systems and manage bridge routing and status.' },
+		de: { title: 'Brücken zwischen Telefonanlagen', description: 'Kopple Telefonanlagen und verwalte Rufwege und den Zustand der Brücken.' }
+	},
+	callFlows: {
+		en: { title: 'Call flows', description: 'Edit, publish and test voice applications.' },
+		de: { title: 'Anrufabläufe', description: 'Bearbeite, veröffentliche und teste Sprachanwendungen.' }
+	},
+	call_control: {
+		en: { title: 'Call control and route points', description: 'Control calls, read live state and direct callers waiting at route points.' },
+		de: { title: 'Anrufsteuerung und Routingpunkte', description: 'Steuere Anrufe, lies den aktuellen Zustand und leite wartende Anrufer weiter.' }
+	},
+	chat: {
+		en: { title: 'Team chat and SMS', description: 'Manage conversations, messages, files and SMS settings.' },
+		de: { title: 'Team-Chat und SMS', description: 'Verwalte Unterhaltungen, Nachrichten, Dateien und SMS-Einstellungen.' }
+	},
+	clicktocall: {
+		en: { title: 'Click-to-call', description: 'Pair a browser extension and start calls from web pages.' },
+		de: { title: 'Click-to-Call', description: 'Kopple eine Browser-Erweiterung und starte Anrufe von Webseiten.' }
+	},
+	conferences: {
+		en: { title: 'Audio conference rooms', description: 'Manage rooms, members and moderator actions.' },
+		de: { title: 'Telefonkonferenzräume', description: 'Verwalte Räume, Teilnehmer und Moderationsaktionen.' }
+	},
+	fax: {
+		en: { title: 'Fax', description: 'Manage fax boxes, send documents and download received faxes.' },
+		de: { title: 'Fax', description: 'Verwalte Faxboxen, sende Dokumente und lade empfangene Faxe herunter.' }
+	},
+	hotdesk: {
+		en: { title: 'Hot desking', description: 'Share desk phones and manage logins.' },
+		de: { title: 'Hot Desking', description: 'Teile Tischtelefone und verwalte Anmeldungen.' }
+	},
+	logs: {
+		en: { title: 'Event log', description: 'Read server events and manage log retention.' },
+		de: { title: 'Ereignisprotokoll', description: 'Lies Serverereignisse und ändere die Aufbewahrung.' }
+	},
+	mcp: {
+		en: { title: 'MCP over HTTP', description: 'Use the Model Context Protocol endpoint with an API token.' },
+		de: { title: 'MCP über HTTP', description: 'Nutze den Endpunkt für das Model Context Protocol mit einem API-Token.' }
+	},
+	media: {
+		en: { title: 'Call media settings', description: 'Configure codecs, encryption and network settings for calls.' },
+		de: { title: 'Medieneinstellungen für Anrufe', description: 'Stelle Codecs, Verschlüsselung und das Netzwerk für Anrufe ein.' }
+	},
+	meetings: {
+		en: { title: 'Video meetings', description: 'Schedule meetings and manage participation and recordings.' },
+		de: { title: 'Videokonferenzen', description: 'Plane Videokonferenzen und verwalte Teilnehmer und Aufnahmen.' }
+	},
+	music: {
+		en: { title: 'Music on hold', description: 'Manage music classes, files and department defaults.' },
+		de: { title: 'Wartemusik', description: 'Verwalte Musikklassen, Dateien und Vorgaben je Abteilung.' }
+	},
+	parking: {
+		en: { title: 'Call parking', description: 'Manage parking slots, park calls and retrieve them.' },
+		de: { title: 'Anrufe parken', description: 'Verwalte Parkplätze, parke Anrufe und hole sie zurück.' }
+	},
+	recordings: {
+		en: { title: 'Call recordings', description: 'Set recording rules and manage the audio they produce.' },
+		de: { title: 'Gesprächsaufzeichnungen', description: 'Lege Aufzeichnungsregeln fest und verwalte die erzeugten Aufnahmen.' }
+	},
+	reports: {
+		en: { title: 'Reports and scheduled exports', description: 'Run reports, download exports and schedule email delivery.' },
+		de: { title: 'Berichte und geplante Exporte', description: 'Führe Berichte aus, lade Exporte herunter und plane den Versand per Mail.' }
+	},
+	security: {
+		en: { title: 'Attack protection', description: 'Manage address lists, automatic blocks and outside call limits.' },
+		de: { title: 'Angriffsschutz', description: 'Verwalte Adresslisten, automatische Sperren und Grenzen für externe Anrufe.' }
+	},
+	sites: {
+		en: { title: 'Remote sites', description: 'Manage sites, gateways and their devices.' },
+		de: { title: 'Standorte', description: 'Verwalte Standorte, Gateways und ihre Geräte.' }
+	},
+	supervision: {
+		en: { title: 'Queue supervision and switchboard', description: 'Monitor calls and queues, manage wallboards and direct waiting calls.' },
+		de: { title: 'Warteschlangenaufsicht und Vermittlung', description: 'Beobachte Anrufe und Warteschlangen, verwalte Wallboards und leite wartende Anrufe weiter.' }
+	},
+	voicemail: {
+		en: { title: 'Voicemail', description: 'Manage mailboxes, greetings, messages and delivery.' },
+		de: { title: 'Mailboxen', description: 'Verwalte Mailboxen, Ansagen, Nachrichten und Zustellung.' }
+	},
+	webhooks: {
+		en: { title: 'Webhooks and events', description: 'Subscribe to events and check webhook deliveries.' },
+		de: { title: 'Webhooks und Ereignisse', description: 'Abonniere Ereignisse und prüfe Zustellungen von Webhooks.' }
 	}
 };

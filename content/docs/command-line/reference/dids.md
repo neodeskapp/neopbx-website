@@ -1,7 +1,7 @@
 ---
 title: neopbx dids
 description: 6 commands. DIDs: the providers' numbers that reach the server, and where their calls go.
-order: 24
+order: 25
 quoted: true
 icon: pin
 ---

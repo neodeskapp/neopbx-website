@@ -21,3 +21,9 @@ Die Seitenleiste gruppiert Seiten nach Aufgaben. Sie zeigt die Seiten, die dein 
 Wähle im Kontomenü **Dein Konto**. Unter **Profil** änderst du deinen Namen und deine E-Mail-Adresse. Unter **Sprache und Formate** stellst du die Sprache der Konsole ein und bestimmst, wie Datum, Zahlen und Uhrzeit angezeigt werden, einschließlich der Zeitzone.
 
 Auf derselben Seite kannst du dein [Passwort](/docs/administration/sign-in#passwords) ändern, einen [zweiten Faktor](/docs/administration/sign-in#second-factor) einrichten, [Passkeys](/docs/administration/passkeys) verwalten und deine [Sitzungen](/docs/administration/sign-in#sessions) ansehen oder beenden.
+
+## Telefonie und Serverwerkzeuge finden {#find-calling-and-server-tools}
+
+In der **Telefonanlage** findest du [Telefone](/docs/server/provisioning), [Hot Desking](/docs/phone-system/hot-desking), [Anrufabläufe](/docs/phone-system/call-flows) und [Wartemusik](/docs/server/prompts#music-on-hold). Unter **Leitungen** stehen die [Brücken](/docs/phone-system/bridges). Unter **Anrufe** findest du [Voicemail](/docs/phone-system/voicemail), [Aufzeichnungen](/docs/phone-system/recording), [Fax](/docs/phone-system/fax), [Berichte](/docs/administration/reports), [Chat](/docs/web-caller/chat) und [Meetings](/docs/web-caller/meetings). Wenn du nur die ersten Einträge eines Bereichs siehst, klappe die weiteren Einträge darunter auf.
+
+Unter **System** öffnest du [Sicherheit](/docs/server/security), [Integrationen](/docs/development/webhooks), [API](/docs/development/call-control) oder das [Ereignisprotokoll](/docs/administration/event-log).

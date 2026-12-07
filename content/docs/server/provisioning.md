@@ -9,15 +9,22 @@ Provisioning gives a phone its SIP account and supported settings over HTTPS. Ma
 
 ## Assign a phone and get its URL
 
-List supported models with the command below. Choose the exact model and hardware revision.
+1. Open **Phones** and select **Add phone**. Choose the vendor and model. Enter the phone's MAC address, select an extension and select one of its desk phone devices or create one.
+2. Open the saved phone. Select **Show URL and QR code** and confirm your identity. Enter the provisioning URL in the phone's settings. The URL gives access to the SIP configuration. Keep it private and update the phone if you create a new URL.
+3. Under **Fetch log**, check the phone's requests and look on the extension's page for registration. Use **Supported phones** to check model features. Use **Provisioning settings** to set the server address for phones, first-contact rules, certificates and supported discovery options.
+
+![The four supported vendors on the sample company's phones list](shot:docs-phones)
+
+The console needs `device.view` to show phones and `device.edit` to add or change them. Server defaults need `server.config`. Supported phones can discover the URL using DHCP option 66, SIP Plug and Play or Yealink RPS. A scanner that types a MAC address can fill the field. The console has no camera scanner.
+
+Use the [phones commands](/docs/command-line/reference/phones) to list supported models and find the exact model and hardware revision.
+
 
 ```bash
 neopbx phones models
 ```
 
-Create a phone with its model, MAC address and extension device ID. Then read its provisioning URL and enter it in the phone's provisioning settings. The URL contains a token that gives access to the phone's configuration. Keep it private. If you rotate the URL, enter the new one on the phone.
-
-Check the configuration preview for settings the model cannot use. After a fetch, use the phone's fetch log and the extension's registration state to check the result. NeoPBX can request a resync or reboot through Asterisk for supported devices. Depending on the vendor and setup, a phone can find its URL through DHCP option 66, SIP Plug and Play or Yealink RPS.
+Check the configuration preview for settings a model omits. Use resync or reboot when the phone supports it.
 
 ## Check the vendor and firmware
 

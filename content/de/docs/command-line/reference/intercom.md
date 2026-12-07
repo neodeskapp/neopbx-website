@@ -1,7 +1,7 @@
 ---
 title: neopbx intercom
 description: 2 Befehle. Wahlcode und erlaubte Anrufer für Intercom.
-order: 31
+order: 33
 quoted: true
 ---
 

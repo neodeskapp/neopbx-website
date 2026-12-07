@@ -1,7 +1,7 @@
 ---
 title: neopbx numbers
 description: 4 Befehle. Freie und belegte interne Nummern.
-order: 22
+order: 23
 quoted: true
 ---
 

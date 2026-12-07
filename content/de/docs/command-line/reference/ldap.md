@@ -1,7 +1,7 @@
 ---
 title: neopbx ldap
 description: 3 Befehle. Anmeldung über LDAP oder Active Directory und Test der Verbindung.
-order: 6
+order: 7
 quoted: true
 ---
 

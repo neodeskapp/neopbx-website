@@ -21,3 +21,16 @@ Für die [digitale Rezeption](/docs/phone-system/receptionists) kannst du auf de
 ## Wartemusik {#music-on-hold}
 
 Die Standardklasse für Wartemusik verwendet das installierte Musikpaket. Fehlt es, legt NeoPBX einen leisen Klang an. Für Warteschlangen kannst du eine Musikklasse wählen. Damit Asterisk die Dateien abspielen kann, muss der Medienordner von NeoPBX unter demselben Pfad erreichbar sein.
+
+Öffne **Wartemusik** und wähle **Klasse hinzufügen**. Vergib einen Namen und stelle die Abspielreihenfolge ein. Öffne die Klasse, wähle **Datei hinzufügen** und lade eine WAV- oder MP3-Datei hoch. Dort kannst du Dateien auch anhören und umsortieren. Wähle die Klasse als Servervorgabe, für eine Abteilung oder trage ihren Namen in einer Warteschlange ein. Hält eine Nebenstelle einen Anruf, hat die Klasse ihrer Abteilung Vorrang vor der Servervorgabe.
+
+![Musikklassen und ihre Zuweisung zu Abteilungen](shot:docs-music)
+
+Mit `prompt.view` siehst du Wartemusik und Ansagen. Für Änderungen an Klassen brauchst du `prompt.edit` für alle Abteilungen. Für die Zuweisung in einer Abteilung genügt das Recht in dieser Abteilung. Die Servervorgabe braucht `server.config`. Eine Klasse nimmt bis zu 50 Dateien mit höchstens 20 MB bzw. 10 Minuten je Datei auf. Klassen aus Soundpaketen lassen sich nicht bearbeiten. Solange eine Klasse verwendet wird, kannst du sie nicht löschen.
+
+Rufe die Klassen mit den [Wartemusikbefehlen](/docs/command-line/reference/music) ab.
+
+
+```bash
+neopbx music list
+```

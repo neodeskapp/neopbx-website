@@ -1,7 +1,7 @@
 ---
 title: neopbx prompts
 description: 8 Befehle. Ansagen und Soundpakete finden, abspielen und mit Aufnahmen ersetzen.
-order: 19
+order: 20
 quoted: true
 ---
 

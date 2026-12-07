@@ -1,7 +1,7 @@
 ---
 title: neopbx trunks
 description: 10 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
-order: 23
+order: 24
 quoted: true
 ---
 

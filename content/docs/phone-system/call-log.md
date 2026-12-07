@@ -20,3 +20,5 @@ Select **Export CSV** to save the filtered list. The export can contain up to 10
 Open **Live calls** if your account has access. You can see who's calling, who's answering and whether the call is connecting, ringing, in progress or on hold. The list updates as calls change. If live updates are paused, the list stays still until you load the new entries or resume updates.
 
 With call control, open a row's menu and select **End call…**. Confirming ends the call for all parties and records the action in the audit log.
+
+For recorded audio see [Call recording](/docs/phone-system/recording). For totals across calls, queues or agents, open [Reports](/docs/administration/reports).

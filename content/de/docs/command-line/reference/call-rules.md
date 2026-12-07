@@ -1,7 +1,7 @@
 ---
 title: neopbx call-rules
 description: 19 Befehle. Regeln für eingehende und ausgehende Anrufe, gesperrte Nummern und Bereiche sowie Testläufe für Rufnummern.
-order: 25
+order: 26
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx phonebook
 description: 8 commands. The personal and the company phonebooks: people and companies outside the phone system.
-order: 38
+order: 43
 quoted: true
 icon: menu_book
 ---

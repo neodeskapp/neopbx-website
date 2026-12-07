@@ -1,7 +1,7 @@
 ---
 title: neopbx ivr-menus
 description: 8 commands. Digital receptionists: IVR menus with greetings, keys and office hours.
-order: 37
+order: 39
 quoted: true
 icon: smart_toy
 ---

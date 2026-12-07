@@ -1,7 +1,7 @@
 ---
 title: neopbx emergency
 description: 7 commands. The emergency route and the calling settings: country, area code, journal retention.
-order: 26
+order: 27
 quoted: true
 icon: warning
 ---

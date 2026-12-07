@@ -6,17 +6,24 @@ order: 7
 
 Beim Provisionieren erhält das Telefon sein SIP-Konto und unterstützte Einstellungen über HTTPS. Die Profile verwaltest du mit den [Telefonbefehlen](/docs/command-line/reference/phones) oder der [API](/docs/development/api-reference). Lege zuerst ein eingeschaltetes Tischtelefon-Gerät an einer Nebenstelle an.
 
-## Ein Telefon zuweisen und seine URL abrufen {#assign-a-phone-and-get-its-url}
+## Telefon zuweisen und URL abrufen {#assign-a-phone-and-get-its-url}
 
-Liste die unterstützten Modelle mit diesem Befehl auf. Wähle genau das Modell und die Hardware-Revision deines Geräts.
+1. Öffne **Telefone** und wähle **Telefon hinzufügen**. Wähle Hersteller und Modell. Gib die MAC-Adresse ein und weise das Telefon einer Nebenstelle und einem vorhandenen Tischtelefon-Gerät zu oder lege dafür eines an.
+2. Öffne das gespeicherte Telefon. Wähle **URL und QR-Code zeigen** und bestätige deine Identität. Trage die Provisionierungs-URL am Telefon ein. Sie gibt Zugriff auf die SIP-Konfiguration. Halte sie vertraulich und hinterlege am Telefon die neue URL, falls du sie änderst.
+3. Prüfe im **Abrufprotokoll** die Anfragen des Telefons und auf der Nebenstellenseite seine Registrierung. Unter **Unterstützte Telefone** siehst du die Funktionen je Modell. Unter **Provisioning-Einstellungen** stellst du Serveradresse, Regeln für den ersten Abruf, Zertifikate und unterstützte Suchverfahren ein.
+
+![Die Telefonliste der Beispielfirma mit Geräten der vier Hersteller](shot:docs-phones)
+
+Zum Ansehen brauchst du `device.view`, zum Anlegen und Ändern `device.edit`. Für Servervorgaben brauchst du `server.config`. Unterstützte Telefone finden die URL über DHCP-Option 66, SIP Plug and Play oder Yealink RPS. Ein Scanner, der die MAC-Adresse wie eine Tastatur eingibt, füllt das Feld aus. Einen Kamerascanner gibt es in der Konsole noch nicht.
+
+Finde das genaue Modell und die Hardware-Revision in den [Telefonbefehlen](/docs/command-line/reference/phones).
+
 
 ```bash
 neopbx phones models
 ```
 
-Lege ein Telefon mit Modell, MAC-Adresse und der Geräte-ID der Nebenstelle an. Rufe dann seine Provisionierungs-URL ab und trage sie in den Provisionierungseinstellungen am Telefon ein. Das Token in der URL erlaubt den Zugriff auf die Konfiguration. Halte die URL geheim. Wenn du sie erneuerst, trage die neue URL am Telefon ein.
-
-Prüfe in der Konfigurationsvorschau, welche Einstellungen das Modell nicht verwenden kann. Kontrolliere nach dem Abruf das Abrufprotokoll des Telefons und den Registrierungsstatus der Nebenstelle. Bei unterstützten Geräten kann NeoPBX über Asterisk einen erneuten Abruf oder Neustart anfordern. Je nach Anbieter und Einrichtung findet ein Telefon seine URL über DHCP-Option 66, SIP Plug and Play oder Yealink RPS.
+In der Konfigurationsvorschau siehst du ausgelassene Einstellungen. Wenn das Telefon es unterstützt, kannst du einen neuen Abruf oder Neustart anstoßen.
 
 ## Anbieter und Firmware prüfen {#check-the-vendor-and-firmware}
 

@@ -1,7 +1,7 @@
 ---
 title: neopbx trunks
 description: 10 commands. Trunks to providers, the provider templates they are made from, and the departments that may use them.
-order: 23
+order: 24
 quoted: true
 icon: router
 ---

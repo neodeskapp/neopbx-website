@@ -1,7 +1,7 @@
 ---
 title: neopbx certificates
 description: 6 Befehle. Zertifikate für HTTPS und SIP über TLS auswählen, hochladen und über Let's Encrypt bestellen.
-order: 4
+order: 5
 quoted: true
 ---
 

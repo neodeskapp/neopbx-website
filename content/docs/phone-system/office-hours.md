@@ -22,3 +22,12 @@ Select the schedule on a number, inbound rule or [digital receptionist](/docs/ph
 ## Open or close by hand
 
 Use **Open now…** or **Close now…** on the schedule. Set an end time or leave the override in place until you clear it. An active override takes precedence over holidays, then breaks, then regular office hours.
+
+## Permissions and command line
+
+Use `officehours.view` to see the schedules in the departments it covers and `officehours.edit` to manage them. Opening or closing a schedule by hand needs `officehours.override`. List them with the [office hours commands](/docs/command-line/reference/office-hours).
+
+
+```bash
+neopbx office-hours list
+```

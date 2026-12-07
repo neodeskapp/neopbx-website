@@ -1,7 +1,7 @@
 ---
 title: neopbx extensions
 description: 7 Befehle. Nebenstellen mit ihren internen Nummern, Abteilungen und Konten.
-order: 20
+order: 21
 quoted: true
 ---
 

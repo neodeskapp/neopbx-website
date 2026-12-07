@@ -11,6 +11,7 @@ The Docker containers use the host's network. The console, API and web caller us
 | Port | Protocol | What it carries | Setting |
 |---|---|---|---|
 | 3376 | TCP | Console and HTTP API. The Docker image listens on all addresses by default. | `NEOPBX_PORT` and `NEOPBX_HOST` |
+| 3377 | TCP | HTTPS for desk phones with device certificates. The installers set this port. | `NEOPBX_PROVISIONING_PORT` |
 | 443 | TCP | HTTPS for the console, API, web caller and provisioning. | `NEOPBX_HTTPS_PORT` when NeoPBX serves HTTPS. |
 | 80 | TCP | HTTP-01 challenges and redirection to HTTPS when NeoPBX serves HTTPS. | `NEOPBX_HTTP_PORT` |
 | 5060 | UDP and TCP | SIP listener for Asterisk. | `NEOPBX_SIP_PORT` |

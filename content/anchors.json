@@ -25,7 +25,8 @@
 		"connect-an-openid-connect-provider",
 		"connect-an-ldap-directory",
 		"accounts-and-roles",
-		"add-an-icon-to-a-sign-in-button"
+		"add-an-icon-to-a-sign-in-button",
+		"confirm-protected-changes"
 	],
 	"administration/passkeys": [
 		"add-a-passkey",

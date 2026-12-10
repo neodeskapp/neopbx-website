@@ -44,7 +44,7 @@ manual checks below.
 
 ## Components to use
 
-In `web-ui/src/lib/ui/`, the components NeoPBX copies from NeoDesk:
+In `web-ui/kit/src/lib/ui/`, the components NeoPBX shares with NeoDesk:
 
 | Need | Use | What it does for you |
 |---|---|---|

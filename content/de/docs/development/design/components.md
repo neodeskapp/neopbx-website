@@ -1,10 +1,10 @@
 ---
 title: Komponenten
-description: Die Bausteine der Konsole in web-ui/src/lib/ui und welcher für Schaltflächen, Formulare, Listen, Zustände, Meldungen und Panels passt.
+description: Die Bausteine der Konsole in web-ui/kit/src/lib/ui und welcher für Schaltflächen, Formulare, Listen, Zustände, Meldungen und Panels passt.
 order: 2
 ---
 
-Seiten bestehen aus den Komponenten in `web-ui/src/lib/ui/`. Jede Datei
+Seiten bestehen aus den Komponenten in `web-ui/kit/src/lib/ui/`. Jede Datei
 beginnt mit einem Kommentar, der sagt, wofür sie da ist; diese Seite fasst sie
 zusammen. Nimm die Komponente statt eigenem Markup, damit eine Seite aussieht
 und sich verhält wie die anderen.

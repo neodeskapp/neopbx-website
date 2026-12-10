@@ -7,11 +7,13 @@ icon: palette
 ---
 
 These pages are for people who work on NeoPBX's web console, its web caller
-or its apps. NeoPBX is built from NeoDesk's components and follows NeoDesk's
-design system, so both products look and work the same. The pages describe
-that system as NeoDesk's code has it, in `web-ui/src/lib/styles/tokens.css`
-and the components in `web-ui/src/lib/ui/`, which NeoPBX copies into its own
-`web-ui/`. The logo and its colours are on the [brand page](/brand/).
+or its apps. NeoPBX and NeoDesk share one web UI,
+[neodeskapp/ui](https://github.com/neodeskapp/ui), so both products look and
+work the same. NeoPBX loads it as the git submodule `web-ui/kit`: the tokens
+are in `web-ui/kit/src/lib/styles/tokens.css` and the components in
+`web-ui/kit/src/lib/ui/`. A change to them goes into neodeskapp/ui first, then
+NeoPBX moves the submodule. The logo and its colours are on the
+[brand page](/brand/).
 
 - [Design tokens](/docs/development/design/tokens): colours, type, space,
   shape, motion and the sizes of controls.

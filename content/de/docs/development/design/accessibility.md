@@ -48,7 +48,7 @@ bekommt jede neue Ansicht auch die Prüfungen von Hand weiter unten.
 
 ## Komponenten {#components-to-use}
 
-In `web-ui/src/lib/ui/`, den Komponenten, die NeoPBX von NeoDesk übernimmt:
+In `web-ui/kit/src/lib/ui/`, den Komponenten, die NeoPBX mit NeoDesk teilt:
 
 | Wofür | Nimm | Was sie dir abnimmt |
 |---|---|---|

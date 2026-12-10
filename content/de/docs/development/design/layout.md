@@ -5,7 +5,7 @@ order: 4
 ---
 
 Die Konsole hat eine Seitenleiste, eine obere Leiste und die Seite daneben.
-Die Größen sind Tokens in `web-ui/src/lib/styles/tokens.css`.
+Die Größen sind Tokens in `web-ui/kit/src/lib/styles/tokens.css`.
 
 ## Der Rahmen {#the-frame}
 

@@ -1,11 +1,11 @@
 ---
 title: Components
-description: The console's building blocks in web-ui/src/lib/ui, and which one to use for buttons, forms, lists, status, messages and panels.
+description: The console's building blocks in web-ui/kit/src/lib/ui, and which one to use for buttons, forms, lists, status, messages and panels.
 order: 2
 icon: widgets
 ---
 
-Pages are built from the components in `web-ui/src/lib/ui/`. Each file starts
+Pages are built from the components in `web-ui/kit/src/lib/ui/`. Each file starts
 with a comment that says what it is for; this page sums them up. Use the
 component rather than markup of your own, so a page looks and behaves like
 the others.

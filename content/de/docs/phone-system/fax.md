@@ -20,6 +20,8 @@ Die Faxerkennung achtet auf den Faxton des Anrufers. Sendet ein Gerät keinen Fa
 
 Wähle unter **Fax** die Aktion **Fax senden**. Wähle das Postfach, gib eine Empfängernummer ein und hänge ein PDF oder Bild an. Bei Bedarf kannst du ein Deckblatt ergänzen. Unter **Gesendet** siehst du den Fortschritt und erneute Versuche. Es gelten die ausgehenden Regeln der sendenden Nebenstelle. NeoPBX sendet über T.38, wenn der Trunk das unterstützt, sonst über G.711 als Ton. An die interne Nummer eines anderen Faxpostfachs wird das Dokument direkt zugestellt.
 
+Mit der Desktop-App druckst du auch aus jedem Programm als Fax: siehe [Desktop-App](/docs/web-caller/desktop-app#print-to-fax).
+
 Für PDF-Uploads braucht der Server Poppler. Standardmäßig sind bis zu 50 Seiten pro Upload möglich. Empfangene Faxe bleiben standardmäßig 365 Tage gespeichert.
 
 ## Berechtigungen und Kommandozeile {#permissions-and-command-line}

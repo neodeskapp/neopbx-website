@@ -1068,7 +1068,8 @@
 	],
 	"web-caller/desktop-app": [
 		"connect-the-app",
-		"start-from-a-terminal"
+		"start-from-a-terminal",
+		"print-to-fax"
 	],
 	"web-caller/meetings": [
 		"enable-the-meeting-service",

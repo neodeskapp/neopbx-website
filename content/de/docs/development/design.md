@@ -32,11 +32,13 @@ neodeskapp/ui, danach zieht NeoPBX das Submodul nach. Das Logo und seine Farben 
   Großbuchstaben mit Sperrung.
 - Keine Pillen, Badges oder Chips, und keine Karten in Karten. Schlichter Text
   auf dem Hintergrund, Linien zwischen Zeilen.
-- Keine Verläufe, keine Unschärfe, kein Leuchten und keine Schatten zur Zierde.
-  Nur was schwebt, etwa Menüs und Dialoge, wirft einen Schatten.
-- Ecken von 2 bis 4 px, auch bei Schaltflächen.
-- Eine Hauptaktion pro Ansicht. Alles andere ist eine schlichte Schaltfläche
-  oder ein Link.
+- Keine Verläufe, keine Unschärfe, kein Leuchten und keine Schatten. Was
+  schwebt, etwa Menüs und Dialoge, hat eine dünne Linie rundherum.
+- Ecken von 4 px bei allem, was Ecken hat, auch bei Schaltflächen und Feldern.
+- Eine Hauptaktion pro Ansicht, gefüllt. Alles andere ist eine Textschaltfläche
+  in Blau oder ein Link, damit man sieht, dass man darauf drücken kann.
+- Ein Feldstil: Eingabefelder, Auswahlfelder und Suchfelder sind überall gleich
+  umrandet.
 - Festbreitenschrift nur für das, was man kopiert: Befehle, IDs, Adressen.
 - Eine Spalte, eine linke Kante.
 - Keine nachgebaute Oberfläche und keine Füllbilder. Zeig die Konsole mit

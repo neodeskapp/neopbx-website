@@ -2,9 +2,9 @@
 // "::: preview <name>" in a page draws the example of that name, with the console's
 // tokens and components in the dark and the light theme. The element styles are the
 // brand page's (brand.css, "Interface elements"); what only these pages need is in
-// docs.css under "Design previews". The values follow NeoDesk's
-// web-ui/src/lib/styles/tokens.css and its components in web-ui/src/lib/ui, which
-// NeoPBX's console copies.
+// docs.css under "Design previews". The values follow the shared UI kit
+// (neodeskapp/ui: src/lib/styles/tokens.css and the components in src/lib/ui), which
+// NeoPBX loads as web-ui/kit.
 
 import { esc, pair } from './brand-shared.ts';
 import { hasIcon, iconSvg } from './icons.ts';
@@ -46,7 +46,7 @@ const STRINGS: Record<string, Strings> = {
 		avatars: 'Avatar initials',
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Reception is ringing on two phones',
-		shape: { radius: '--radius, 4 px', radiusSm: '--radius-sm, 3 px', float: '--shadow-float', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
+		shape: { radius: '--radius, 4 px', radiusSm: 'A tag, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
 		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'A field, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception' },
 		buttons: {
 			save: 'Save', cancel: 'Cancel', filter: 'Filter', del: 'Delete', remove: 'Remove extension', link: 'Show all extensions',
@@ -99,7 +99,7 @@ const STRINGS: Record<string, Strings> = {
 		avatars: 'Initialen in Avataren',
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Empfang klingelt auf zwei Telefonen',
-		shape: { radius: '--radius, 4 px', radiusSm: '--radius-sm, 3 px', float: '--shadow-float', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
+		shape: { radius: '--radius, 4 px', radiusSm: 'Ein Tag, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
 		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'Ein Feld, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfang' },
 		buttons: {
 			save: 'Speichern', cancel: 'Abbrechen', filter: 'Filtern', del: 'Löschen', remove: 'Nebenstelle entfernen', link: 'Alle Nebenstellen anzeigen',

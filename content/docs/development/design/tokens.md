@@ -1,6 +1,6 @@
 ---
 title: Design tokens
-description: The console's colours in light and dark, type sizes, the space scale, corners, shadows, motion, layers and the sizes of controls and rows.
+description: The console's colours in light and dark, type sizes, the space scale, corners, motion, layers and the sizes of controls and rows.
 order: 1
 icon: tune
 ---
@@ -25,7 +25,7 @@ them plain names.
 | `--text-muted` | `textSecondary` | `#566064` | `#a3abad` | Hints, secondary text |
 | `--border` | `borderPrimary` | `#7e888b` | `#6a7474` | Outlines of fields and controls, 3:1 on every surface |
 | `--rule` | `borderSecondary` | `#dde1e2` | `#2c3131` | Lines between rows and sections |
-| `--accent` | `accentBlue` | `#1b62cf` | `#58a6ff` | Primary buttons, links, focus |
+| `--accent` | `accentBlue` | `#1b62cf` | `#58a6ff` | Primary buttons, text buttons, links, focus |
 | `--success` | `accentGreen` | `#1c7a3b` | `#72c98c` | Done, online |
 | `--danger` | `accentRed` | `#b3261e` | `#ff8f80` | Errors, destructive actions |
 | `--warning` | `accentYellow` | `#875b00` | `#e3b85a` | Needs attention |
@@ -82,8 +82,11 @@ Space comes in 4 px steps:
 
 ## Shape, shadow and motion
 
-- `--radius` is 4 px, `--radius-sm` 3 px.
-- Only floating things cast a shadow: `--shadow-float`.
+- `--radius` is 4 px, the one corner of everything that has one. Round things
+  stay round: avatars in the account menu, status dots, switches.
+- Nothing casts a shadow. Menus, dialogs, sheets, toasts and tooltips have a
+  line around them, `--float-line`; dialogs and sheets also a scrim behind
+  them.
 - Motion is for state changes only: `--motion`, 120 ms, and 0 ms when the
   reader asks for reduced motion.
 

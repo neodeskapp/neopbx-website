@@ -33,10 +33,13 @@ NeoPBX moves the submodule. The logo and its colours are on the
 - Sentence case everywhere. No upper-case, letter-spaced labels.
 - No pills, badges or chips, and no cards inside cards. Plain text on the
   background, rules between rows.
-- No gradients, blur, glow or decorative shadows. Only things that float, such
-  as menus and dialogs, cast a shadow.
-- Corners of 2 to 4 px, buttons included.
-- One primary action per view. Everything else is a plain button or a link.
+- No gradients, blur, glow or shadows. Things that float, such as menus and
+  dialogs, have a thin line around them.
+- Corners of 4 px on everything that has one, buttons and fields included.
+- One primary action per view, filled. Everything else is a text button in
+  blue or a link, so it reads as something to press.
+- One field style: inputs, selects and search fields are outlined in the same
+  way everywhere.
 - Monospace only for what people copy: commands, IDs, addresses.
 - One column, one left edge.
 - No fake interface and no filler pictures. Show the console with a real

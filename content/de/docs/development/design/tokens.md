@@ -1,6 +1,6 @@
 ---
 title: Design-Tokens
-description: Die Farben der Konsole in hell und dunkel, Schriftgrößen, die Abstandsstufen, Ecken, Schatten, Bewegung, Ebenen und die Größen von Bedienelementen.
+description: Die Farben der Konsole in hell und dunkel, Schriftgrößen, die Abstandsstufen, Ecken, Bewegung, Ebenen und die Größen von Bedienelementen.
 order: 1
 ---
 
@@ -82,8 +82,11 @@ Abstände gibt es in Stufen von 4 px:
 
 ## Form, Schatten und Bewegung {#shape-shadow-and-motion}
 
-- `--radius` ist 4 px, `--radius-sm` 3 px.
-- Nur was schwebt, wirft einen Schatten: `--shadow-float`.
+- `--radius` ist 4 px, die eine Ecke von allem, was Ecken hat. Was rund ist,
+  bleibt rund: Avatare im Kontomenü, Statuspunkte, Schalter.
+- Nichts wirft einen Schatten. Menüs, Dialoge, Sheets, Toasts und Tooltips
+  haben eine Linie rundherum, `--float-line`; Dialoge und Sheets zusätzlich
+  einen abgedunkelten Hintergrund.
 - Bewegung gibt es nur bei Zustandswechseln: `--motion`, 120 ms, und 0 ms,
   wenn jemand weniger Bewegung eingestellt hat.
 

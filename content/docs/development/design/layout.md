@@ -6,7 +6,7 @@ icon: view_quilt
 ---
 
 The console has a sidebar, a top bar and the page beside them. The sizes are
-tokens in `web-ui/src/lib/styles/tokens.css`.
+tokens in `web-ui/kit/src/lib/styles/tokens.css`.
 
 ## The frame
 

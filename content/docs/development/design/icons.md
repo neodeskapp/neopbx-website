@@ -7,14 +7,14 @@ icon: interests
 
 NeoPBX uses NeoDesk's icon set: Material Symbols Outlined, self-hosted, with no
 fill, weight 400, grade 0 and the optical size of the 20 px design. In the
-console that is the `.material-icons` class in `web-ui/src/lib/styles/base.css`,
+console that is the `.material-icons` class in `web-ui/kit/src/lib/styles/base.css`,
 18 px by default and 20 px in icon-only buttons (`--icon-btn-glyph`). The same
 action gets the same icon in the console, the web caller and the apps.
 
 ## One icon per meaning
 
 An icon stands for a meaning, not for a look. The console names the meaning,
-and the table `ICONS` in `web-ui/src/lib/util/display.ts` picks the glyph, so
+and the table `ICONS` in `web-ui/kit/src/lib/util/display.ts` picks the glyph, so
 an action looks the same on every page. Some of them:
 
 | Meaning | Glyph |

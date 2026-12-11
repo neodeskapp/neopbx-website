@@ -11,7 +11,7 @@ seoTitle: Single Sign-on und Verzeichnisdienst - NeoPBX-Doku
 
 1. Wähle unter **Single Sign-on** die Schaltfläche **Anbieter hinzufügen**. Kopiere die **Redirect-URI** aus dem Formular. Trage sie beim Identitätsanbieter ein. Verwende dabei die Konsolenadresse, die die Benutzer tatsächlich öffnen.
 2. Gib den Namen für die Anmeldeschaltfläche, **Issuer-URL** und **Client-ID** ein. Gib auch das **Client-Secret** ein, falls der Anbieter eines liefert. NeoPBX nutzt standardmäßig das Discovery-Dokument des Issuers. Wenn du unter **Erweitert** einen Endpunkt einträgst, hat dieser Vorrang vor dem Wert aus dem Discovery-Dokument.
-3. Wähle **Discovery testen**, um zu prüfen, ob der Server den Issuer erreicht und seine Signaturschlüssel lesen kann. Liegt der Anbieter in einem privaten Netz, füge unter **Erlaubte private Netze** seine Adresse oder seinen CIDR-Bereich hinzu.
+3. Wähle **Discovery testen**, um zu prüfen, ob der Server den Issuer erreicht und seine Signaturschlüssel lesen kann. Liegt der Anbieter in einem privaten Netz, füge unter **Erlaubte private Netze** seine Adresse oder seinen CIDR-Bereich hinzu. Bei Microsoft Entra ID füge außerdem dem ID-Token der App-Registrierung den [optionalen Claim `auth_time`](/docs/administration/provider-check#microsoft-entra-id) hinzu, sonst kann niemand darüber geschützte Änderungen bestätigen.
 4. Lege fest, wie NeoPBX [Konten und Rollen](#accounts-and-roles) behandelt. Aktiviere **Auf der Anmeldeseite zeigen** und speichere. Teste den ganzen Ablauf über die Schaltfläche des Anbieters auf der Anmeldeseite.
 
 ![Die Einstellungen für Single Sign-on mit dem Beispielanbieter Fernhill Login](shot:single-sign-on)

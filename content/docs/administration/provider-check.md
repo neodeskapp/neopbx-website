@@ -15,7 +15,11 @@ NeoPBX sends two parameters of [OpenID Connect Core 1.0, section 3.1.2.1](https:
 - `prompt=login`: "The Authorization Server SHOULD prompt the End-User for reauthentication."
 - `max_age=300`: the person's sign-in at the provider may be at most 300 seconds old. When a request carries `max_age`, the ID token must include `auth_time`, the time of that sign-in.
 
-NeoPBX then checks the ID token's `auth_time`. It must be there and at most five minutes old, with one more minute allowed for clocks that differ. Without `auth_time`, or with an older one, NeoPBX refuses the confirmation. The person reads that the provider did not ask them to sign in again, and the [audit log](/docs/administration/audit-log) records `auth.step_up_failed` with the reason `not_signed_in_again`.
+A provider whose discovery document says it takes the `claims` parameter (`claims_parameter_supported`) is also asked for `auth_time` as an essential claim on every sign-in ([section 5.5](https://openid.net/specs/openid-connect-core-1_0.html#ClaimsParameter)). The specification says `auth_time` is then required, as it is with `max_age`.
+
+NeoPBX then checks the ID token's `auth_time`. It must be there and at most five minutes old, with one more minute allowed for clocks that differ. With an older one, NeoPBX refuses the confirmation: the person reads that the provider did not ask them to sign in again, and the [audit log](/docs/administration/audit-log) records `auth.step_up_failed` with the reason `not_signed_in_again`. Without `auth_time`, NeoPBX refuses it as well: the person reads that the provider confirmed but did not say when, and the reason is `no_sign_in_time`.
+
+You see the second case before anyone is refused. Once a sign-in through a provider carried no `auth_time`, **Settings** says so under that provider in the **Single sign-on** list and in the provider's form, with what to change.
 
 ## Test it
 
@@ -43,7 +47,7 @@ By default Keycloak does not store user events. To keep them, open **Realm setti
 
 Microsoft Entra ID honours `prompt=login`: it "forces the user to enter their credentials on that request, which negates single sign-on" ([Microsoft identity platform: OpenID Connect](https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc#send-the-sign-in-request)).
 
-Microsoft lists `auth_time` as an optional claim of its tokens ([Optional claims reference](https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference)). Add it to the ID token, or NeoPBX refuses every confirmation:
+Microsoft lists `auth_time` as an optional claim of its tokens ([Optional claims reference](https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims-reference)). Its discovery document does not say it takes the `claims` parameter, and Microsoft describes that parameter only for claims of access tokens ([Claims challenges, claims requests and client capabilities](https://learn.microsoft.com/en-us/entra/identity-platform/claims-challenge)), so NeoPBX cannot ask for `auth_time` in the request. Add it to the ID token, or NeoPBX refuses every confirmation. When the issuer is Microsoft's, the provider form in NeoPBX reminds you of this step:
 
 1. In the Microsoft Entra admin center, open **Entra ID > App registrations** and the registration of NeoPBX.
 2. Under **Manage**, select **Token configuration**, then **Add optional claim**.

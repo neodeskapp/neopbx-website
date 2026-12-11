@@ -12,7 +12,7 @@ Open **Settings** to connect an OpenID Connect provider under **Single sign-on**
 
 1. Under **Single sign-on**, select **Add provider**. Copy the **Redirect URI** shown in the form. Register it with your identity provider, using the console address people actually open.
 2. Enter the name to show on the sign-in button, the **Issuer URL** and **Client ID**, and the **Client secret** if your provider gives you one. NeoPBX uses the issuer's discovery document by default. If you enter an endpoint under **Advanced**, it takes precedence over that endpoint from discovery.
-3. Select **Test discovery** to check that the server can reach the issuer and read its signing keys. If your provider is on a private network, add its address or CIDR range under **Allowed private networks**.
+3. Select **Test discovery** to check that the server can reach the issuer and read its signing keys. If your provider is on a private network, add its address or CIDR range under **Allowed private networks**. For Microsoft Entra ID, also [add the optional claim `auth_time`](/docs/administration/provider-check#microsoft-entra-id) to the ID token of the app registration, or nobody can confirm protected changes through it.
 4. Choose how NeoPBX should handle [accounts and roles](#accounts-and-roles). Turn on **Show on the sign-in page** and save. Use the provider's button on the sign-in page to check the whole flow.
 
 ![The single sign-on settings with the Fernhill Login example provider](shot:single-sign-on)

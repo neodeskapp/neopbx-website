@@ -21,6 +21,8 @@ Fax detection listens for the calling fax tone. A machine that sends no calling 
 
 In **Fax**, select **Send a fax**. Choose the box, enter one recipient number and attach a PDF or image. You can add a cover page. Check **Sent** for progress and retries. The sender's extension supplies the outbound rules. NeoPBX sends via T.38 where supported or as G.711 audio. Sending to the internal number of another fax box delivers the document directly.
 
+From the desktop app you can also print to fax from any program: see [Desktop app](/docs/web-caller/desktop-app#print-to-fax).
+
 PDF uploads need Poppler on the server. By default an upload can contain up to 50 pages. Received documents are kept for 365 days by default.
 
 ## Permissions and command line

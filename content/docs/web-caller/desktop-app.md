@@ -15,6 +15,12 @@ The desktop app runs the web caller in its own window on Linux, macOS or Windows
 
 You need an extension and a working web caller to place or receive calls. Closing the window keeps the app in the tray. Choose **Quit** to stop it. A phone link fills the dial field. Press Enter to dial. The shortcut Ctrl+Shift+D, or Command+Shift+D on macOS, dials the selected number on Linux or the copied number on Windows and macOS.
 
+## Print to fax
+
+The app brings a printer named **NeoPBX Fax**. Print from any program to it, and a window shows the pages. Click a page to read it at the window's width. Type or paste the fax number, or pick a recent fax number or a contact, add a note for a cover page if you like, and choose **Send fax**. A notification tells you when the fax went out or why it failed, and opens your sent faxes.
+
+You need a fax box you may send from and an extension. The printer appears once you are signed in to such a phone system, and goes away when you sign out of every phone system or turn off **Fax printer** in **Settings…**. No driver is installed. On Linux and macOS an account that may add printers sets it up by itself; other accounts and Windows ask an administrator once, through **Set up the printer** in the settings. If the printer cannot be taken away again, the settings say so, and **Remove the printer** asks an administrator once. Each account of a computer gets its own printer, and no other account can print through it. Printouts made while the app is closed wait in the print queue until it runs.
+
 ## Start from a terminal
 
 Pass `--hidden` to an installed executable to start in the tray. For example, from a directory containing the Linux AppImage, replace the example filename with the name you downloaded.

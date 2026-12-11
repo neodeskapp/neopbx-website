@@ -14,6 +14,12 @@ Die Desktop-App öffnet das Web-Telefon in einem eigenen Fenster unter Linux, ma
 
 Zum Telefonieren brauchst du eine Nebenstelle und ein eingerichtetes Web-Telefon. Wenn du das Fenster schließt, bleibt die App im Infobereich. Im Menü beendest du sie mit **Beenden**. Ein Telefonlink übernimmt die Nummer ins Wählfeld. Mit Enter rufst du an. Strg+Umschalt+D bzw. auf macOS Befehl+Umschalt+D wählt unter Linux die markierte Nummer und unter Windows oder macOS die zuvor kopierte Nummer.
 
+## Als Fax drucken {#print-to-fax}
+
+Die App bringt einen Drucker namens **NeoPBX Fax** mit. Drucke aus einem beliebigen Programm darauf, und ein Fenster zeigt die Seiten. Klick auf eine Seite, um sie in Fensterbreite zu lesen. Gib die Faxnummer ein oder füge sie ein, oder wähle eine zuletzt genutzte Faxnummer oder einen Kontakt. Ergänze auf Wunsch eine Notiz für ein Deckblatt und wähle **Fax senden**. Eine Benachrichtigung sagt dir, wann das Fax rausging oder warum es scheiterte, und öffnet deine gesendeten Faxe.
+
+Du brauchst ein Faxpostfach, aus dem du senden darfst, und eine Nebenstelle. Der Drucker erscheint, sobald du bei so einer Telefonanlage angemeldet bist, und verschwindet, wenn du dich überall abmeldest oder unter **Einstellungen…** den **Faxdrucker** ausschaltest. Es wird kein Treiber installiert. Unter Linux und macOS richtet ein Konto, das Drucker hinzufügen darf, ihn selbst ein; andere Konten und Windows fragen einmal nach einer Administratorin oder einem Administrator, über **Drucker einrichten** in den Einstellungen. Lässt sich der Drucker nicht wieder entfernen, sagen die Einstellungen das, und **Drucker entfernen** fragt einmal nach einer Administratorin oder einem Administrator. Jedes Konto eines Computers bekommt seinen eigenen Drucker, und kein anderes Konto kann darüber drucken. Was du druckst, während die App geschlossen ist, wartet in der Druckwarteschlange, bis sie läuft.
+
 ## Im Terminal starten {#start-from-a-terminal}
 
 Mit `--hidden` startet die App im Infobereich. Öffne unter Linux zum Beispiel das Verzeichnis mit dem AppImage und ersetze den Dateinamen durch den Namen deiner heruntergeladenen Datei.

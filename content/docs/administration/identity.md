@@ -40,6 +40,18 @@ neopbx oidc set-icon 1 --file icon.svg
 
 People enter their directory username and password in the regular sign-in form. The same lockout rules and NeoPBX authenticator codes apply as with local sign-in. People who use a provider button follow the provider's second-factor rules instead. When a change needs fresh proof of identity, a provider account can reauthenticate with that provider.
 
+## Confirm protected changes
+
+Some changes, such as **Settings > Server** or the sign-in settings, ask people to confirm it is them first. People with a password type it again. People who sign in through a provider confirm there: **Continue** opens a window where the provider signs them in, and the change is saved once the provider confirms. The change stays on the page meanwhile. When the confirmation fails, the dialog says why and offers **Try again**.
+
+NeoPBX accepts the confirmation only when the provider's answer says the person signed in at most five minutes ago. It asks the provider for exactly that: a new sign-in (`prompt=login`) no older than five minutes (`max_age=300`). How providers answer:
+
+- Most providers ask for the password each time.
+- authentik asks once per authentik session for `prompt=login`, and again whenever its own sign-in is older than five minutes. Within five minutes of signing in at authentik, a confirmation goes through without a new password.
+- A provider that ignores both cannot confirm. People then read that the provider did not ask them to sign in again. Signing out at the provider and in again lets them confirm for the next five minutes. Check how the provider handles `prompt=login` and `max_age`.
+
+A person can also add a [passkey](/docs/administration/passkeys) and confirm with it, without the provider. Adding the first one needs a confirmation through the provider.
+
 ## Accounts and roles
 
 Turn on **Create accounts at sign-in** if you want to add new accounts from the provider or directory. An existing account with the same username keeps its own sign-in method. To move local accounts to an OpenID Connect provider, **Link accounts by e-mail address** can link a verified address to a single matching local account. This ends its local password. Accounts with system roles are exempt.

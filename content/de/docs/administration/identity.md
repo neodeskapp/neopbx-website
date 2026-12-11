@@ -39,6 +39,18 @@ neopbx oidc set-icon 1 --file icon.svg
 
 Benutzer geben ihren Benutzernamen und ihr Passwort aus dem Verzeichnisdienst im normalen Anmeldeformular ein. Sperren und Authenticator-Codes von NeoPBX gelten wie bei der lokalen Anmeldung. Wer über die Schaltfläche eines Anbieters einsteigt, folgt dessen Regeln zum zweiten Faktor. Wenn eine Änderung eine erneute Bestätigung verlangt, kann sich ein Anbieterkonto erneut beim Anbieter anmelden.
 
+## Geschützte Änderungen bestätigen {#confirm-protected-changes}
+
+Manche Änderungen, etwa unter **Einstellungen > Server** oder bei den Anmeldeeinstellungen, verlangen zuerst eine Bestätigung, dass du es bist. Wer ein Passwort hat, gibt es noch einmal ein. Wer sich über einen Anbieter anmeldet, bestätigt dort: **Weiter** öffnet ein Fenster, in dem der Anbieter die Person anmeldet, und die Änderung wird gespeichert, sobald der Anbieter bestätigt. Die Änderung bleibt so lange auf der Seite. Scheitert die Bestätigung, sagt der Dialog warum und bietet **Erneut versuchen** an.
+
+NeoPBX nimmt die Bestätigung nur an, wenn die Antwort des Anbieters sagt, dass sich die Person vor höchstens fünf Minuten angemeldet hat. Genau das verlangt NeoPBX vom Anbieter: eine neue Anmeldung (`prompt=login`), die nicht älter als fünf Minuten ist (`max_age=300`). So antworten die Anbieter:
+
+- Die meisten Anbieter fragen jedes Mal nach dem Passwort.
+- authentik fragt bei `prompt=login` einmal pro authentik-Sitzung und wieder, sobald die eigene Anmeldung älter als fünf Minuten ist. Innerhalb von fünf Minuten nach der Anmeldung bei authentik geht eine Bestätigung ohne neues Passwort durch.
+- Ein Anbieter, der beides übergeht, kann nicht bestätigen. Die Person liest dann, dass der Anbieter sie nicht erneut nach der Anmeldung gefragt hat. Nach einer Abmeldung beim Anbieter und einer neuen Anmeldung dort klappt die Bestätigung für die nächsten fünf Minuten. Prüfe, wie der Anbieter `prompt=login` und `max_age` behandelt.
+
+Eine Person kann auch einen [Passkey](/docs/administration/passkeys) hinzufügen und damit ohne den Anbieter bestätigen. Für den ersten Passkey braucht es eine Bestätigung über den Anbieter.
+
 ## Konten und Rollen {#accounts-and-roles}
 
 Schalte **Konten bei der Anmeldung anlegen** ein, wenn NeoPBX neue Konten aus dem Anbieter oder Verzeichnisdienst anlegen soll. Ein vorhandenes Konto mit demselben Benutzernamen behält seine eigene Anmeldemethode. Mit **Konten über die E-Mail-Adresse verknüpfen** kannst du lokale Konten zu einem OpenID-Connect-Anbieter umziehen. Eine bestätigte Adresse muss dazu zu genau einem lokalen Konto passen. Dessen lokales Passwort endet. Konten mit Systemrollen sind ausgenommen.

@@ -1,7 +1,7 @@
 ---
 title: Ereignisprotokoll
 description: Finde Warnungen und Fehler des Servers, exportiere gefilterte Ereignisse und stelle die Aufbewahrung ein.
-order: 11
+order: 12
 ---
 
 Das Ereignisprotokoll zeigt Vorgänge auf dem Server, etwa Änderungen der Asterisk-Verbindung und fehlgeschlagene Hintergrundaufgaben. Aktionen von Personen und Konten findest du im [Audit-Log](/docs/administration/audit-log).

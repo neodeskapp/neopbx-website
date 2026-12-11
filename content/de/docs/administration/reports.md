@@ -1,7 +1,7 @@
 ---
 title: Berichte und geplante Exporte
 description: Erstelle Anruf- und Warteschlangenberichte, lade CSV oder PDF herunter und verschicke Berichte nach Zeitplan.
-order: 10
+order: 11
 ---
 
 Berichte werten die Anrufliste für Nebenstellen, Trunks, Warteschlangen, Agenten und Ringgruppen aus. Du siehst beispielsweise Anrufzahlen, Wartezeiten, angenommene und abgebrochene Anrufe sowie Rückrufe.

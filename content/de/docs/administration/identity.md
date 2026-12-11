@@ -47,7 +47,9 @@ NeoPBX nimmt die Bestätigung nur an, wenn die Antwort des Anbieters sagt, dass 
 
 - Die meisten Anbieter fragen jedes Mal nach dem Passwort.
 - authentik fragt bei `prompt=login` einmal pro authentik-Sitzung und wieder, sobald die eigene Anmeldung älter als fünf Minuten ist. Innerhalb von fünf Minuten nach der Anmeldung bei authentik geht eine Bestätigung ohne neues Passwort durch.
-- Ein Anbieter, der beides übergeht, kann nicht bestätigen. Die Person liest dann, dass der Anbieter sie nicht erneut nach der Anmeldung gefragt hat. Nach einer Abmeldung beim Anbieter und einer neuen Anmeldung dort klappt die Bestätigung für die nächsten fünf Minuten. Prüfe, wie der Anbieter `prompt=login` und `max_age` behandelt.
+- Ein Anbieter, der beides übergeht, kann nicht bestätigen. Die Person liest dann, dass der Anbieter sie nicht erneut nach der Anmeldung gefragt hat. Nach einer Abmeldung beim Anbieter und einer neuen Anmeldung dort klappt die Bestätigung für die nächsten fünf Minuten.
+
+[Deinen Anmeldeanbieter prüfen](/docs/administration/provider-check) sagt, wie du das testest, was Microsoft Entra ID braucht und wo authentik, Keycloak und Entra ID jede Bestätigung zeigen.
 
 Eine Person kann auch einen [Passkey](/docs/administration/passkeys) hinzufügen und damit ohne den Anbieter bestätigen. Für den ersten Passkey braucht es eine Bestätigung über den Anbieter.
 

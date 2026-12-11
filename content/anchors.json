@@ -33,6 +33,14 @@
 		"sign-in-with-a-passkey",
 		"manage-your-keys"
 	],
+	"administration/provider-check": [
+		"what-neopbx-asks-for",
+		"test-it",
+		"authentik",
+		"keycloak",
+		"microsoft-entra-id",
+		"when-the-provider-cannot-confirm"
+	],
 	"administration/reports": [
 		"run-and-export-a-report",
 		"permissions-and-command-line"

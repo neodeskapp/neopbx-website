@@ -1,7 +1,7 @@
 ---
 title: Use a passkey
 description: Add a passkey or security key, use it to sign in and manage the keys registered to your account.
-order: 9
+order: 10
 icon: vpn_key
 related: /docs/administration/sign-in, /docs/getting-started/install
 ---

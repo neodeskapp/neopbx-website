@@ -48,7 +48,9 @@ NeoPBX accepts the confirmation only when the provider's answer says the person 
 
 - Most providers ask for the password each time.
 - authentik asks once per authentik session for `prompt=login`, and again whenever its own sign-in is older than five minutes. Within five minutes of signing in at authentik, a confirmation goes through without a new password.
-- A provider that ignores both cannot confirm. People then read that the provider did not ask them to sign in again. Signing out at the provider and in again lets them confirm for the next five minutes. Check how the provider handles `prompt=login` and `max_age`.
+- A provider that ignores both cannot confirm. People then read that the provider did not ask them to sign in again. Signing out at the provider and in again lets them confirm for the next five minutes.
+
+[Check your sign-in provider](/docs/administration/provider-check) says how to test this, what Microsoft Entra ID needs, and where authentik, Keycloak and Entra ID show each confirmation.
 
 A person can also add a [passkey](/docs/administration/passkeys) and confirm with it, without the provider. Adding the first one needs a confirmation through the provider.
 

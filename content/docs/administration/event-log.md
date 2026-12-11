@@ -1,7 +1,7 @@
 ---
 title: Event log
 description: Find server warnings and errors, export filtered events and set how long logs are kept.
-order: 11
+order: 12
 icon: history
 ---
 

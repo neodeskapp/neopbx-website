@@ -1,7 +1,7 @@
 ---
 title: Einen Passkey nutzen
 description: Füge einen Passkey oder Sicherheitsschlüssel hinzu, melde dich damit an und verwalte die Schlüssel deines Kontos.
-order: 9
+order: 10
 ---
 
 Öffne die Konsole unter ihrem Hostnamen mit HTTPS, um Passkeys zu nutzen. Ein Passkey gehört zu diesem Hostnamen. Hat ein Administrator unter **Einstellungen** und **Allgemein** eine **Konsolenadresse** gesetzt, öffne die Konsole unter dieser Adresse, wenn du einen Passkey hinzufügst oder nutzt.

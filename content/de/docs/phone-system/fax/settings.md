@@ -6,7 +6,9 @@ order: 3
 
 Die Faxeinstellungen stehen in der Konsole unter **Einstellungen**, **Mail und Fax**, oder in `neopbx fax settings` und `neopbx fax settings-set`. Ändern braucht `server.config`.
 
-Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Faxe aufbewahren, Tage** und **Text des Deckblatts**. **Fax per Mail** und **Erweitert** sind zugeklappt; der Kopf von **Erweitert** nennt jede Einstellung darin, die nicht auf ihrem Standard steht.
+Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Weiterleiten per Mail**, **Faxe aufbewahren, Tage** und **Text des Deckblatts**. **Fax per Mail** und **Erweitert** sind zugeklappt; der Kopf von **Erweitert** nennt jede Einstellung darin, die nicht auf ihrem Standard steht.
+
+![Die Faxeinstellungen](shot:docs-fax-settings-de)
 
 ## Einstellungen {#settings}
 
@@ -25,6 +27,8 @@ Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Faxe aufbewah
 | Größte Datei in MB, Höchstens Seiten einer Datei | `max_upload_bytes`, `max_pages` | 20 MB, 50 | Die größte Datei und die meisten Seiten eines Faxes zum Senden, 1 bis 50 MB und 1 bis 200 Seiten. |
 | Faxe pro Person in 10 Minuten | `max_faxes_per_10_minutes` | 30 | Faxe, die eine Person in 10 Minuten aus der Konsole oder über die API senden darf. |
 
+Alles ab **Horchzeit in Sekunden** steht unter **Erweitert**, zusammen mit den beiden Grenzen für das Weiterleiten unten.
+
 Die Vorlage des Deckblatts nimmt `{to_name}`, `{to_number}`, `{from_name}`, `{from_extension}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` und `{note}`. Eine Zeile, deren Platzhalter alle leer sind, fällt weg.
 
 Lass zum Beispiel nur neue Durchwahlnummern horchen:
@@ -35,16 +39,16 @@ neopbx fax settings-set --detect-new-numbers direct
 
 ## Weiterleiten per Mail {#forwarding-by-mail}
 
-Leute leiten ein Fax aus dem geöffneten Fax als PDF weiter. Wohin es darf, ist eine Einstellung des Servers. Die Konsole hat dafür noch keinen Schalter; ändere sie mit der Kommandozeile unten oder über die API (`PATCH /api/fax/settings`):
+Wer ein Fax liest, kann es als PDF weitermailen. **Weiterleiten per Mail** legt fest, wohin es darf: **An jede Adresse**, **Nur an diese Domains** mit der Liste unter **Domains**, eine pro Zeile, oder **Aus**. Eine Domain darf Umlaute enthalten, etwa `bücher.example`; eine Adresse passt in beiden Schreibweisen. Die beiden Grenzen stehen unter **Erweitert**.
 
-| Einstellung | Standard | Was sie tut |
-|---|---|---|
-| `forward` | `any` | An jede Adresse (`any`), nur an Adressen der genannten Domains (`domains`) oder `off` |
-| `forward_domains` | leer | Die Domains für `domains`, höchstens 50 |
-| `forward_addresses` | 5 | Adressen pro Weiterleitung, 1 bis 20 |
-| `forwards_per_hour` | 20 | Weiterleitungen pro Person und Stunde, 1 bis 1000 |
+| In der Konsole | Einstellung | Standard | Was sie tut |
+|---|---|---|---|
+| Weiterleiten per Mail | `forward` | `any` | An jede Adresse (`any`), nur an Adressen der genannten Domains (`domains`) oder `off` |
+| Domains | `forward_domains` | leer | Die Domains für `domains`, höchstens 50 |
+| Adressen pro Weiterleitung | `forward_addresses` | 5 | Adressen pro Weiterleitung, 1 bis 20 |
+| Weiterleitungen pro Person und Stunde | `forwards_per_hour` | 20 | Weiterleitungen pro Person und Stunde, 1 bis 1000 |
 
-Zum Beispiel nur an die eigene Domain:
+Dasselbe mit der Kommandozeile, zum Beispiel nur an die eigene Domain:
 
 ```bash
 neopbx fax settings-set --forward domains --forward-domains fernhill.example

@@ -7,7 +7,7 @@ icon: tune
 
 The fax settings are under **Settings**, **Mail and fax** in the console, or `neopbx fax settings` and `neopbx fax settings-set`. Changing them needs `server.config`.
 
-On top are what admins change: **New numbers take faxes**, **Keep faxes for days** and **Cover page text**. **Mail to fax** and **Advanced** are closed; the head of **Advanced** names every setting in it that is not at its default.
+On top are what admins change: **New numbers take faxes**, **Forwarding by mail**, **Keep faxes for days** and **Cover page text**. **Mail to fax** and **Advanced** are closed; the head of **Advanced** names every setting in it that is not at its default.
 
 ![The fax settings](shot:docs-fax-settings)
 
@@ -28,6 +28,8 @@ On top are what admins change: **New numbers take faxes**, **Keep faxes for days
 | Largest file in MB, Most pages of a file | `max_upload_bytes`, `max_pages` | 20 MB, 50 | The largest file and the most pages a fax to send may have, 1 to 50 MB and 1 to 200 pages. |
 | Faxes per person in 10 minutes | `max_faxes_per_10_minutes` | 30 | Faxes a person may send from the console or the API in 10 minutes. |
 
+Everything from **Listening time in seconds** down is under **Advanced**, together with the two forwarding limits below.
+
 The cover page template takes `{to_name}`, `{to_number}`, `{from_name}`, `{from_extension}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` and `{note}`. A line whose placeholders are all empty is left out.
 
 Turn on listening for new numbers only for direct numbers, for example:
@@ -38,16 +40,16 @@ neopbx fax settings-set --detect-new-numbers direct
 
 ## Forwarding by mail
 
-People forward a fax as PDF from the opened fax. Where it may go is a server setting. The console has no control for it yet; change it with the command line below or the API (`PATCH /api/fax/settings`):
+Whoever reads a fax can mail it on as a PDF. **Forwarding by mail** decides where it may go: **To any address**, **Only to these domains** with the list of **Domains**, one per line, or **Off**. A domain may be written with non-ASCII letters, such as `bücher.example`; an address matches it in either form. The two limits are under **Advanced**.
 
-| Setting | Default | What it does |
-|---|---|---|
-| `forward` | `any` | `any` address, only addresses of the `domains` listed, or `off` |
-| `forward_domains` | empty | The domains for `domains`, at most 50 |
-| `forward_addresses` | 5 | Addresses per forward, 1 to 20 |
-| `forwards_per_hour` | 20 | Forwards per person and hour, 1 to 1000 |
+| In the console | Setting | Default | What it does |
+|---|---|---|---|
+| Forwarding by mail | `forward` | `any` | `any` address, only addresses of the `domains` listed, or `off` |
+| Domains | `forward_domains` | empty | The domains for `domains`, at most 50 |
+| Addresses per forward | `forward_addresses` | 5 | Addresses per forward, 1 to 20 |
+| Forwards per person and hour | `forwards_per_hour` | 20 | Forwards per person and hour, 1 to 1000 |
 
-For example, only to your own domain:
+The same with the command line, for example only to your own domain:
 
 ```bash
 neopbx fax settings-set --forward domains --forward-domains fernhill.example

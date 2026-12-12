@@ -605,8 +605,18 @@
         },
         {
           "wait": 1200
+        },
+        {
+          "click": "text=+49 30 23125 993"
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-phones",
@@ -1432,7 +1442,7 @@
         "x": 300,
         "y": 70,
         "width": 760,
-        "height": 300
+        "height": 358
       }
     },
     {
@@ -1454,15 +1464,12 @@
       ],
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 3300
       },
       "scale": 2,
       "steps": [
         {
           "waitFor": ".person-fax"
-        },
-        {
-          "scroll": ".person-fax"
         },
         {
           "wait": 800
@@ -1492,15 +1499,12 @@
       ],
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 2200
       },
       "scale": 2,
       "steps": [
         {
           "waitFor": ".line-fax"
-        },
-        {
-          "scroll": ".line-fax"
         },
         {
           "wait": 800
@@ -1600,8 +1604,18 @@
         },
         {
           "wait": 1200
+        },
+        {
+          "click": "text=+49 30 23125 993"
+        },
+        {
+          "wait": 1500
         }
-      ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
     },
     {
       "name": "docs-fax-live-de",
@@ -1669,7 +1683,7 @@
         "x": 300,
         "y": 70,
         "width": 760,
-        "height": 300
+        "height": 358
       }
     },
     {
@@ -1691,15 +1705,12 @@
       ],
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 3300
       },
       "scale": 2,
       "steps": [
         {
           "waitFor": ".person-fax"
-        },
-        {
-          "scroll": ".person-fax"
         },
         {
           "wait": 800
@@ -1729,15 +1740,12 @@
       ],
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 2200
       },
       "scale": 2,
       "steps": [
         {
           "waitFor": ".line-fax"
-        },
-        {
-          "scroll": ".line-fax"
         },
         {
           "wait": 800

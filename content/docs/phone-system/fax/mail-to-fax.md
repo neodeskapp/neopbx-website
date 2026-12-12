@@ -10,7 +10,7 @@ With mail to fax, a person sends a fax by mailing the document to an address of 
 ## Set it up
 
 1. Create a mailbox for faxes at your mail server, for example `fax@` your domain. If the mail server can deliver `fax+<anything>@` to it, people can put the number in the address.
-2. In the console, open **Settings**, **Mail and fax** and fill in the mailbox under mail to fax: host, port, security, user name, password and folder. Check it, then turn it on.
+2. In the console, open **Settings**, **Mail and fax** and fill in the mailbox under **Mail to fax**: host, port, security, user name, password and folder. Check it, then turn it on.
 3. Decide how NeoPBX proves the sender (below), and where the number goes: in the address (`fax+03023125417@` your domain) or as the whole subject.
 4. Each person finds their address, with their secret if secrets are on, in the form to send a fax, or with:
 

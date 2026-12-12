@@ -42,7 +42,7 @@ NeoPBX versucht ein Fax von selbst noch einmal, wenn der Grund vorübergehen kan
 | Der Absender darf aus dieser Box nicht mehr senden. | Nein | Der Absender hat den Zugriff auf das Postfach verloren oder wurde deaktiviert, nachdem das Fax in die Warteschlange ging. |
 | Die Faxgeräte konnten das Fax nicht abschließen. | Ja | Alles andere, was Asterisk meldet; `neopbx fax show <id>` zeigt seine Worte unter `detail`. |
 
-Nach dem letzten Versuch bleibt ein Fax fehlgeschlagen. **Erneut senden** sendet es ganz, mit neuen Versuchen.
+Nach dem letzten Versuch bleibt ein Fax fehlgeschlagen. **Noch mal senden** sendet es ganz, mit neuen Versuchen.
 
 ## Empfangene Faxe {#received-faxes}
 

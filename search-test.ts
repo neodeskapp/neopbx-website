@@ -42,7 +42,8 @@ const CASES: Record<string, [string, string][]> = {
 		['screen reader', '/docs/development/design/accessibility/#screen-reader-checklist'],
 		['fax problems', '/docs/phone-system/fax/problems/'],
 		['mail to fax', '/docs/phone-system/fax/mail-to-fax/'],
-		['send a fax', '/docs/web-caller/fax/']
+		['send a fax', '/docs/web-caller/fax/'],
+		['printouts waiting', '/docs/web-caller/desktop-app/#when-the-sender-did-not-open']
 	],
 	'/de/docs/': [
 		['Lizenz', '/de/docs/project/license/'],

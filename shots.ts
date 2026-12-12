@@ -208,27 +208,42 @@ async function callApi(context: Context, calls: [string, string, unknown?][]) {
 	const page = await context.newPage();
 	try {
 		await page.goto(BASE + '/login');
-		const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-			const bootstrap = await fetch('/api/console/bootstrap');
-			if (!bootstrap.ok) return bootstrap.status;
-			const { data } = await bootstrap.json();
-			for (const [method, target, body] of calls) {
-				const response = await fetch(target, {
-					method,
-					headers: { 'X-CSRF-Token': data.csrf_token, 'Content-Type': 'application/json' },
-					body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
-					// page.evaluate has no timeout of its own, so a request that hangs ends here
-					signal: AbortSignal.timeout(15000)
-				}).catch(() => null);
-				if (!response) return `${method} ${target} gave no answer in 15 s`;
-				if (!response.ok) return response.status;
+		// A signed-in session is sent on from /login, which would end the evaluate below midway:
+		// wait for the page to settle, and run it again if a navigation still interrupts it
+		let failed: number | string = 'no answer';
+		for (let attempt = 0; attempt < 3; attempt++) {
+			await page.waitForLoadState('networkidle');
+			try {
+				failed = await runCalls(page, calls);
+				break;
+			} catch (err) {
+				if (!/context was destroyed|navigat/i.test((err as Error).message)) throw err;
 			}
-			return 0;
-		}, calls);
+		}
 		if (failed) throw new Error(typeof failed === 'string' ? `Shot API request failed: ${failed}.` : `Shot API request failed (HTTP ${failed}).`);
 	} finally {
 		await page.close();
 	}
+}
+
+async function runCalls(page: PwPage, calls: [string, string, unknown?][]): Promise<number | string> {
+	return page.evaluate(async (calls: [string, string, unknown?][]) => {
+		const bootstrap = await fetch('/api/console/bootstrap');
+		if (!bootstrap.ok) return bootstrap.status;
+		const { data } = await bootstrap.json();
+		for (const [method, target, body] of calls) {
+			const response = await fetch(target, {
+				method,
+				headers: { 'X-CSRF-Token': data.csrf_token, 'Content-Type': 'application/json' },
+				body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
+				// page.evaluate has no timeout of its own, so a request that hangs ends here
+				signal: AbortSignal.timeout(15000)
+			}).catch(() => null);
+			if (!response) return `${method} ${target} gave no answer in 15 s`;
+			if (!response.ok) return response.status;
+		}
+		return 0;
+	}, calls);
 }
 
 async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {

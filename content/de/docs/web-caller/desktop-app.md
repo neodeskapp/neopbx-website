@@ -16,9 +16,32 @@ Zum Telefonieren brauchst du eine Nebenstelle und ein eingerichtetes Web-Telefon
 
 ## Als Fax drucken {#print-to-fax}
 
-Die App bringt einen Drucker namens **NeoPBX Fax** mit. Drucke aus einem beliebigen Programm darauf, und ein Fenster zeigt die Seiten. Klick auf eine Seite, um sie in Fensterbreite zu lesen. Gib die Faxnummer ein oder füge sie ein, oder wähle eine zuletzt genutzte Faxnummer oder einen Kontakt. Ergänze auf Wunsch eine Notiz für ein Deckblatt und wähle **Fax senden**. Eine Benachrichtigung sagt dir, wann das Fax rausging oder warum es scheiterte, und öffnet deine gesendeten Faxe.
+Die App bringt einen Drucker namens **NeoPBX Fax** mit. So faxt du aus jedem Programm, das drucken kann.
 
-Du brauchst ein Faxpostfach, aus dem du senden darfst, und eine Nebenstelle. Der Drucker erscheint, sobald du bei so einer Telefonanlage angemeldet bist, und verschwindet, wenn du dich überall abmeldest oder unter **Einstellungen…** den **Faxdrucker** ausschaltest. Es wird kein Treiber installiert. Unter Linux und macOS richtet ein Konto, das Drucker hinzufügen darf, ihn selbst ein; andere Konten und Windows fragen einmal nach einer Administratorin oder einem Administrator, über **Drucker einrichten** in den Einstellungen. Lässt sich der Drucker nicht wieder entfernen, sagen die Einstellungen das, und **Drucker entfernen** fragt einmal nach einer Administratorin oder einem Administrator. Jedes Konto eines Computers bekommt seinen eigenen Drucker, und kein anderes Konto kann darüber drucken. Was du druckst, während die App geschlossen ist, wartet in der Druckwarteschlange, bis sie läuft.
+1. Druck und wähl den Drucker **NeoPBX Fax**. Wähl das Papier wie für einen Brief.
+2. Die App kommt nach vorn, mit dem Fax-Sendeformular des Web-Telefons und den gedruckten Seiten darin, egal welchen Reiter sie gerade zeigt. Ein Anruf läuft weiter.
+3. Prüf die Seiten. Wähl eine, um sie groß zu lesen.
+4. Gib die Faxnummer oder den Namen eines Kontakts ein und füg ein Deckblatt hinzu, wenn du eins willst.
+5. Wähl **2 Seiten senden**; die Schaltfläche zählt die Seiten.
+
+Eine Benachrichtigung sagt, wann das Fax raus ist, oder warum es scheiterte und was du tun kannst. Wähl sie, um das Fax im Reiter **Fax** zu öffnen. Das Formular funktioniert wie unter [Ein Fax senden](/docs/web-caller/fax#send-a-fax).
+
+### Wenn sich das Formular nicht geöffnet hat {#when-the-sender-did-not-open}
+
+Nichts, was du druckst, wird von selbst gesendet, und nichts geht verloren, wenn das Formular zugeht:
+
+- Ein zweiter Ausdruck wartet, solange das Formular offen ist. Das Formular sagt „1 weiterer Ausdruck wartet“ und bietet **Seiten zu diesem Fax hinzufügen** für ein Dokument, das in Teilen gedruckt wurde.
+- Schließt du das Formular, warten seine Ausdrucke wieder.
+- Ausdrucke, die du gemacht hast, während die App geschlossen oder du abgemeldet warst, warten auch. Eine Benachrichtigung sagt, wie viele warten, etwa „2 Ausdrucke warten“, und warum, wenn die App es weiß: „Melde dich bei Fernhill IT an, um dieses Fax zu senden. Die Seiten bleiben hier.“ oder „Fernhill IT ist gerade nicht erreichbar.“ Das Menü im Infobereich nennt sie auch.
+- Der Reiter **Fax** zeigt eine Zeile wie „2 Ausdrucke warten seit 08:15“ mit **Öffnen** und **Verwerfen**. **Verwerfen** fragt vorher.
+- Beendest du NeoPBX, während Ausdrucke warten, fragt die App vorher: **Zurück** behält sie, **Beenden und verwerfen** löscht sie.
+- Ausdrucke, die beim Abmelden noch warteten, bietet die App bei der nächsten Anmeldung in diesem Computerkonto an, auch wenn sich dort jemand anderes bei NeoPBX anmeldet.
+
+Wartende Ausdrucke bleiben nur, solange die App läuft. Ein Absturz, oder unter Windows und Linux das Herunterfahren oder Abmelden vom Computer, verliert sie ohne Meldung.
+
+### Den Drucker einrichten {#set-up-the-printer}
+
+Du brauchst ein Faxpostfach, aus dem du senden darfst, und eine Nebenstelle. Der Drucker erscheint, sobald du bei so einer Telefonanlage angemeldet bist. Unter **Einstellungen…** schaltest du den **Faxdrucker** aus. Es wird kein Treiber installiert. Unter Linux und macOS richtet ein Konto, das Drucker hinzufügen darf, ihn selbst ein; andere Konten und Windows fragen einmal nach einer Administratorin oder einem Administrator, über **Drucker einrichten** in den Einstellungen. Lässt sich der Drucker nicht wieder entfernen, sagen die Einstellungen das, und **Drucker entfernen** fragt einmal nach einer Administratorin oder einem Administrator. Jedes Konto eines Computers bekommt seinen eigenen Drucker, und kein anderes Konto kann darüber drucken.
 
 ## Im Terminal starten {#start-from-a-terminal}
 

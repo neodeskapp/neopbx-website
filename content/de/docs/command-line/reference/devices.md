@@ -13,6 +13,8 @@ Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx d
 
 Add a device; its SIP password is shown this once.
 
+One account adds at most 100 devices an hour, through every session and API token of the account; past that the server answers device_add_limited.
+
 ```text quoted
 neopbx devices create --extension EXTENSION --name NAME [flags]
 ```
@@ -118,6 +120,8 @@ neopbx devices list --extension 5
 
 Give a device a new SIP password and show it.
 
+Counts against the same hourly limit as neopbx devices password.
+
 ```text quoted
 neopbx devices new-password <id> [flags]
 ```
@@ -135,6 +139,8 @@ neopbx devices new-password 9 --yes --value sip_password
 ## neopbx devices password
 
 Show a device's SIP password.
+
+One account gets at most 30 SIP logins an hour, through every session and API token of the account: this, new-password, and a phone's URL or window once per device its file can hold. Past that the server answers password_reveal_limited and says in how many minutes it can go on. Each one is written to the audit log.
 
 ```text quoted
 neopbx devices password <id> [flags]

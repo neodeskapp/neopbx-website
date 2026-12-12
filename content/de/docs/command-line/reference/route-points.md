@@ -1,7 +1,7 @@
 ---
 title: neopbx route-points
 description: 8 Befehle. Routingpunkte verwalten und wartende Anrufe weiterleiten.
-order: 51
+order: 54
 quoted: true
 ---
 

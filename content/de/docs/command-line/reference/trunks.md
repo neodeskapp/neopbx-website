@@ -1,6 +1,6 @@
 ---
 title: neopbx trunks
-description: 10 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
+description: 14 Befehle. SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
 order: 24
 quoted: true
 ---
@@ -8,6 +8,32 @@ quoted: true
 SIP-Trunks, Anbietervorlagen und die Freigabe von Trunks für Abteilungen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx trunks --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx trunks called-places
+
+Show where a line's last calls carried the called number.
+
+The request, To and P-Called-Party-ID of the last inbound calls, and the place the number was read from.
+
+```text quoted
+neopbx trunks called-places <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the line's id, from neopbx trunks list |
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission trunk.edit; only reads. Calls `GET /api/trunks/{id}/called-places`.
+
+```bash quoted
+neopbx trunks called-places 2
+```
 
 ## neopbx trunks create
 
@@ -87,6 +113,30 @@ Needs the permission trunk.edit; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx trunks departments 2 --departments '[{"department_id":"1"}]'
+```
+
+## neopbx trunks history
+
+List when a trunk went down and came back up.
+
+```text quoted
+neopbx trunks history <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the trunk's id, from neopbx trunks list |
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission trunk.view; only reads. Calls `GET /api/trunks/{id}/history`.
+
+```bash quoted
+neopbx trunks history 2
 ```
 
 ## neopbx trunks list
@@ -186,6 +236,26 @@ Needs the permission trunk.view; only reads. Calls `GET /api/trunks/{id}`.
 neopbx trunks show 2
 ```
 
+## neopbx trunks states
+
+List the state of every trunk: up, down with the reason, off, and since when.
+
+```text quoted
+neopbx trunks states [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission trunk.view; only reads. Calls `GET /api/trunks/states`.
+
+```bash quoted
+neopbx trunks states
+```
+
 ## neopbx trunks status
 
 Show whether a trunk is registered, reachable and how many calls it carries.
@@ -202,6 +272,26 @@ Needs the permission trunk.view; only reads. Calls `GET /api/trunks/{id}/status`
 
 ```bash quoted
 neopbx trunks status 2
+```
+
+## neopbx trunks test
+
+Test a trunk's connection and say what failed first.
+
+Looks up the provider's address, has Asterisk send the registration again and waits up to eight seconds for the provider. Nothing is dialled.
+
+```text quoted
+neopbx trunks test <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the trunk's id, from neopbx trunks list |
+
+Needs the permission trunk.edit; changes something, so the token needs read and write access; runs something on the server or a phone. Calls `POST /api/trunks/{id}/test`.
+
+```bash quoted
+neopbx trunks test 2
 ```
 
 ## neopbx trunks update

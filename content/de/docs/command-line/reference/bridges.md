@@ -1,7 +1,7 @@
 ---
 title: neopbx bridges
 description: 9 Befehle. Telefonanlagen verbinden und Rufnummernbereiche freigeben.
-order: 56
+order: 59
 quoted: true
 ---
 

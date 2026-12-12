@@ -1,7 +1,7 @@
 ---
 title: neopbx voicemail
 description: 23 Befehle. Mailboxen, Nachrichten, Ansagen und Abhöreinstellungen verwalten.
-order: 47
+order: 50
 quoted: true
 ---
 

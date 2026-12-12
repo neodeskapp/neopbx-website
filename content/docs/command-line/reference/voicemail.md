@@ -1,7 +1,7 @@
 ---
 title: neopbx voicemail
 description: 23 commands. Voicemail: boxes, messages, greetings and the settings.
-order: 47
+order: 50
 quoted: true
 icon: mail
 ---

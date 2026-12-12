@@ -1,6 +1,6 @@
 ---
 title: neopbx emergency
-description: 7 Befehle. Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
+description: 8 Befehle. Der Notrufweg und die Telefonie-Einstellungen für Land, Ortsvorwahl und Aufbewahrung der Anrufliste.
 order: 27
 quoted: true
 ---
@@ -50,6 +50,20 @@ Needs the permission route.view; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx emergency dry-run --extension 5 --number 112
+```
+
+## neopbx emergency numbers
+
+Show the server's emergency numbers and every form it takes them in.
+
+```text quoted
+neopbx emergency numbers [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/emergency/numbers`.
+
+```bash quoted
+neopbx emergency numbers
 ```
 
 ## neopbx emergency set

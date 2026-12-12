@@ -1,7 +1,7 @@
 ---
 title: neopbx bridges
 description: 9 commands. Bridges to other phone systems: pairing codes, the prefix to dial, what calls from there reach, their state.
-order: 56
+order: 59
 quoted: true
 icon: hub
 ---

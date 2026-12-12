@@ -1,6 +1,6 @@
 ---
 title: neopbx settings
-description: 15 Befehle. Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail.
+description: 17 Befehle. Allgemeine Einstellungen, Netzwerk, Darstellung, Anmeldung und Mail.
 order: 15
 quoted: true
 ---
@@ -247,6 +247,40 @@ Needs the permission server.config; changes something, so the token needs read a
 
 ```bash quoted
 neopbx settings picture-upload logo --content-type image/svg+xml --data-base64 "$(base64 -w0 logo.svg)"
+```
+
+## neopbx settings push-relay
+
+Show the mobile push relay settings and delivery status.
+
+```text quoted
+neopbx settings push-relay [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/settings/push-relay`.
+
+## neopbx settings push-relay-set
+
+Change the mobile push relay settings.
+
+```text quoted
+neopbx settings push-relay-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--mode MODE` | default, off or own |
+| `--relay-url RELAY_URL` | HTTPS origin of your relay |
+| `--register` | register this server with the relay now |
+| `--registration-key-stdin` | read the registration key from standard input (its first line), so it stays out of the command line |
+| `--registration-key-fd N` | read the registration key from the open file descriptor N, 3 or higher (its first line) |
+| `--registration-key REGISTRATION_KEY` | registration key for a closed relay |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/settings/push-relay`.
+
+```bash quoted
+neopbx settings push-relay-set --mode off
+neopbx settings push-relay-set --mode own --relay-url https://relay.example.com --register true --registration-key-stdin
 ```
 
 ## neopbx settings theme-create

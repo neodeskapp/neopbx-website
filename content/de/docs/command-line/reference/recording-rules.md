@@ -1,7 +1,7 @@
 ---
 title: neopbx recording-rules
 description: 5 Befehle. Aufzeichnungsregeln mit Hinweisen und Aufbewahrung festlegen.
-order: 46
+order: 48
 quoted: true
 ---
 

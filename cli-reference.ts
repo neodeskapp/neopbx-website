@@ -101,7 +101,18 @@ const GERMAN: Record<string, string> = {
 	'reports': 'Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren',
 	'report-schedules': 'Berichte nach Zeitplan per Mail verschicken',
 	'event-log': 'Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen',
-	'chat': 'Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten'
+	'chat': 'Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten',
+	'my-devices': 'Deine eigenen Geräte: die Browser, Desktop-Apps und Telefon-Apps, mit denen du telefonierst, und die Tischtelefone deiner Nebenstelle',
+	'my-calls': 'Deine laufenden Anrufe auf all deinen Geräten und das Verschieben eines Anrufs auf ein anderes deiner Geräte',
+	speech: 'Transkripte, Zusammenfassungen und die Sprach-Engines: die lokale Engine und ein OpenAI-kompatibler Dienst',
+	lookup: 'Anbieter für die Nummernsuche: die Systeme, die der Server fragt, wem eine Nummer gehört, NeoDesk zuerst',
+	'live-chat': 'Das Live-Chat-Widget auf Websites: Widgets, ihr Einbettungscode, Besucher und Besuchersperren je Abteilung',
+	updates: 'Updates des Servers: was verfügbar ist, eine signierte Version installieren, der Kanal',
+	storage: 'Was der Server auf der Festplatte behält, wie lange und wie voll die Festplatten sind',
+	alerts: 'Systembenachrichtigungen: welche Ereignisse des Ereignisprotokolls an die Admins gemailt werden',
+	'mail-templates': 'Die Texte der Mails, die der Server sendet, je Mail und Sprache',
+	standby: 'Der Standby-Server: die Rolle, die Einstellungen, ein Abgleich und eine Übernahme',
+	discord: 'Discord-Sprachkanäle, die Anrufer wählen können: die Bots, die Kanäle und wer sich einwählen darf'
 };
 
 // The icon of each group's page, from src/icons: the icon of the console's page on the same
@@ -171,7 +182,18 @@ const ICONS: Record<string, string> = {
 	'reports': 'bar_chart',
 	'report-schedules': 'schedule',
 	'event-log': 'history',
-	'chat': 'chat'
+	'chat': 'chat',
+	'my-devices': 'devices',
+	'my-calls': 'swap_vert',
+	speech: 'translate',
+	lookup: 'search',
+	'live-chat': 'forum',
+	updates: 'update',
+	storage: 'hard_drive',
+	alerts: 'notifications_active',
+	'mail-templates': 'mail',
+	standby: 'dns',
+	discord: 'groups'
 };
 
 /** The folder with clidocs' output: the one given, or one clidocs writes now from the checkout given */
@@ -233,6 +255,8 @@ function adapt(md: string): string {
 		}
 		const linked = line
 			.replace(/\b(\d+) KiB\b/g, (_, kib: string) => `${(Number(kib) * 1024).toLocaleString('en-US')} bytes`)
+			.replace(/\b(\d+) MiB\b/g, (_, mib: string) => `${(Number(mib) * 1.048576).toFixed(1)} MB`)
+			.replace(/\b(\d+) GiB\b/g, (_, gib: string) => `${(Number(gib) * 1.073741824).toFixed(1)} GB`)
 			.replace('Make one in the console under Your account, API tokens.', 'Make one in [API tokens](/docs/administration/api-tokens) in the console.')
 			.replace('[excluded.md](excluded.md)', '[Routes without a command](excluded.md)')
 			.replace(/\]\(([a-z][a-z0-9-]*)\.md\)/g, (_, name: string) => `](/docs/${REF}/${pageOf(name)})`);

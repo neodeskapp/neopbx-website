@@ -27,7 +27,7 @@ Because the call is answered, the caller's network plays no tone of its own when
 | Nobody answered and nothing took the call, or no device was online | "The person you are calling is not available. Please try again later." for a person, "Nobody is available to take your call at the moment. Please try again later." for a group, queue or other destination |
 | No route, an unknown number or a failure | The congestion tone for four seconds |
 
-A forward on no answer set up at the caller's own provider never starts, since the call was answered.
+A forward on no answer, or a mailbox, that your company set at its provider for the number never starts, because NeoPBX answers the call at once.
 
 ## A fax machine without a calling tone
 

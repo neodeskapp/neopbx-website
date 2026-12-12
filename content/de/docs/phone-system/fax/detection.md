@@ -26,7 +26,7 @@ Weil der Anruf angenommen ist, spielt das Netz des Anrufers keinen eigenen Ton, 
 | Niemand hat abgehoben und nichts hat den Anruf übernommen, oder kein Gerät war online | Die Ansage, dass die Person oder niemand gerade erreichbar ist und er es später noch einmal versuchen soll, in seiner Sprache |
 | Kein Weg, eine unbekannte Nummer oder ein Fehler | Vier Sekunden das Gassenbesetztzeichen |
 
-Eine Weiterleitung bei Nichtmelden, die der Anrufer bei seinem eigenen Anbieter eingerichtet hat, greift nie, weil der Anruf angenommen wurde.
+Eine Weiterleitung bei Nichtmelden oder eine Mailbox, die deine Firma bei ihrem Anbieter für die Nummer eingerichtet hat, greift nie, weil NeoPBX den Anruf sofort annimmt.
 
 ## Ein Faxgerät ohne Rufton {#a-fax-machine-without-a-calling-tone}
 

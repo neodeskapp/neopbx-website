@@ -41,7 +41,8 @@ const CASES: Record<string, [string, string][]> = {
 		['glossary', '/docs/development/design/writing/#glossary'],
 		['screen reader', '/docs/development/design/accessibility/#screen-reader-checklist'],
 		['fax problems', '/docs/phone-system/fax/problems/'],
-		['mail to fax', '/docs/phone-system/fax/mail-to-fax/']
+		['mail to fax', '/docs/phone-system/fax/mail-to-fax/'],
+		['send a fax', '/docs/web-caller/fax/']
 	],
 	'/de/docs/': [
 		['Lizenz', '/de/docs/project/license/'],
@@ -53,7 +54,8 @@ const CASES: Record<string, [string, string][]> = {
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],
 		['Release', '/de/docs/project/follow-the-work/#hear-about-the-first-release'],
-		['Faxerkennung', '/de/docs/phone-system/fax/detection/']
+		['Faxerkennung', '/de/docs/phone-system/fax/detection/'],
+		['Faxe senden', '/de/docs/web-caller/fax/']
 	]
 };
 

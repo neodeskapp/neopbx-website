@@ -23,13 +23,32 @@ Die Faxeinstellungen stehen in der Konsole unter **Einstellungen**, **Mail und F
 | `max_upload_bytes`, `max_pages` | 20 MB, 50 | Die größte Datei und die meisten Seiten eines Faxes zum Senden, 1 bis 50 MB und 1 bis 200 Seiten. |
 | `max_faxes_per_10_minutes` | 30 | Faxe, die eine Person in 10 Minuten aus der Konsole oder über die API senden darf. |
 
-Die Vorlage des Deckblatts nimmt `{to_name}`, `{to_number}`, `{from_name}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` und `{note}`. Eine Zeile, deren Platzhalter alle leer sind, fällt weg.
+Die Vorlage des Deckblatts nimmt `{to_name}`, `{to_number}`, `{from_name}`, `{from_extension}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` und `{note}`. Eine Zeile, deren Platzhalter alle leer sind, fällt weg.
 
 Lass zum Beispiel nur neue Durchwahlnummern horchen:
 
 ```bash
 neopbx fax settings-set --detect-new-numbers direct
 ```
+
+## Weiterleiten per Mail {#forwarding-by-mail}
+
+Leute leiten ein Fax aus dem geöffneten Fax als PDF weiter. Wohin es darf, ist eine Einstellung des Servers. Die Konsole hat dafür noch keinen Schalter; ändere sie mit der Kommandozeile unten oder über die API (`PATCH /api/fax/settings`):
+
+| Einstellung | Standard | Was sie tut |
+|---|---|---|
+| `forward` | `any` | An jede Adresse (`any`), nur an Adressen der genannten Domains (`domains`) oder `off` |
+| `forward_domains` | leer | Die Domains für `domains`, höchstens 50 |
+| `forward_addresses` | 5 | Adressen pro Weiterleitung, 1 bis 20 |
+| `forwards_per_hour` | 20 | Weiterleitungen pro Person und Stunde, 1 bis 1000 |
+
+Zum Beispiel nur an die eigene Domain:
+
+```bash
+neopbx fax settings-set --forward domains --forward-domains fernhill.example
+```
+
+Ein Fax über etwa 10 MB geht nicht per Mail. Ein Admin, der als eine andere Person angemeldet ist, kann nicht in ihrem Namen weiterleiten.
 
 ## Grenzen {#limits}
 

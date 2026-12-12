@@ -24,13 +24,32 @@ The fax settings are under **Settings**, **Mail and fax** in the console, or `ne
 | `max_upload_bytes`, `max_pages` | 20 MB, 50 | The largest file and the most pages a fax to send may have, 1 to 50 MB and 1 to 200 pages. |
 | `max_faxes_per_10_minutes` | 30 | Faxes a person may send from the console or the API in 10 minutes. |
 
-The cover page template takes `{to_name}`, `{to_number}`, `{from_name}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` and `{note}`. A line whose placeholders are all empty is left out.
+The cover page template takes `{to_name}`, `{to_number}`, `{from_name}`, `{from_extension}`, `{company}`, `{from_fax}`, `{date}`, `{pages}`, `{subject}` and `{note}`. A line whose placeholders are all empty is left out.
 
 Turn on listening for new numbers only for direct numbers, for example:
 
 ```bash
 neopbx fax settings-set --detect-new-numbers direct
 ```
+
+## Forwarding by mail
+
+People forward a fax as PDF from the opened fax. Where it may go is a server setting. The console has no control for it yet; change it with the command line below or the API (`PATCH /api/fax/settings`):
+
+| Setting | Default | What it does |
+|---|---|---|
+| `forward` | `any` | `any` address, only addresses of the `domains` listed, or `off` |
+| `forward_domains` | empty | The domains for `domains`, at most 50 |
+| `forward_addresses` | 5 | Addresses per forward, 1 to 20 |
+| `forwards_per_hour` | 20 | Forwards per person and hour, 1 to 1000 |
+
+For example, only to your own domain:
+
+```bash
+neopbx fax settings-set --forward domains --forward-domains fernhill.example
+```
+
+A fax larger than about 10 MB does not go by mail. An admin signed in as another person cannot forward in their name.
 
 ## Limits
 

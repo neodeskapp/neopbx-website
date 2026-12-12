@@ -6,7 +6,7 @@ icon: receipt_long
 fold: true
 ---
 
-A fax box keeps received and sent documents. Use a dedicated number for fax or let one number handle both voice and fax calls.
+A fax box keeps received and sent documents. Use a dedicated number for fax or let one number handle both voice and fax calls. People read and send their faxes in the web caller; see [Send and read faxes](/docs/web-caller/fax).
 
 ![Fax boxes in the console](shot:docs-fax)
 

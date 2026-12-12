@@ -63,7 +63,7 @@ Ein Anruf, der nur wie ein Fax klang, bringt gar kein Fax. Er steht als „Verpa
   ```
 
 - Die Konsole sagt unter der Nummer, wenn die letzten Anrufe der Leitung sie nie erreicht haben. Dann schickt der Anbieter die gewählte Nummer an einer Stelle, die die Leitung nicht liest, oder eine Nummer eines Blocks ist nicht eingetragen. Trag die Nummer ein oder lass die Leitung für nicht eingetragene Nummern horchen.
-- Das Faxgerät sendet keinen Rufton. Wer abhebt, nimmt den Anruf als Fax an.
+- Das Faxgerät sendet keinen Rufton. Wer abhebt, wählt **Als Fax annehmen**.
 
 ## Ein Fax zeigt beim Senden keine Seiten {#a-fax-shows-no-pages-while-it-runs}
 

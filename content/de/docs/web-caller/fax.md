@@ -1,0 +1,69 @@
+---
+title: Faxe senden und lesen
+description: Lies die Faxe, die dich erreichen, sende ein PDF oder Bilder als Fax, verfolge, wie weit es ist, und nimm einen Anruf als Fax an.
+order: 5
+---
+
+Sobald du eine Nebenstelle hast, hast du eine eigene Faxbox. Sie gehört nur dir. Außerdem liest du die Faxbox deiner Abteilung. Alles steht im Reiter **Fax** des Web-Telefons.
+
+![Der Reiter Fax mit einem geöffneten empfangenen Fax](shot:docs-fax-tab-de)
+
+## Ein Fax lesen {#read-a-fax}
+
+Die Liste zeigt empfangene und gesendete Faxe, das neueste oben. Ungelesene Faxe sind fett, und der Reiter zählt sie. Liest du mehr als eine Faxbox, wähl über der Liste eine aus, um nur ihre Faxe zu sehen.
+
+Wähl ein Fax, um es zu öffnen. Es zeigt eine Seite groß und die anderen daneben; mit den Pfeiltasten blätterst du. Von dort aus:
+
+- **Per Fax antworten** öffnet ein neues Fax an die Nummer des Absenders.
+- **Anrufen** ruft die Nummer an.
+- **PDF** lädt das Fax herunter.
+- Unter **Mehr**: **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen…**. Löschen entfernt das Fax für alle, die die Faxbox lesen.
+
+Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie auf einmal. Kommt ein Fax an, sagt es die Seite, und der Browser zeigt eine Benachrichtigung, solange der Reiter im Hintergrund ist.
+
+## Ein Fax senden {#send-a-fax}
+
+1. Wähl **Fax senden**. Du kannst ein Fax auch bei einem Kontakt mit Faxnummer beginnen.
+2. Gib unter **An** eine Faxnummer oder den Namen eines Kontakts ein.
+3. Zieh ein PDF oder Bilder ins Fenster oder wähl sie aus. Mehrere Dateien werden ein Fax, in der gezeigten Reihenfolge.
+4. Schalte **Deckblatt** ein, wenn du eins willst, und gib einen Betreff und eine Notiz für den Empfänger ein.
+5. Prüf die Seiten, wie der Empfänger sie bekommt. Wähl eine Seite, um sie groß zu lesen; **Zurück zum Fax** bringt dich zurück, ohne dass etwas verloren geht.
+6. Wähl **2 Seiten senden**; die Schaltfläche zählt die Seiten.
+
+![Das Sendeformular mit PDF und Nummer](shot:docs-fax-sender-de)
+
+![Eine Seite der Vorschau groß geöffnet](shot:docs-fax-viewer-de)
+
+Darfst du aus mehr als einer Faxbox senden, wählst du sie unter **Von**. Deine eigene ist voreingestellt. Die ausgehenden Regeln deiner Nebenstelle gelten. Eine Nummer, die du nicht anrufen darfst, lehnt das Formular also ab, bevor irgendetwas gewählt wird; [Probleme mit Faxen](/docs/phone-system/fax/problems#before-a-fax-is-sent) nennt jede Meldung. Ein Fax an die interne Nummer eines anderen Faxpostfachs kommt dort sofort an, ohne Anruf.
+
+Zum Senden brauchst du eine eigene Nebenstelle. Ohne kannst du deine Faxbox weiter lesen.
+
+## Ein Fax verfolgen {#follow-a-fax}
+
+Ein Fax unterwegs sagt in der Liste und im geöffneten Fax, wo es steht: „Wartet auf das Senden“, „Wählt“, „Verbunden“, „Sendet Seite 3 von 7, 14,4 kbit/s“. War besetzt oder hat niemand abgenommen, versucht NeoPBX es von selbst noch einmal und sagt, wann: „Besetzt, neuer Versuch um 14:05 (2 von 3)“.
+
+![Ein Fax wird Seite für Seite gesendet](shot:docs-fax-progress-de)
+
+- **Abbrechen** hält es bei jedem Schritt vor seiner letzten Seite an. Seiten, die schon raus sind, bleiben beim Empfänger.
+- Ein Fax, das nicht gesendet wurde, sagt warum, etwa „Nicht gesendet. Die Verbindung brach bei Seite 2 ab.“ [Probleme mit Faxen](/docs/phone-system/fax/problems) sagt, was jeder Grund bedeutet.
+- **Noch mal senden** sendet ein gescheitertes oder gestopptes Fax ganz.
+
+![Ein nicht gesendetes Fax mit seinem Grund](shot:docs-fax-failed-de)
+
+## Ein Fax per Mail weiterleiten {#forward-a-fax-by-mail}
+
+Öffne das Fax, wähl **Mehr** und **Per Mail weiterleiten…** und gib die Adressen ein, ab Werk bis zu fünf. Das Fax geht als PDF mit deinem Namen raus. Deine Administration legt fest, wohin Faxe dürfen: an jede Adresse, nur an bestimmte Domains oder nirgendwohin. Das Formular sagt, welche Adressen es nimmt.
+
+## Ein Fax per Mail senden {#send-a-fax-by-mail}
+
+Hat deine Administration [Fax per Mail](/docs/phone-system/fax/mail-to-fax) eingeschaltet, sagt das Sendeformular **Du kannst auch per Mail senden**. Deine Adresse steht unter **Einstellungen**, **Fax**, zusammen mit deiner Faxnummer. Schreib an sie mit der Faxnummer an Stelle von `<number>` und häng das Dokument an. **Kopieren** kopiert die Adresse. **Neue Adresse erstellen** beendet die alte sofort, falls jemand anderes sie kennt.
+
+![Der Teil Fax in den Einstellungen](shot:docs-fax-settings-caller-de)
+
+## Einen Anruf als Fax annehmen {#take-a-call-as-a-fax}
+
+Nimmst du einen Anruf an und hörst ein Faxgerät, wähl auf dem Anrufbildschirm **Als Fax annehmen**. Das Fax geht in deine eigene Faxbox, und deine Seite des Anrufs endet. Tu das innerhalb von etwa 30 Sekunden; die meisten Faxgeräte geben nach 35 auf.
+
+Ein Anruf, der nur wie ein Faxgerät klang, steht unter **Zuletzt** als „Verpasster Anruf, klang wie ein Faxgerät“. Ruf zurück: Jemand wollte dich erreichen.
+
+Während eines Faxanrufs zeigt der Anrufbildschirm „Eingehendes Fax“ oder „Ausgehendes Fax“ mit der Faxbox und der Seite. Du kannst nur auflegen.

@@ -1,36 +1,62 @@
 ---
 title: Fax
-description: Empfange Faxe als PDF, leite Faxsignale an ein Postfach und sende Dokumente aus der Konsole.
+description: Lass eine Nummer mit einem Schalter Faxe annehmen und verwalte die Faxpostfächer, die jede Person und Abteilung ohne Einrichtung hat.
 order: 20
 ---
 
-Ein Faxpostfach sammelt empfangene und gesendete Dokumente. Du kannst eine eigene Faxnummer einrichten oder eine Nummer für Sprache und Fax nutzen. Ihre Faxe lesen und senden die Leute im Web-Telefon; siehe [Faxe senden und lesen](/docs/web-caller/fax).
+Fax geht ohne Einrichtung. Jede Person mit Nebenstelle hat ein eigenes Faxpostfach, und jede Abteilung hat eins. Zum Senden braucht es eine Datei und eine Nummer; das tun die Leute im Web-Telefon, siehe [Faxe senden und lesen](/docs/web-caller/fax). Diese Seite ist für Admins: welche Nummern Faxe annehmen, und die Postfächer.
 
-![Faxpostfächer in der Konsole](shot:docs-fax)
+![Fax in der Konsole unter Supervisor, Anrufe, Faxe](shot:docs-fax-de)
 
-## Faxe empfangen {#receive-faxes}
+## Eine Nummer Faxe annehmen lassen {#let-a-number-take-faxes}
 
-1. Öffne **Fax** und wähle **Postfächer**, dann **Postfach hinzufügen**. Wähle ein persönliches Postfach, ein Abteilungspostfach oder ein geteiltes Postfach. Lege Name, Nummern und Zugriff fest.
-2. Leite eine Rufnummer oder eingehende Regel an das Faxpostfach weiter. Soll dieselbe Nummer weiterhin Sprachanrufe annehmen, wähle im Reiter **Postfächer** unter **Faxerkennung auf Sprachnummern** die Aktion **Nummer hinzufügen**. Wähle die Nummer und unter **Faxe gehen an** das Ziel.
-3. Öffne unter **Empfangen** das PDF oder lade es herunter. Wenn du den [Mailversand](/docs/server/mail) eingerichtet hast, kann das Postfach auch das PDF oder einen Link verschicken.
+Eine Nummer, die Faxe annimmt, klingelt weiter für Sprachanrufe. Solange niemand abgehoben hat, horcht sie auf ein Faxgerät; ein Fax geht in ein Faxpostfach.
 
-Die Faxerkennung achtet auf den Faxton des Anrufers. Sendet ein Gerät keinen Faxton, geht der Anruf ans gewohnte Sprachziel. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) sagt, was es den Anrufer kostet, wenn eine Nummer auf Faxgeräte horcht.
+1. Öffne die Nummer unter **Admin**, **Eingehende Anrufe**. Schalte unter **Fax** **Diese Nummer nimmt auch Faxe an** ein. Das gilt sofort. Die Zeile unter dem Schalter nennt das Postfach: das eigene Postfach der Person bei einer Nummer, die direkt zu einer Person führt, sonst das der Abteilung. **Ändern** wählt ein anderes.
+2. Für eine Person schaltest du auf ihrer Seite unter **Admin**, **Personen** **Nimmt Faxe auf der eigenen Nummer an** ein. Die Zeile darunter nennt die Nummern, für die das gilt: jede Nummer, die direkt zu ihr führt. Ihre Faxe gehen immer in ihr eigenes Postfach. Eine Person ohne solche Nummer hat keinen Schalter.
+3. Für Anrufe einer Leitung, die zu keiner eingetragenen Nummer passen, schaltest du auf der Seite der Leitung unter **Admin**, **Leitungen** **Anrufe für hier nicht eingetragene Nummern nehmen auch Faxe an** ein.
 
-## Fax senden {#send-a-fax}
+![Der Schalter an einer Nummer mit dem Postfach, in das ihre Faxe gehen](shot:docs-fax-number-de)
 
-Wähle unter **Fax** die Aktion **Fax senden**. Wähle das Postfach, gib eine Empfängernummer ein und hänge ein PDF oder Bild an. Bei Bedarf kannst du ein Deckblatt ergänzen. Unter **Gesendet** siehst du den Fortschritt und erneute Versuche. Es gelten die ausgehenden Regeln der sendenden Nebenstelle. NeoPBX sendet über T.38, wenn der Trunk das unterstützt, sonst über G.711 als Ton. An die interne Nummer eines anderen Faxpostfachs wird das Dokument direkt zugestellt.
+In der Nummernliste zeigt ein Faxzeichen, welche Nummern Faxe annehmen, und das Menü jeder Nummer hat den Eintrag **Nimmt Faxe an**, abgehakt, wenn sie es tut.
 
-Mit der Desktop-App druckst du auch aus jedem Programm als Fax: siehe [Desktop-App](/docs/web-caller/desktop-app#print-to-fax).
+![Der Schalter auf der Seite einer Person](shot:docs-fax-person-de)
 
-Für PDF-Uploads braucht der Server Poppler. Standardmäßig sind bis zu 50 Seiten pro Upload möglich. Empfangene Faxe bleiben standardmäßig 365 Tage gespeichert.
+![Der Schalter auf der Seite einer Leitung](shot:docs-fax-line-de)
 
-## Berechtigungen und Kommandozeile {#permissions-and-command-line}
+**Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt also ab der ersten Sekunde, auch wenn niemand abhebt. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
 
-Wer Zugriff auf ein Postfach hat, kann dessen Faxe lesen. Mit `fax.view` liest du die Postfächer der jeweiligen Abteilungen. Mit `fax.edit` verwaltest du sie. Willst du aus einem Postfach senden, das du nicht lesen kannst, brauchst du `fax.send` für dessen Abteilung. Zum Senden brauchst du außerdem eine eigene Nebenstelle. Die Servervorgaben änderst du mit `server.config`.
+**Neue Nummern:** Unter **Einstellungen**, **Mail und Fax** legt **Neue Nummern nehmen Faxe an** fest, ob Nummern, die du später einträgst, von Anfang an horchen: **Jede neue Nummer** (Standard bei einer neuen Installation), **Nur die Durchwahl einer Person** oder **Keine** (Standard nach einem Update).
 
-Rufe empfangene Faxe mit den [Faxbefehlen](/docs/command-line/reference/fax) ab. Ersetze die Postfach-ID im Beispiel durch deine eigene.
+Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax annehmen**.
 
+## Wohin Faxe gehen {#where-faxes-go}
 
-```bash
-neopbx fax list --box 3 --direction in
-```
+- Eine Person liest ihr eigenes Postfach im Reiter **Fax** des Web-Telefons. Niemand sonst liest es.
+- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
+- Ist der [Mailversand](/docs/server/mail) eingerichtet, mailt ein Postfach empfangene Faxe auch als PDF an seine Mailadressen.
+
+## Postfächer {#boxes}
+
+Unter **Supervisor**, **Anrufe**, **Faxe**, **Postfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
+
+Für ein Team, etwa für Rechnungen, wählst du **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
+
+![Das Formular für ein neues Faxpostfach](shot:docs-fax-box-de)
+
+Das Postfach einer Person gehört der Person, nicht der Nebenstelle. Wechselt eine Nebenstelle die Hand, beginnt die nächste Person mit einem leeren Postfach.
+
+## Faxanrufe {#fax-calls}
+
+Ein Anruf, der zum Fax wurde, sieht unter **Live**, in der Anrufliste und im Anrufprotokoll wie eins aus: das Faxzeichen und **Fax**, das Postfach, die Richtung und, solange er läuft, die Seite. Ein laufender Faxanruf bietet unter **Live** nur **Beenden**. Ein Anruf, der nur wie ein Faxgerät klang, steht als „Verpasster Anruf, klang wie ein Faxgerät“ da. Die Anrufberichte zählen Faxanrufe in einer eigenen Spalte **Faxe**.
+
+![Ein Fax wird gesendet, unter Live](shot:docs-fax-live-de)
+
+## Mehr zu Fax {#more-about-fax}
+
+- [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection): was das Horchen kostet, falsche Erkennungen, Aufnahmen.
+- [Probleme mit Faxen](/docs/phone-system/fax/problems): jeder Grund für ein gescheitertes Fax und was du tun kannst.
+- [Faxeinstellungen und Grenzen](/docs/phone-system/fax/settings): die Einstellungen, die Grenzen und wer was darf.
+- [Fax per Mail](/docs/phone-system/fax/mail-to-fax): ein Fax senden, indem man eine Mail schreibt.
+- [Fax über API und Kommandozeile](/docs/phone-system/fax/api): Skripte, Ereignisse, Webhooks, MCP.
+- [Fax nach einem Update](/docs/phone-system/fax/after-an-update): was sich für eine bestehende Installation ändert.

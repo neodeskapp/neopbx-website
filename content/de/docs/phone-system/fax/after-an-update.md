@@ -8,7 +8,7 @@ Eine Installation, die NeoPBX schon vor dem vereinfachten Fax hatte, arbeitet we
 
 ## Neue Nummern horchen nicht {#new-numbers-do-not-listen}
 
-Bei einer neuen Installation nimmt jede neu eingetragene Nummer Faxe an. Eine aktualisierte Installation lässt `detect_new_numbers` auf `off`, damit Nummern, die du nach dem Update einträgst, sich wie vorher verhalten. Früher eingetragene Nummern werden nie geändert. Damit neue Nummern horchen, ändere die Einstellung unter **Einstellungen**, **Mail und Fax**, oder:
+Bei einer neuen Installation nimmt jede neu eingetragene Nummer Faxe an. Eine aktualisierte Installation hat **Neue Nummern nehmen Faxe an** auf **Keine** (`detect_new_numbers` `off`), damit Nummern, die du nach dem Update einträgst, sich wie vorher verhalten. Nummern, die vorher Faxe annahmen, tun das weiter. Damit neue Nummern horchen, ändere die Einstellung unter **Einstellungen**, **Mail und Fax**, oder:
 
 ```bash
 neopbx fax settings-set --detect-new-numbers all
@@ -18,11 +18,15 @@ Lies vorher, [was das Horchen den Anrufer kostet](/docs/phone-system/fax/detecti
 
 ## Jede Person und Abteilung bekommt ein Postfach {#every-person-and-department-gets-a-box}
 
-Das Update legt ein Faxpostfach für jede Person mit Nebenstelle an und für jede Abteilung, die noch keins hat. Ein persönliches Postfach, das vorher von Hand angelegt wurde, bleibt, und seine Person bekommt kein zweites. Keine Nummer wechselt das Postfach.
+Das Update legt ein Faxpostfach für jede Person mit Nebenstelle an und für jede Abteilung, die noch keins hat, benannt nach ihnen. Postfächer, Nummern und Faxerkennung von vorher bleiben, wie sie waren, und niemand bekommt ein zweites Postfach. Ein persönliches Postfach von vorher gehört der Person, die jetzt seine Nebenstelle hat.
 
 ## Persönliche Postfächer sind privat {#personal-boxes-are-private}
 
-`fax.view` und `fax.send` erreichen das persönliche Postfach eines Kollegen nicht mehr, auch keins, das vor dem Update von Hand angelegt wurde. Ein Konto, das nur `fax.view` hat, etwa am Empfang, liest jetzt nur noch Abteilungs- und geteilte Postfächer. Wo jemand die Faxe einer anderen Person liest, gib ihm ein geteiltes Postfach oder trag seine Adresse bei den Mailadressen des Postfachs ein.
+`fax.view` und `fax.send` erreichen das persönliche Postfach eines Kollegen nicht mehr, auch keins, das vor dem Update von Hand angelegt wurde. `fax.edit` verwaltet es weiter und kann seine gescheiterten Faxe erneut senden oder abbrechen, sendet aber aus keinem. Ein Konto, das nur `fax.view` hat, etwa am Empfang, liest jetzt nur noch Abteilungs- und geteilte Postfächer. Wo jemand die Faxe einer anderen Person liest, gib ihm ein geteiltes Postfach oder trag seine Adresse bei den Mailadressen des Postfachs ein.
+
+## Ein Ort für Fax in der Konsole {#one-place-for-fax-in-the-console}
+
+Faxe und Postfächer stehen unter **Supervisor**, **Anrufe**, **Faxe**, mit den Reitern **Faxe** und **Postfächer**. Die alte Seite für Faxnummern unter **Eingehende Anrufe** gibt es nicht mehr: Ihre Adresse führt zum Reiter Postfächer, und eine Nummer, eine Leitung und eine Person haben je einen Faxschalter auf ihrer eigenen Seite; siehe [Eine Nummer Faxe annehmen lassen](/docs/phone-system/fax#let-a-number-take-faxes). Die Faxeinstellungen bleiben unter **Einstellungen**, **Mail und Fax**. Ihre Faxe lesen und senden die Leute im Reiter Fax des Web-Telefons.
 
 ## Faxanrufe zählen als Faxe {#fax-calls-count-as-faxes}
 

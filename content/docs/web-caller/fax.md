@@ -21,7 +21,7 @@ Select a fax to open it. It shows one page large and the other pages beside it; 
 - **PDF** downloads the fax.
 - Under **More**: **Forward by mail…**, **Mark unread** and **Delete…**. Deleting removes the fax for everyone who reads the box.
 
-**Select** above the list lets you pick several faxes and delete them at once. When a fax arrives, the page tells you, and the browser shows a notification while the tab is in the background.
+**Select** above the list lets you pick several faxes and delete them at once. When a fax arrives, the page tells you. The browser shows "New fax" while the tab is in the background, and also when no NeoPBX tab is open if **Get calls on this browser when no tab is open** is on in **Settings**. A page that could not be drawn says "This page could not be shown." with **Try again**.
 
 ## Send a fax
 

@@ -1051,7 +1051,12 @@
 	"phone-system/fax": [
 		"receive-faxes",
 		"send-a-fax",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"boxes",
+		"let-a-number-take-faxes",
+		"where-faxes-go",
+		"more-about-fax",
+		"fax-calls"
 	],
 	"phone-system/fax/after-an-update": [
 		"new-numbers-do-not-listen",
@@ -1059,7 +1064,8 @@
 		"personal-boxes-are-private",
 		"fax-calls-count-as-faxes",
 		"the-manager-user-may-read-a-running-fax",
-		"failure-reasons-are-a-fixed-list"
+		"failure-reasons-are-a-fixed-list",
+		"one-place-for-fax-in-the-console"
 	],
 	"phone-system/fax/api": [
 		"send-a-fax-and-follow-it",

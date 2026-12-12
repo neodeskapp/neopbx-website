@@ -19,7 +19,7 @@ Wähl ein Fax, um es zu öffnen. Es zeigt eine Seite groß und die anderen daneb
 - **PDF** lädt das Fax herunter.
 - Unter **Mehr**: **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen…**. Löschen entfernt das Fax für alle, die das Faxpostfach lesen.
 
-Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie auf einmal. Kommt ein Fax an, sagt es die Seite, und der Browser zeigt eine Benachrichtigung, solange der Reiter im Hintergrund ist.
+Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie auf einmal. Kommt ein Fax an, sagt es die Seite. Der Browser zeigt „Neues Fax“, solange der Reiter im Hintergrund ist, und auch ohne offenen NeoPBX-Tab, wenn unter **Einstellungen** **Anrufe in diesem Browser bekommen, wenn kein Tab offen ist** an ist. Eine Seite, die sich nicht zeichnen ließ, sagt „Diese Seite konnte nicht angezeigt werden.“ mit **Erneut versuchen**.
 
 ## Ein Fax senden {#send-a-fax}
 

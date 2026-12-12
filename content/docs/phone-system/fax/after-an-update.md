@@ -9,7 +9,7 @@ An install that had NeoPBX before fax was simplified keeps working as it did. Th
 
 ## New numbers do not listen
 
-A new install lets every newly entered number take faxes. An updated install keeps `detect_new_numbers` at `off`, so numbers you enter after the update behave as before. Numbers entered before are never changed. To let new numbers listen, change the setting under **Settings**, **Mail and fax**, or:
+A new install lets every newly entered number take faxes. An updated install has **New numbers take faxes** set to **None** (`detect_new_numbers` `off`), so numbers you enter after the update behave as before. Numbers that took faxes before keep doing so. To let new numbers listen, change the setting under **Settings**, **Mail and fax**, or:
 
 ```bash
 neopbx fax settings-set --detect-new-numbers all
@@ -19,11 +19,15 @@ Read [what listening costs the caller](/docs/phone-system/fax/detection#what-it-
 
 ## Every person and department gets a box
 
-The update makes a fax box for every person with an extension and every department that has none. A personal box made by hand before stays, and its person gets no second one. No number is moved to another box.
+The update makes a fax box for every person with an extension and every department that has none, named after them. Boxes, numbers and fax detection from before stay as they were, and a person gets no second box. A personal box from before belongs to the person who has its extension now.
 
 ## Personal boxes are private
 
-`fax.view` and `fax.send` no longer reach a colleague's personal box, including one made by hand before the update. An account with only `fax.view`, such as a receptionist, now reads the department and shared boxes only. Where someone reads another person's faxes, give them a shared box, or add their address to the box's mail addresses.
+`fax.view` and `fax.send` no longer reach a colleague's personal box, including one made by hand before the update. `fax.edit` still manages it and can send its failed faxes again or cancel them, but sends from none. An account with only `fax.view`, such as a receptionist, now reads the department and shared boxes only. Where someone reads another person's faxes, give them a shared box, or add their address to the box's mail addresses.
+
+## One place for fax in the console
+
+Faxes and boxes are under **Supervisor**, **Calls**, **Faxes**, with the tabs **Faxes** and **Boxes**. The old page for fax numbers under **Incoming calls** is gone: its address leads to the Boxes tab, and a number, a line and a person each have a fax switch on their own page; see [Let a number take faxes](/docs/phone-system/fax#let-a-number-take-faxes). The fax settings stay under **Settings**, **Mail and fax**. People read and send their faxes in the web caller's Fax tab.
 
 ## Fax calls count as faxes
 

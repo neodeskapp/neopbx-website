@@ -37,13 +37,14 @@ NeoPBX tries a fax again by itself when the reason may pass. "Tried again" says 
 | The line dropped at page 3. | Yes | The pages before went through. Send it again if a later try fails too. |
 | The pages did not get through cleanly. | Yes | Lower the highest speed, or keep error correction on. |
 | The fax took too long. | Yes | A fax may run one hour. Split a very long document. |
-| The server restarted while the fax ran. | Yes | Nothing. |
+| The server restarted while the fax ran. | Yes | Nothing. The server restarted before the fax's call was placed. |
+| The server restarted during this fax, so it may have reached the recipient. Check with them before you send it again. | No | The call had been placed, so the fax may have arrived. Ask the recipient; if it did not arrive, choose **Send again**. |
 | The fax document could not be read. | No | Send the file again; if it fails again, print it to PDF first. |
 | The sender has no extension. | No | The sender needs an extension to send. |
 | The sender may no longer send from this box. | No | The sender lost access to the box or was disabled after the fax was queued. |
 | The fax machines could not finish the fax. | Yes | Anything else Asterisk reported; `neopbx fax show <id>` shows its words under `detail`. |
 
-After the last try a fax stays failed. **Send again** sends it whole with a new set of tries.
+After the last try a fax stays failed. **Send again** sends it whole with a new set of tries. It is refused when the sender could not send it now: when they have no extension any more, or may no longer send from the box. **Cancel** stays possible.
 
 ## Received faxes
 

@@ -16,8 +16,8 @@ Das Sendeformular prüft Nummer und Datei, während du sie eingibst. Diese Meldu
 | Keine Leitung erreicht diese Nummer. Prüf die Nummer oder frag eine Administratorin oder einen Administrator. | Keine ausgehende Regel deckt die Nummer ab, oder es gibt sie nicht. |
 | Faxe gehen nie an Notrufnummern. Ruf die Nummer stattdessen an. | Ruf sie an. |
 | Faxe gehen nie an Hilfetelefone. Ruf die Nummer stattdessen an. | Ruf sie an. |
-| Diese interne Nummer ist keine Faxbox. Gib eine Faxnummer ein. | Gib eine Faxnummer draußen ein oder die interne Nummer eines anderen Faxpostfachs. |
-| Das ist die eigene Nummer der Faxbox. Gib die Faxnummer des Empfängers ein. | Gib die Nummer des Empfängers ein. |
+| Diese interne Nummer ist kein Faxpostfach. Gib eine Faxnummer ein. | Gib eine Faxnummer draußen ein oder die interne Nummer eines anderen Faxpostfachs. |
+| Das ist die eigene Nummer des Faxpostfachs. Gib die Faxnummer des Empfängers ein. | Gib die Nummer des Empfängers ein. |
 
 Eine Datei kann abgelehnt werden, weil sie zu groß ist, zu viele Seiten hat, ein Format hat, das der Server nicht liest, oder nicht lesbar ist. Die Grenzen stehen unter [Faxeinstellungen und Grenzen](/docs/phone-system/fax/settings#limits).
 
@@ -36,13 +36,14 @@ NeoPBX versucht ein Fax von selbst noch einmal, wenn der Grund vorübergehen kan
 | Die Verbindung brach bei Seite 3 ab. | Ja | Die Seiten davor sind durchgegangen. Sende es noch einmal, wenn auch ein späterer Versuch scheitert. |
 | Die Seiten kamen nicht fehlerfrei durch. | Ja | Senke die höchste Geschwindigkeit oder lass die Fehlerkorrektur an. |
 | Das Fax hat zu lange gedauert. | Ja | Ein Fax darf eine Stunde laufen. Teil ein sehr langes Dokument auf. |
-| Der Server wurde während des Faxes neu gestartet. | Ja | Nichts. |
+| Der Server wurde während des Faxes neu gestartet. | Ja | Nichts. Der Server wurde neu gestartet, bevor der Anruf des Faxes aufgebaut war. |
+| Der Server wurde während dieses Faxes neu gestartet, es kann also beim Empfänger angekommen sein. Frag dort nach, bevor du es noch einmal sendest. | Nein | Der Anruf war schon aufgebaut, das Fax kann also angekommen sein. Frag beim Empfänger nach; kam es nicht an, wähl **Noch mal senden**. |
 | Das Faxdokument konnte nicht gelesen werden. | Nein | Sende die Datei noch einmal; scheitert sie wieder, druck sie vorher als PDF. |
 | Der Absender hat keine Nebenstelle. | Nein | Zum Senden braucht der Absender eine Nebenstelle. |
 | Der Absender darf aus dieser Box nicht mehr senden. | Nein | Der Absender hat den Zugriff auf das Postfach verloren oder wurde deaktiviert, nachdem das Fax in die Warteschlange ging. |
 | Die Faxgeräte konnten das Fax nicht abschließen. | Ja | Alles andere, was Asterisk meldet; `neopbx fax show <id>` zeigt seine Worte unter `detail`. |
 
-Nach dem letzten Versuch bleibt ein Fax fehlgeschlagen. **Noch mal senden** sendet es ganz, mit neuen Versuchen.
+Nach dem letzten Versuch bleibt ein Fax fehlgeschlagen. **Noch mal senden** sendet es ganz, mit neuen Versuchen. Das wird abgelehnt, wenn der Absender es jetzt nicht senden könnte: wenn er keine Nebenstelle mehr hat oder aus dem Faxpostfach nicht mehr senden darf. **Abbrechen** bleibt möglich.
 
 ## Empfangene Faxe {#received-faxes}
 

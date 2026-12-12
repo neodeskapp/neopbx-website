@@ -1095,6 +1095,47 @@
 		"limits",
 		"who-may-do-what"
 	],
+	"phone-system/fax/after-an-update": [
+		"new-numbers-do-not-listen",
+		"every-person-and-department-gets-a-box",
+		"personal-boxes-are-private",
+		"fax-calls-count-as-faxes",
+		"the-manager-user-may-read-a-running-fax",
+		"failure-reasons-are-a-fixed-list"
+	],
+	"phone-system/fax/api": [
+		"send-a-fax-and-follow-it",
+		"stages",
+		"live-events-and-webhooks",
+		"fax-calls",
+		"routes"
+	],
+	"phone-system/fax/detection": [
+		"the-call-rings-at-once",
+		"what-it-costs-the-caller",
+		"a-fax-machine-without-a-calling-tone",
+		"when-the-detection-was-wrong",
+		"recordings-and-voicemail",
+		"calls-a-line-never-matched"
+	],
+	"phone-system/fax/mail-to-fax": [
+		"set-it-up",
+		"proving-the-sender",
+		"what-gets-sent",
+		"settings"
+	],
+	"phone-system/fax/problems": [
+		"before-a-fax-is-sent",
+		"reasons-a-fax-failed",
+		"received-faxes",
+		"a-number-does-not-take-faxes",
+		"a-fax-shows-no-pages-while-it-runs"
+	],
+	"phone-system/fax/settings": [
+		"settings",
+		"limits",
+		"who-may-do-what"
+	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
 		"ask-before-transferring"

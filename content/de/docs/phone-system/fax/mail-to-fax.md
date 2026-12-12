@@ -1,15 +1,15 @@
 ---
-title: Mail an Fax
+title: Fax per Mail
 description: Lass Leute ein Fax senden, indem sie eine Mail mit dem Dokument im Anhang schreiben, und leg fest, wie NeoPBX den Absender prüft.
 order: 4
 ---
 
-Mit Mail an Fax sendet eine Person ein Fax, indem sie das Dokument an eine Adresse der Telefonanlage mailt. NeoPBX liest dieses Postfach über IMAP und sendet jede Mail einer bekannten Person als Fax aus ihrem eigenen Faxpostfach. Es ist aus, bis ein Admin es einschaltet.
+Mit Fax per Mail sendet eine Person ein Fax, indem sie das Dokument an eine Adresse der Telefonanlage mailt. NeoPBX liest dieses Postfach über IMAP und sendet jede Mail einer bekannten Person als Fax aus ihrem eigenen Faxpostfach. Es ist aus, bis ein Admin es einschaltet.
 
 ## Einrichten {#set-it-up}
 
 1. Leg bei deinem Mailserver ein Postfach für Faxe an, zum Beispiel `fax@` deiner Domain. Kann der Mailserver `fax+<irgendwas>@` dorthin zustellen, können Leute die Nummer in die Adresse schreiben.
-2. Öffne in der Konsole **Einstellungen**, **Mail und Fax** und trag unter Mail an Fax das Postfach ein: Server, Port, Sicherheit, Benutzername, Passwort und Ordner. Prüf es und schalte es dann ein.
+2. Öffne in der Konsole **Einstellungen**, **Mail und Fax** und trag unter **Fax per Mail** das Postfach ein: Server, Port, Sicherheit, Benutzername, Passwort und Ordner. Prüf es und schalte es dann ein.
 3. Leg fest, wie NeoPBX den Absender prüft (unten), und wo die Nummer steht: in der Adresse (`fax+03023125417@` deine Domain) oder als ganzer Betreff.
 4. Jede Person findet ihre Adresse, mit ihrem Geheimnis, wenn Geheimnisse an sind, im Formular zum Faxsenden oder mit:
 
@@ -24,7 +24,7 @@ Eine Absenderzeile beweist nichts. Eine Mail wird nur dann ein Fax, wenn eins da
 - **Die Prüfungen deines Mailservers.** Trag den Namen ein, den dein Mailserver in `Authentication-Results` schreibt. Eine Mail, deren DMARC, DKIM oder SPF für die Domain des Absenders besteht, wird angenommen. Das beweist die Domain, nicht die Person: Wer Mails für die Domain senden darf, kann im Namen eines Kollegen faxen. Nutz es nur für Domains, deren Mail du betreibst oder der du vertraust.
 - **Ein Geheimnis in der Adresse.** Die Adresse jeder Person trägt ein eigenes Geheimnis. Es beweist die Mail allein, aber jeder, der die Adresse in einer Mail sieht, sieht das Geheimnis. `neopbx fax mail-new-secret` macht ein neues und beendet das alte.
 
-Ohne eins von beiden lässt sich Mail an Fax nicht einschalten.
+Ohne eins von beiden lässt sich Fax per Mail nicht einschalten.
 
 ## Was gesendet wird {#what-gets-sent}
 

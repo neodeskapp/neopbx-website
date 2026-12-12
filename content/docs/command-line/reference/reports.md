@@ -1,7 +1,7 @@
 ---
 title: neopbx reports
 description: 4 commands. Reports over the calls, queues, agents, groups, trunks and the audit log, as tables, CSV and PDF.
-order: 61
+order: 64
 quoted: true
 icon: bar_chart
 ---

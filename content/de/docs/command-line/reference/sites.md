@@ -1,7 +1,7 @@
 ---
 title: neopbx sites
 description: 12 Befehle. Standorte und ihre Gateway-Verbindungen verwalten.
-order: 57
+order: 60
 quoted: true
 ---
 

@@ -31,7 +31,7 @@ neopbx api-tokens current --json
 
 List your API tokens: name, access, expiry, last use.
 
-Tokens are made in the console (account menu, API tokens): a token never makes another one. Listing your own tokens needs no permission; --everyone needs token.manage from a system role.
+Tokens are made in the console (account menu, API tokens): a token never makes another one. Listing your own tokens needs no permission; a token without token.create lists only itself; --everyone needs token.manage from a system role.
 
 ```text quoted
 neopbx api-tokens list [flags]
@@ -55,7 +55,7 @@ neopbx api-tokens list --everyone --all --value id
 
 Revoke an API token at once. Scripts that use it stop working.
 
-Your own tokens need no permission; another account's token needs token.manage. A token may always revoke itself, a read-only one too; it revokes the other tokens of its account only when it carries token.create. neopbx logout --revoke revokes the saved token and forgets it.
+Your own tokens need no permission; another account's token needs token.manage. A token may always revoke itself, a read-only one too; it revokes the other tokens of its account only when it carries token.create, and while signed in as someone only when that account holds token.create. neopbx logout --revoke revokes the saved token and forgets it.
 
 ```text quoted
 neopbx api-tokens revoke <id> [flags]

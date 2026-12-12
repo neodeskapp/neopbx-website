@@ -125,7 +125,7 @@ neopbx phonebook list --search 030 2312
 
 ## neopbx phonebook lookup
 
-Show whose number this is, as an incoming call would.
+Look up a number from one of your live or recent calls.
 
 ```text quoted
 neopbx phonebook lookup --number NUMBER [flags]

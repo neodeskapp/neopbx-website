@@ -1,13 +1,50 @@
 ---
 title: neopbx supervisor
-description: 3 Befehle. Warteschlangen, Agenten und wartende Anrufer im Monitor sehen.
-order: 53
+description: 5 Befehle. Warteschlangen, Agenten und wartende Anrufer im Monitor sehen.
+order: 56
 quoted: true
 ---
 
 Warteschlangen, Agenten und wartende Anrufer im Monitor sehen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx supervisor --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx supervisor live
+
+Show the live board: the calls up now you may see, with callers waiting, queues, agents and parked calls in the answer.
+
+```text quoted
+neopbx supervisor live [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/supervisor/live`.
+
+```bash quoted
+neopbx supervisor live
+neopbx supervisor live --json
+```
+
+## neopbx supervisor people
+
+List the extensions you may see on the live board with their status, line and calls: the people and the transfer targets.
+
+```text quoted
+neopbx supervisor people [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | only extensions whose name or number holds this |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/supervisor/live/people`.
+
+```bash quoted
+neopbx supervisor people
+neopbx supervisor people --search 20
+```
 
 ## neopbx supervisor queue
 

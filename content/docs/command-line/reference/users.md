@@ -1,6 +1,6 @@
 ---
 title: neopbx users
-description: 11 commands. Accounts: create, change, disable, delete, and their system role.
+description: 25 commands. Accounts: create, change, disable, delete, and their system role.
 order: 16
 quoted: true
 icon: badge
@@ -10,9 +10,101 @@ Accounts: create, change, disable, delete, and their system role.
 
 `neopbx users --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
 
+## neopbx users add-person
+
+Add a person with their extension, desk phone and voicemail in one step.
+
+What Add a person in the console makes, all or nothing: the account (as users create), with --extension its extension, a desk phone on it and its voicemail box. A number that is taken or outside the department's range makes nothing. A desk phone needs device.edit, switching voicemail off needs voicemail.edit.
+
+```text quoted
+neopbx users add-person --username USERNAME [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--username USERNAME` | the sign-in name (required) |
+| `--department-id DEPARTMENT_ID` | the department (default: the default department) |
+| `--role ROLE` | the role in the department: manager, group_admin, receptionist, user or a custom role's key |
+| `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
+| `--password PASSWORD` | the first password; prefer --password-stdin |
+| `--email EMAIL` | the mail address |
+| `--first-name FIRST_NAME` | the first name |
+| `--last-name LAST_NAME` | the last name |
+| `--language LANGUAGE` | the language code (de, en) |
+| `--time-zone TIME_ZONE` | the time zone (Europe/Berlin) |
+| `--send-mail` | mail the password link to the account's address (default true) |
+| `--extension JSON` | the extension as JSON: number, and desk_phone (true adds a desk phone), desk_phone_name, voicemail (false switches the box off) |
+
+Needs the permission account.create; changes something, so the token needs read and write access; changes who may do what; the answer holds secrets. Calls `POST /api/people`.
+
+```bash quoted
+neopbx users add-person --username lena --first-name Lena --department-id 2 --extension '{"number":"205","desk_phone":true}'
+```
+
+## neopbx users app-invitations
+
+List an account's app invitations, open ones first.
+
+```text quoted
+neopbx users app-invitations <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id |
+
+Needs the permission account.view; only reads. Calls `GET /api/users/{id}/app-invitations`.
+
+## neopbx users app-invite
+
+Invite a person to set up the phone app.
+
+Only for an account that never signed in and has no password or passkey. The link works once, in the phone app's scanner or in a browser to choose the password, for 24 hours or the --hours you choose (1, 24, 72 or 168); the account's open invitation ends. On a terminal the command also draws the QR code. With --send-mail the link also goes to the account's address.
+
+```text quoted
+neopbx users app-invite <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+| Flag | What it is |
+|---|---|
+| `--hours N` | how long it works: 1, 24, 72 or 168 hours |
+| `--send-mail` | mail the link to the account's address |
+
+Needs the permission account.edit; changes something, so the token needs read and write access; changes who may do what; the answer holds secrets. Calls `POST /api/users/{id}/app-invitations`.
+
+```bash quoted
+neopbx users app-invite 15
+neopbx users app-invite 15 --hours 72 --send-mail
+```
+
+## neopbx users app-sessions
+
+List an account’s app sessions.
+
+```text quoted
+neopbx users app-sessions <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the id |
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission account.sessions; only reads. Calls `GET /api/users/{id}/app-sessions`.
+
 ## neopbx users avatar
 
-Download an account's profile picture (use --output).
+Download an account's profile picture, a JPEG or PNG square (use --output).
 
 ```text quoted
 neopbx users avatar <id> [flags]
@@ -22,15 +114,20 @@ neopbx users avatar <id> [flags]
 |---|---|
 | `<id>` | the account's id, from neopbx users list |
 
+| Flag | What it is |
+|---|---|
+| `--size small\|large` | small (96 pixels) or large (up to 512, the default) |
+
 Needs a signed-in account; only reads. Calls `GET /api/users/{id}/avatar`.
 
 ```bash quoted
-neopbx users avatar 15 --output anna.webp
+neopbx users avatar 15 --output anna.jpg
+neopbx users avatar 15 --size small --output anna-small.jpg
 ```
 
 ## neopbx users avatars
 
-List which accounts have a profile picture.
+List the accounts with a profile picture whose name you see, with their extension numbers.
 
 ```text quoted
 neopbx users avatars [flags]
@@ -40,6 +137,26 @@ Needs a signed-in account; only reads. Calls `GET /api/users/avatars`.
 
 ```bash quoted
 neopbx users avatars
+```
+
+## neopbx users confirm-emails
+
+Mark the addresses of many accounts as confirmed at once.
+
+Only after you checked that each address is its person's: a confirmed address can link the account to a sign-in provider. Each account must be one you may manage, never your own and never an owner, with an address no other account has as a confirmed one; the others are listed as skipped with the reason. Each confirmation is audited. Find the accounts with neopbx users reach --flag email_unconfirmed.
+
+```text quoted
+neopbx users confirm-emails --ids A,B [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--ids A,B` | the accounts' ids, from neopbx users reach --flag email_unconfirmed (required) |
+
+Needs the permission account.edit; changes something, so the token needs read and write access; changes who may do what. Calls `POST /api/users/email-confirmations`.
+
+```bash quoted
+neopbx users confirm-emails --ids 14,15,22
 ```
 
 ## neopbx users create
@@ -130,6 +247,66 @@ Needs the permission account.edit; changes something, so the token needs read an
 neopbx users enable 15
 ```
 
+## neopbx users fax
+
+Show which of a person's numbers take faxes.
+
+Lists the entered numbers that lead straight to the person's extension, whether each listens for fax machines and into which box, and the person's own box.
+
+```text quoted
+neopbx users fax <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission number.view; only reads. Calls `GET /api/users/{id}/fax`.
+
+```bash quoted
+neopbx users fax 15
+```
+
+## neopbx users fax-off
+
+Stop a person's numbers taking faxes.
+
+The person's box and its faxes stay.
+
+```text quoted
+neopbx users fax-off <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission number.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/users/{id}/fax`.
+
+```bash quoted
+neopbx users fax-off 15 --yes
+```
+
+## neopbx users fax-on
+
+Let a person's numbers take faxes into their own box.
+
+Every entered number that leads straight to the person's extension answers its calls, listens for a fax machine first and sends faxes into the person's own box; other calls go where they went. Needs number.edit in the department of each of the numbers.
+
+```text quoted
+neopbx users fax-on <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission number.edit; changes something, so the token needs read and write access. Calls `PUT /api/users/{id}/fax`.
+
+```bash quoted
+neopbx users fax-on 15
+```
+
 ## neopbx users list
 
 List the accounts you may see, with their status and system role.
@@ -177,6 +354,111 @@ Needs the permission account.edit; changes something, so the token needs read an
 ```bash quoted
 neopbx users password-link 15 --value url
 neopbx users password-link 15 --send-mail
+```
+
+## neopbx users reach
+
+List the people you may see with their extension and whether calls reach them now.
+
+reach is reachable (a device is registered), unreachable (none is), no_device, no_extension, extension_off, disabled or unknown (you may not see the devices, or the server has no connection to Asterisk). Each part shows only what the separate commands would show you.
+
+```text quoted
+neopbx users reach [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | only people whose name, username, mail address, extension or direct number holds this |
+| `--department-id DEPARTMENT_ID` | only members of this department |
+| `--status active\|disabled` | only active or disabled accounts |
+| `--reach reachable\|unreachable\|no_device` | only people with this reach |
+| `--flag email_unconfirmed\|email_duplicate\|directory_entry_gone\|directory_unchecked` | only accounts with this flag: an address nobody confirmed, an address confirmed on several accounts, a directory account disabled because its entry is gone, or one whose entry could not be checked for a while |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission account.view; only reads. Calls `GET /api/people`.
+
+```bash quoted
+neopbx users reach --reach unreachable
+neopbx users reach --reach no_device --all --value user.username
+```
+
+## neopbx users reach-show
+
+Show one person with their extension, devices and whether calls reach them now.
+
+```text quoted
+neopbx users reach-show <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission account.view; only reads. Calls `GET /api/people/{id}`.
+
+```bash quoted
+neopbx users reach-show 15
+```
+
+## neopbx users remove-app-session
+
+Remove one of an account's app sessions.
+
+```text quoted
+neopbx users remove-app-session <id> <session_id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the id |
+| `<session_id>` | the session id |
+
+Needs the permission account.sessions; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; changes who may do what. Calls `DELETE /api/users/{id}/app-sessions/{session_id}`.
+
+## neopbx users remove-avatar
+
+Remove an account's profile picture; the initials show again.
+
+A picture from the sign-in provider or the directory is not taken again until it changes there.
+
+```text quoted
+neopbx users remove-avatar <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+Needs the permission account.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/users/{id}/avatar`.
+
+```bash quoted
+neopbx users remove-avatar 15 --yes
+```
+
+## neopbx users set-avatar
+
+Set an account's profile picture from a JPEG, PNG, WebP or GIF file of up to 8.4 MB.
+
+The server cuts the middle square and keeps its own copy without the file's metadata. It wins over the picture from the sign-in provider or the directory until it is removed.
+
+```text quoted
+neopbx users set-avatar <id> --file PATH [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id, from neopbx users list |
+
+| Flag | What it is |
+|---|---|
+| `--file PATH` | the file to upload |
+
+Needs the permission account.edit; changes something, so the token needs read and write access. Calls `PUT /api/users/{id}/avatar`.
+
+```bash quoted
+neopbx users set-avatar 15 --file anna.jpg
 ```
 
 ## neopbx users show
@@ -239,6 +521,7 @@ neopbx users update <id> [flags]
 | Flag | What it is |
 |---|---|
 | `--email EMAIL` | the mail address |
+| `--email-confirmed` | vouch that the account's address is its own (true) or take that back (false); an address set here is confirmed anyway |
 | `--first-name FIRST_NAME` | the first name |
 | `--last-name LAST_NAME` | the last name |
 | `--language LANGUAGE` | the language code (de, en) |
@@ -251,4 +534,20 @@ Needs the permission account.edit; changes something, so the token needs read an
 ```bash quoted
 neopbx users update 15 --last-name Meyer
 neopbx users update 15 --language de --time-zone Europe/Berlin
+neopbx users update 15 --email-confirmed=true
 ```
+
+## neopbx users withdraw-app-invitation
+
+Withdraw an open app invitation so its code stops working.
+
+```text quoted
+neopbx users withdraw-app-invitation <id> <invitation_id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the account's id |
+| `<invitation_id>` | the invitation's id, from neopbx users app-invitations |
+
+Needs the permission account.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; changes who may do what. Calls `DELETE /api/users/{id}/app-invitations/{invitation_id}`.

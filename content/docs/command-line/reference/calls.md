@@ -1,6 +1,6 @@
 ---
 title: neopbx calls
-description: 18 commands. The call journal, the calls up now, and making, holding, transferring, merging and ending calls.
+description: 19 commands. The call journal, the calls up now, and making, holding, transferring, merging and ending calls.
 order: 28
 quoted: true
 icon: history
@@ -84,6 +84,26 @@ Needs a signed-in account; only reads. Calls `GET /api/calls/export`.
 
 ```bash quoted
 neopbx calls export --direction inbound --from 2026-12-01T00:00:00.000Z -o calls.csv
+```
+
+## neopbx calls fax
+
+Take a call as a fax: the other party's fax goes into your own fax box.
+
+For when you answered a call and hear a fax machine. Your side of the call ends, and the fax lands in your fax box (the box of the kind user for your extension) and shows under Fax like any received fax. Only for your own call: there is no acting for another extension. A calling fax machine gives up some 35 to 60 seconds after the answer, so take the fax within about 30 seconds.
+
+```text quoted
+neopbx calls fax <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the call's id, from neopbx calls live |
+
+Needs a signed-in account; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given; runs something on the server or a phone. Calls `POST /api/calls/{id}/fax`.
+
+```bash quoted
+neopbx calls fax 3f2a9c1e0b7d4a55 --yes
 ```
 
 ## neopbx calls filters

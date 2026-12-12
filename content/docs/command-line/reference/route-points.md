@@ -1,7 +1,7 @@
 ---
 title: neopbx route-points
 description: 8 commands. Route points: numbers whose calls an application decides through the call control API.
-order: 51
+order: 54
 quoted: true
 icon: alt_route
 ---

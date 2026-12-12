@@ -1,7 +1,7 @@
 ---
 title: neopbx event-log
 description: 5 Befehle. Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen.
-order: 63
+order: 66
 quoted: true
 ---
 

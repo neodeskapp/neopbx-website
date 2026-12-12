@@ -1,7 +1,7 @@
 ---
 title: neopbx wallboards
 description: 8 Befehle. Wallboards und ihre Kiosk-Links verwalten.
-order: 54
+order: 57
 quoted: true
 ---
 

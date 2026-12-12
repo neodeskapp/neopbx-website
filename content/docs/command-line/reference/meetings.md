@@ -1,7 +1,7 @@
 ---
 title: neopbx meetings
 description: 19 commands. Video meetings: your meetings and personal room, their participants, recordings and settings.
-order: 48
+order: 51
 quoted: true
 icon: video_settings
 ---

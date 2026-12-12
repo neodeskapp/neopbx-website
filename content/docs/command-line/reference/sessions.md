@@ -1,6 +1,6 @@
 ---
 title: neopbx sessions
-description: 3 commands. Console sign-ins: the browsers an account is signed in on.
+description: 4 commands. Console sign-ins: the browsers an account is signed in on.
 order: 14
 quoted: true
 icon: devices
@@ -9,6 +9,26 @@ icon: devices
 Console sign-ins: the browsers an account is signed in on.
 
 `neopbx sessions --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx sessions all
+
+List active browser sessions you may manage.
+
+```text quoted
+neopbx sessions all [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission account.sessions; only reads. Calls `GET /api/sessions`.
+
+```bash quoted
+neopbx sessions all
+```
 
 ## neopbx sessions end
 

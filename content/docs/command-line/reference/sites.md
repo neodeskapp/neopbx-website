@@ -1,7 +1,7 @@
 ---
 title: neopbx sites
 description: 12 commands. Remote sites whose phones reach the server through a gateway: pairing codes, devices, the tunnel's state.
-order: 57
+order: 60
 quoted: true
 icon: lan
 ---

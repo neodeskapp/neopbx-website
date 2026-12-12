@@ -1,6 +1,6 @@
 ---
 title: neopbx dids
-description: 6 commands. DIDs: the providers' numbers that reach the server, and where their calls go.
+description: 8 commands. DIDs: the providers' numbers that reach the server, and where their calls go.
 order: 25
 quoted: true
 icon: pin
@@ -103,6 +103,50 @@ Needs the permission number.view; only reads. Calls `GET /api/dids`.
 ```bash quoted
 neopbx dids list --trunk 2
 neopbx dids list --destination-kind extension --destination-id 5
+```
+
+## neopbx dids path
+
+Show what happens when someone calls one DID.
+
+```text quoted
+neopbx dids path <did_id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<did_id>` | the DID's id, from neopbx dids list |
+
+Needs the permission number.view; only reads. Calls `GET /api/incoming-paths/{did_id}`.
+
+```bash quoted
+neopbx dids path 4
+```
+
+## neopbx dids paths
+
+List what happens when someone calls each DID.
+
+Each DID's path for a caller no caller rule picks out, while office hours are open and outside them, as the engine routes the call.
+
+```text quoted
+neopbx dids paths [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--trunk TRUNK` | only this trunk's |
+| `--department DEPARTMENT` | only this department's |
+| `--search SEARCH` | digits of the number or part of the name |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission number.view; only reads. Calls `GET /api/incoming-paths`.
+
+```bash quoted
+neopbx dids paths
+neopbx dids paths --search 23125100 --json
 ```
 
 ## neopbx dids show

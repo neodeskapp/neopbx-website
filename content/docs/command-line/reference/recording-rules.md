@@ -1,7 +1,7 @@
 ---
 title: neopbx recording-rules
 description: 5 commands. Recording rules: which calls are recorded, with announcement, control and retention.
-order: 46
+order: 48
 quoted: true
 icon: policy
 ---

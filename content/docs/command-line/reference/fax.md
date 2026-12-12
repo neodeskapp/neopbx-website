@@ -210,7 +210,7 @@ neopbx fax detection-line-remove 2 --yes
 
 Let a line listen for fax machines on calls that match no entered number.
 
-Such calls are answered and checked for a fax machine's calling tone first; everything else goes to the line's default destination. Needs number.edit in every department that uses the line.
+Such calls are answered at once and go to the line's default destination without delay, while the server listens for a fax machine's calling tone. Needs number.edit in every department that uses the line.
 
 ```text quoted
 neopbx fax detection-line-set <trunk> --box BOX [flags]
@@ -252,7 +252,7 @@ neopbx fax detection-lines
 
 ## neopbx fax detection-list
 
-List the DIDs that listen for fax machines.
+List the numbers that also take faxes, with the box each sends them to.
 
 ```text quoted
 neopbx fax detection-list [flags]
@@ -272,7 +272,7 @@ neopbx fax detection-list
 
 ## neopbx fax detection-remove
 
-Stop a DID listening for fax machines.
+Stop a number taking faxes; its calls stay as they are.
 
 ```text quoted
 neopbx fax detection-remove <did> [flags]
@@ -290,9 +290,9 @@ neopbx fax detection-remove 4 --yes
 
 ## neopbx fax detection-set
 
-Let a DID listen for fax machines and send them to a box.
+Let a number also take faxes: it listens for fax machines while its calls ring as usual.
 
-Calls to the DID are answered and checked for a fax machine's calling tone first; everything else goes to the DID's own destination. Without --box the faxes go to the person's own box when the DID leads straight to one, else to the box of the DID's department.
+Calls to the number are answered at once and go to its own destination without delay, so the caller pays from the first second. While nobody has answered, the server listens for a fax machine's calling tone for up to the fax setting detect_seconds; a tone takes the call into the box. Without --box the faxes go to the person's own box when the number leads straight to one, else to the box of the number's department.
 
 ```text quoted
 neopbx fax detection-set <did> [flags]
@@ -646,6 +646,10 @@ neopbx fax settings-set [flags]
 | `--max-faxes-per-10-minutes N` | how many faxes a person sends from the console or the API in 10 minutes |
 | `--detect-new-numbers all\|direct\|off` | which newly entered numbers listen for fax machines; numbers entered before keep what they have |
 | `--cover-template COVER_TEMPLATE` | the cover page's text with placeholders; empty for the built-in one |
+| `--forward any\|domains\|off` | where a fax may be forwarded by mail: any address, only the listed domains, or not at all |
+| `--forward-domains A,B` | the domains a fax may be forwarded to with --forward domains |
+| `--forward-addresses N` | how many addresses one forward goes to |
+| `--forwards-per-hour N` | how many faxes a person forwards in an hour |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/fax/settings`.
 
@@ -653,6 +657,7 @@ Needs the permission server.config; changes something, so the token needs read a
 neopbx fax settings-set --attempts 5 --retry-minutes 10
 neopbx fax settings-set --t38=false
 neopbx fax settings-set --detect-new-numbers direct
+neopbx fax settings-set --forward domains --forward-domains fernhill.example,supplies.example
 ```
 
 ## neopbx fax show

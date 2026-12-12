@@ -40,6 +40,8 @@ Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax 
 
 Unter **Supervisor**, **Anrufe**, **Faxpostfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
 
+![Die Faxpostfächer, die eigenen Postfächer der Personen hinter einer Zeile](shot:docs-fax-boxes-de)
+
 Für ein Team, etwa für Rechnungen, wählst du am Ende der Suchzeile **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
 
 ![Das Formular für ein neues Faxpostfach](shot:docs-fax-box-de)

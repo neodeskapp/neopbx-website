@@ -1080,7 +1080,8 @@
 		"a-fax-machine-without-a-calling-tone",
 		"when-the-detection-was-wrong",
 		"recordings-and-voicemail",
-		"calls-a-line-never-matched"
+		"calls-a-line-never-matched",
+		"what-it-costs"
 	],
 	"phone-system/fax/mail-to-fax": [
 		"set-it-up",

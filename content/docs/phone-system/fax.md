@@ -42,6 +42,8 @@ A fax machine that sends no calling tone reaches the voice destination. The pers
 
 Under **Supervisor**, **Calls**, **Fax boxes** you see each box with who reads it and the numbers and lines whose faxes arrive in it. Department and team boxes come first; people's own boxes are behind one row, such as "People's own boxes, 9", with a search. NeoPBX makes the boxes of people and departments by itself; they go with their person or department and cannot be deleted.
 
+![The fax boxes, with people's own boxes behind one row](shot:docs-fax-boxes)
+
 To add a box for a team, such as invoices, choose **Add a box** at the end of the search row. A box needs a name and who reads it: a department, a person, or a team of people you choose. The fax number, the mail addresses, the internal number, the station ID and the page header are under **More**, each showing what it uses when you leave it empty.
 
 ![The form for a new fax box](shot:docs-fax-box)

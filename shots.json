@@ -1008,7 +1008,7 @@
           "click": "text=Archive service"
         },
         {
-          "wait": 1500
+          "wait": 4000
         }
       ],
       "clip": {
@@ -1306,7 +1306,7 @@
           "click": "text=Archive service"
         },
         {
-          "wait": 1500
+          "wait": 4000
         }
       ],
       "clip": {
@@ -1515,7 +1515,7 @@
     },
     {
       "name": "docs-fax-box",
-      "path": "/supervisor/calls/faxes",
+      "path": "/supervisor/calls/faxes?tab=boxes",
       "api": [
         [
           "PATCH",
@@ -1533,9 +1533,6 @@
       "steps": [
         {
           "waitFor": "main h1"
-        },
-        {
-          "click": "[role=tab]:has-text(\"Boxes\"), a:has-text(\"Boxes\")"
         },
         {
           "wait": 1000
@@ -1756,7 +1753,7 @@
     },
     {
       "name": "docs-fax-box-de",
-      "path": "/supervisor/calls/faxes",
+      "path": "/supervisor/calls/faxes?tab=boxes",
       "api": [
         [
           "PATCH",
@@ -1774,9 +1771,6 @@
       "steps": [
         {
           "waitFor": "main h1"
-        },
-        {
-          "click": "[role=tab]:has-text(\"Postfächer\"), a:has-text(\"Postfächer\")"
         },
         {
           "wait": 1000
@@ -1825,6 +1819,70 @@
       ],
       "clip": ".settings-main:has(#fax-settings)",
       "pad": 12
+    },
+    {
+      "name": "docs-fax-boxes",
+      "path": "/supervisor/calls/faxes?tab=boxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 70,
+        "width": 1120,
+        "height": 510
+      }
+    },
+    {
+      "name": "docs-fax-boxes-de",
+      "path": "/supervisor/calls/faxes?tab=boxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 70,
+        "width": 1120,
+        "height": 510
+      }
     }
   ]
 }

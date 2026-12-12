@@ -1290,7 +1290,8 @@
 		"follow-a-fax",
 		"forward-a-fax-by-mail",
 		"send-a-fax-by-mail",
-		"take-a-call-as-a-fax"
+		"take-a-call-as-a-fax",
+		"in-the-phone-and-desktop-app"
 	],
 	"web-caller/meetings": [
 		"enable-the-meeting-service",

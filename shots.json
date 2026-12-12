@@ -1485,7 +1485,9 @@
         [
           "PUT",
           "/api/fax/detection/lines/1",
-          {}
+          {
+            "box_id": "1"
+          }
         ]
       ],
       "viewport": {
@@ -1720,7 +1722,9 @@
         [
           "PUT",
           "/api/fax/detection/lines/1",
-          {}
+          {
+            "box_id": "1"
+          }
         ]
       ],
       "viewport": {

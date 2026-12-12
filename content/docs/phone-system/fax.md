@@ -24,8 +24,6 @@ In the number list, a fax mark shows which numbers take faxes, and each number's
 
 ![The switch on a person's page](shot:docs-fax-person)
 
-![The switch on a line's page](shot:docs-fax-line)
-
 **What it costs:** a number that takes faxes answers every call at once, so the caller pays from the first second, also when nobody picks up. [How fax detection works](/docs/phone-system/fax/detection) explains why and what the caller hears.
 
 **New numbers:** under **Settings**, **Mail and fax**, **New numbers take faxes** decides whether numbers you enter later listen from the start: **Every new number** (the default on a new install), **Only a person's direct number**, or **None** (the default after an update).

@@ -6,7 +6,7 @@ order: 20
 
 Fax geht ohne Einrichtung. Jede Person mit Nebenstelle hat ein eigenes Faxpostfach, und jede Abteilung hat eins. Zum Senden braucht es eine Datei und eine Nummer; das tun die Leute im Web-Telefon, siehe [Faxe senden und lesen](/docs/web-caller/fax). Diese Seite ist für Admins: welche Nummern Faxe annehmen, und die Postfächer.
 
-![Fax in der Konsole unter Supervisor, Anrufe, Faxe](shot:docs-fax-de)
+![Fax in der Konsole unter Supervisor, Anrufe, Faxe](shot:docs-fax)
 
 ## Eine Nummer Faxe annehmen lassen {#let-a-number-take-faxes}
 
@@ -16,13 +16,7 @@ Eine Nummer, die Faxe annimmt, klingelt weiter für Sprachanrufe. Solange nieman
 2. Für eine Person schaltest du auf ihrer Seite unter **Admin**, **Personen** **Nimmt Faxe auf der eigenen Nummer an** ein. Das gilt für jede Nummer, die direkt zu ihr führt.
 3. Für Anrufe einer Leitung, die zu keiner eingetragenen Nummer passen, schaltest du auf der Seite der Leitung unter **Admin**, **Leitungen** **Anrufe für hier nicht eingetragene Nummern nehmen auch Faxe an** ein.
 
-![Der Schalter an einer Nummer mit dem Postfach, in das ihre Faxe gehen](shot:docs-fax-number-de)
-
 In der Nummernliste zeigt ein Faxzeichen, welche Nummern Faxe annehmen, und das Menü jeder Nummer hat **Auch Faxe annehmen** und **Keine Faxe mehr annehmen**.
-
-![Der Schalter auf der Seite einer Person](shot:docs-fax-person-de)
-
-![Der Schalter auf der Seite einer Leitung](shot:docs-fax-line-de)
 
 **Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt also ab der ersten Sekunde, auch wenn niemand abhebt. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
 
@@ -41,8 +35,6 @@ Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax 
 Unter **Supervisor**, **Anrufe**, **Faxe**, **Postfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
 
 Für ein Team, etwa für Rechnungen, wählst du **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
-
-![Das Formular für ein neues Faxpostfach](shot:docs-fax-box-de)
 
 Das Postfach einer Person gehört der Person, nicht der Nebenstelle. Wechselt eine Nebenstelle die Hand, beginnt die nächste Person mit einem leeren Postfach.
 

@@ -8,8 +8,6 @@ Die Faxeinstellungen stehen in der Konsole unter **Einstellungen**, **Mail und F
 
 Oben steht, was Admins ändern: **Neue Nummern nehmen Faxe an**, **Faxe aufbewahren, Tage** und **Text des Deckblatts**. **Fax per Mail** und **Erweitert** sind zugeklappt; der Kopf von **Erweitert** nennt jede Einstellung darin, die nicht auf ihrem Standard steht.
 
-![Die Faxeinstellungen](shot:docs-fax-settings-de)
-
 ## Einstellungen {#settings}
 
 | In der Konsole | Einstellung | Standard | Was sie tut |

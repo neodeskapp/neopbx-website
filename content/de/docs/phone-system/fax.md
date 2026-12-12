@@ -14,7 +14,7 @@ Ein Faxpostfach sammelt empfangene und gesendete Dokumente. Du kannst eine eigen
 2. Leite eine Rufnummer oder eingehende Regel an das Faxpostfach weiter. Soll dieselbe Nummer weiterhin Sprachanrufe annehmen, wähle im Reiter **Postfächer** unter **Faxerkennung auf Sprachnummern** die Aktion **Nummer hinzufügen**. Wähle die Nummer und unter **Faxe gehen an** das Ziel.
 3. Öffne unter **Empfangen** das PDF oder lade es herunter. Wenn du den [Mailversand](/docs/server/mail) eingerichtet hast, kann das Postfach auch das PDF oder einen Link verschicken.
 
-Die Faxerkennung achtet auf den Faxton des Anrufers. Sendet ein Gerät keinen Faxton, geht der Anruf ans gewohnte Sprachziel.
+Die Faxerkennung achtet auf den Faxton des Anrufers. Sendet ein Gerät keinen Faxton, geht der Anruf ans gewohnte Sprachziel. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) sagt, was es den Anrufer kostet, wenn eine Nummer auf Faxgeräte horcht.
 
 ## Fax senden {#send-a-fax}
 

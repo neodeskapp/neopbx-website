@@ -3,6 +3,7 @@ title: Fax
 description: Receive faxes as PDFs, route fax tones to a box and send documents from the console.
 order: 20
 icon: receipt_long
+fold: true
 ---
 
 A fax box keeps received and sent documents. Use a dedicated number for fax or let one number handle both voice and fax calls.
@@ -15,7 +16,7 @@ A fax box keeps received and sent documents. Use a dedicated number for fax or l
 2. Route a number or inbound rule to the fax box. To keep the voice destination on the same number, go to **Fax detection on voice numbers** in the **Boxes** tab, select **Add a number**, then choose the number and **Faxes go to**.
 3. Open **Received** to read or download the PDF. If you have configured [mail](/docs/server/mail), the box can also mail the PDF or a link.
 
-Fax detection listens for the calling fax tone. A machine that sends no calling tone reaches the usual voice destination.
+Fax detection listens for the calling fax tone. A machine that sends no calling tone reaches the usual voice destination. [How fax detection works](/docs/phone-system/fax/detection) says what listening costs the caller.
 
 ## Send a fax
 

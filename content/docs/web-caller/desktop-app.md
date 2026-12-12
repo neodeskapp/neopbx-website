@@ -17,9 +17,7 @@ You need an extension and a working web caller to place or receive calls. Closin
 
 ## Print to fax
 
-The app brings a printer named **NeoPBX Fax**. Print from any program to it, and the web caller's fax sender opens with the printed pages, whatever the app showed. The window comes up from the tray, and a call in it goes on. Type the number or a contact's name and send, as in [Send a fax](/docs/web-caller/fax#send-a-fax). A notification tells you when the fax went out or why it failed.
-
-A second printout while the sender is open waits, since two printouts are usually two faxes. The sender says "1 more printout waiting" and offers **Add its pages to this fax** for a document printed in parts. Printouts made while you were signed out or the app was closed are offered when it opens, never sent by themselves.
+The app brings a printer named **NeoPBX Fax**. Print from any program to it, and a window shows the pages. Click a page to read it at the window's width. Type or paste the fax number, or pick a recent fax number or a contact, add a note for a cover page if you like, and choose **Send fax**. A notification tells you when the fax went out or why it failed, and opens your sent faxes.
 
 You need a fax box you may send from and an extension. The printer appears once you are signed in to such a phone system, and goes away when you sign out of every phone system or turn off **Fax printer** in **Settings…**. No driver is installed. On Linux and macOS an account that may add printers sets it up by itself; other accounts and Windows ask an administrator once, through **Set up the printer** in the settings. If the printer cannot be taken away again, the settings say so, and **Remove the printer** asks an administrator once. Each account of a computer gets its own printer, and no other account can print through it. Printouts made while the app is closed wait in the print queue until it runs.
 

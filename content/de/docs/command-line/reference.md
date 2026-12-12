@@ -76,7 +76,7 @@ Die Befehlsbeschreibungen stehen auf Englisch, so wie die Kommandozeile sie mit 
 | [sites](/docs/command-line/reference/sites) | Standorte und ihre Gateway-Verbindungen verwalten. | 12 |
 | [media](/docs/command-line/reference/media) | Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen. | 8 |
 | [music](/docs/command-line/reference/music) | Wartemusik und ihre Zuordnung zu Abteilungen verwalten. | 11 |
-| [fax](/docs/command-line/reference/fax) | Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen. | 31 |
+| [fax](/docs/command-line/reference/fax) | Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen. | 31 |
 | [reports](/docs/command-line/reference/reports) | Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren. | 4 |
 | [report-schedules](/docs/command-line/reference/report-schedules) | Berichte nach Zeitplan per Mail verschicken. | 7 |
 | [event-log](/docs/command-line/reference/event-log) | Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen. | 5 |

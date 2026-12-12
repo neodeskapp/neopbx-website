@@ -76,14 +76,18 @@ During a fax call, the call screen shows "Incoming fax" or "Outgoing fax" with t
 
 The phone app has the same faxes under the **Voicemail** tab: switch between **Voicemail** and **Fax** at the top. The count on the tab adds new voicemails and unread faxes. On a tablet and in the desktop app, **Fax** is an entry of its own next to Voicemail.
 
-- **New fax** opens the sender. Add PDFs, photos, or **Scan** pages with the camera. On iPhone the system's document camera takes them; on Android drag the corners to the edges of the page, then **Use page**. Scanned pages turn black and white.
-- An opened fax has **Answer by fax**, **Call** and **Share PDF**, and under **More**: **Download as PDF**, **Forward by mail**, **Mark unread** and **Delete**.
+- **New fax** opens the sender. Add PDFs from **Files**, pictures from **Photos**, or **Scan** pages with the camera. On iPhone the system's document camera takes them. On Android the phone's camera app takes the photo; then drag the corners to the edges of the page and choose **Use page**. Scanned pages turn black and white.
+- The first scan on Android asks for the camera. If you refuse, the app says "The camera is off for NeoPBX" and offers **Open phone settings**, where you turn on Camera for NeoPBX.
+- An opened fax has **Answer by fax**, **Call** and **Share PDF**, which opens the phone's share sheet. Under the menu are **Download as PDF**, **Forward by mail…**, **Mark unread** and **Delete**. **Forward by mail…** follows your administrator's forwarding setting, as in the web caller.
+- A fax on its way shows its progress and **Stop fax**.
 - The app notifies you when a fax arrives, and when a fax you sent went out or why it did not. **Settings**, **Notifications**, **Faxes** turns this off.
 
-![The phone app's fax list, with a fax being sent](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-list-8f8bd61b.png "390x844")
+![A received fax in the phone app](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-reader-3cc2699c.png "390x844")
+
+![A fax being sent from the phone app, with Stop fax](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-progress-fab48ac9.png "390x844")
 
 ![The phone app's sender with a PDF and a scanned page](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-sender-d886956c.png "390x844")
 
-![Scanning a page on Android: the corners sit on the edges of the page](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-scan-a18d075a.png "390x844")
+![Placing the corners of a scanned page on Android](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-scan-a18d075a.png "390x844")
 
 With the desktop app you can also print to fax from any program; see [Print to fax](/docs/web-caller/desktop-app#print-to-fax).

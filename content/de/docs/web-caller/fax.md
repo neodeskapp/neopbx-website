@@ -4,20 +4,20 @@ description: Lies die Faxe, die dich erreichen, sende ein PDF oder Bilder als Fa
 order: 5
 ---
 
-Sobald du eine Nebenstelle hast, hast du eine eigene Faxbox. Sie gehört nur dir. Außerdem liest du die Faxbox deiner Abteilung. Alles steht im Reiter **Fax** des Web-Telefons.
+Sobald du eine Nebenstelle hast, hast du ein eigenes Faxpostfach. Es gehört nur dir. Außerdem liest du das Faxpostfach deiner Abteilung. Alles steht im Reiter **Fax** des Web-Telefons.
 
 ![Der Reiter Fax mit einem geöffneten empfangenen Fax](shot:docs-fax-tab-de)
 
 ## Ein Fax lesen {#read-a-fax}
 
-Die Liste zeigt empfangene und gesendete Faxe, das neueste oben. Ungelesene Faxe sind fett, und der Reiter zählt sie. Liest du mehr als eine Faxbox, wähl über der Liste eine aus, um nur ihre Faxe zu sehen.
+Die Liste zeigt empfangene und gesendete Faxe, das neueste oben. Ungelesene Faxe sind fett, und der Reiter zählt sie. Liest du mehr als ein Faxpostfach, wähl über der Liste eins aus, um nur ihre Faxe zu sehen.
 
 Wähl ein Fax, um es zu öffnen. Es zeigt eine Seite groß und die anderen daneben; mit den Pfeiltasten blätterst du. Von dort aus:
 
 - **Per Fax antworten** öffnet ein neues Fax an die Nummer des Absenders.
 - **Anrufen** ruft die Nummer an.
 - **PDF** lädt das Fax herunter.
-- Unter **Mehr**: **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen…**. Löschen entfernt das Fax für alle, die die Faxbox lesen.
+- Unter **Mehr**: **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen…**. Löschen entfernt das Fax für alle, die das Faxpostfach lesen.
 
 Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie auf einmal. Kommt ein Fax an, sagt es die Seite, und der Browser zeigt eine Benachrichtigung, solange der Reiter im Hintergrund ist.
 
@@ -34,9 +34,9 @@ Mit **Auswählen** über der Liste markierst du mehrere Faxe und löschst sie au
 
 ![Eine Seite der Vorschau groß geöffnet](shot:docs-fax-viewer-de)
 
-Darfst du aus mehr als einer Faxbox senden, wählst du sie unter **Von**. Deine eigene ist voreingestellt. Die ausgehenden Regeln deiner Nebenstelle gelten. Eine Nummer, die du nicht anrufen darfst, lehnt das Formular also ab, bevor irgendetwas gewählt wird; [Probleme mit Faxen](/docs/phone-system/fax/problems#before-a-fax-is-sent) nennt jede Meldung. Ein Fax an die interne Nummer eines anderen Faxpostfachs kommt dort sofort an, ohne Anruf.
+Darfst du aus mehr als einem Faxpostfach senden, wählst du es unter **Von**. Dein eigenes ist voreingestellt. Die ausgehenden Regeln deiner Nebenstelle gelten. Eine Nummer, die du nicht anrufen darfst, lehnt das Formular also ab, bevor irgendetwas gewählt wird; [Probleme mit Faxen](/docs/phone-system/fax/problems#before-a-fax-is-sent) nennt jede Meldung. Ein Fax an die interne Nummer eines anderen Faxpostfachs kommt dort sofort an, ohne Anruf.
 
-Zum Senden brauchst du eine eigene Nebenstelle. Ohne kannst du deine Faxbox weiter lesen.
+Zum Senden brauchst du eine eigene Nebenstelle. Ohne kannst du dein Faxpostfach weiter lesen.
 
 ## Ein Fax verfolgen {#follow-a-fax}
 
@@ -62,18 +62,20 @@ Hat deine Administration [Fax per Mail](/docs/phone-system/fax/mail-to-fax) eing
 
 ## Einen Anruf als Fax annehmen {#take-a-call-as-a-fax}
 
-Nimmst du einen Anruf an und hörst ein Faxgerät, wähl auf dem Anrufbildschirm **Als Fax annehmen**. Das Fax geht in deine eigene Faxbox, und deine Seite des Anrufs endet. Tu das innerhalb von etwa 30 Sekunden; die meisten Faxgeräte geben nach 35 auf.
+Nimmst du einen Anruf an und hörst ein Faxgerät, wähl auf dem Anrufbildschirm **Als Fax annehmen**. Das Fax geht in dein eigenes Faxpostfach, und deine Seite des Anrufs endet. Tu das innerhalb von etwa 30 Sekunden; die meisten Faxgeräte geben nach 35 auf.
 
 Ein Anruf, der nur wie ein Faxgerät klang, steht unter **Zuletzt** als „Verpasster Anruf, klang wie ein Faxgerät“. Ruf zurück: Jemand wollte dich erreichen.
 
-Während eines Faxanrufs zeigt der Anrufbildschirm „Eingehendes Fax“ oder „Ausgehendes Fax“ mit der Faxbox und der Seite. Du kannst nur auflegen.
+Während eines Faxanrufs zeigt der Anrufbildschirm „Eingehendes Fax“ oder „Ausgehendes Fax“ mit dem Faxpostfach und der Seite. Du kannst nur auflegen.
 
 ## In der Telefon- und Desktop-App {#in-the-phone-and-desktop-app}
 
-Die Telefon-App hat dieselben Faxe im Reiter **Mailbox**: Oben schaltest du zwischen Mailbox und Fax um. Die Zahl am Reiter zählt neue Sprachnachrichten und ungelesene Faxe zusammen. Auf einem Tablet und in der Desktop-App ist **Fax** ein eigener Eintrag neben der Mailbox.
+Die Telefon-App hat dieselben Faxe im Reiter **Mailbox**: Oben schaltest du zwischen **Mailbox** und **Fax** um. Die Zahl am Reiter zählt neue Sprachnachrichten und ungelesene Faxe zusammen. Auf einem Tablet und in der Desktop-App ist **Fax** ein eigener Eintrag neben der Mailbox.
 
-- **Neues Fax** öffnet das Sendeformular. Füg PDFs oder Fotos hinzu oder scanne Seiten mit **Scannen**. Auf dem iPhone nimmt die Dokumentkamera des Systems sie auf; unter Android ziehst du die Ecken an die Kanten der Seite und wählst **Seite übernehmen**. Gescannte Seiten werden schwarz-weiß.
-- Ein geöffnetes Fax hat **Per Fax antworten**, **Anrufen** und **PDF teilen**, unter **Mehr** außerdem Herunterladen, Weiterleiten per Mail, Als ungelesen markieren und Löschen.
-- Die App meldet, wenn ein Fax ankommt und wenn ein Fax, das du gesendet hast, raus ist oder warum nicht. In den Einstellungen schaltest du das unter Benachrichtigungen, Faxe ab.
+- **Neues Fax** öffnet das Sendeformular. Füg PDFs aus **Dateien** oder Bilder aus **Fotos** hinzu oder scanne Seiten mit **Scannen**. Auf dem iPhone nimmt die Dokumentkamera des Systems sie auf. Unter Android macht die Kamera-App des Telefons das Foto; danach ziehst du die Ecken an die Kanten der Seite und wählst **Seite übernehmen**. Gescannte Seiten werden schwarz-weiß.
+- Beim ersten Scan unter Android fragt die App nach der Kamera. Lehnst du ab, sagt sie, dass die Kamera für NeoPBX ausgeschaltet ist, und bietet **Telefoneinstellungen öffnen** an, wo du die Kamera für NeoPBX einschaltest.
+- Ein geöffnetes Fax hat **Per Fax antworten**, **Anrufen** und **PDF teilen**, das die Teilen-Funktion des Telefons öffnet. Im Menü stehen **Als PDF herunterladen**, **Per Mail weiterleiten…**, **Als ungelesen markieren** und **Löschen**. **Per Mail weiterleiten…** folgt der Einstellung deiner Administration, wie im Web-Telefon.
+- Ein Fax unterwegs zeigt seinen Fortschritt und **Fax stoppen**.
+- Die App meldet, wenn ein Fax ankommt und wenn ein Fax, das du gesendet hast, raus ist oder warum nicht. **Einstellungen**, **Benachrichtigungen**, **Faxe** schaltet das ab.
 
 Mit der Desktop-App kannst du auch aus jedem Programm als Fax drucken; siehe [Als Fax drucken](/docs/web-caller/desktop-app#print-to-fax).

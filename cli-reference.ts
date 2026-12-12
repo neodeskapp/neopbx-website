@@ -97,7 +97,7 @@ const GERMAN: Record<string, string> = {
 	'sites': 'Standorte und ihre Gateway-Verbindungen verwalten',
 	'media': 'Codecs, Medienverschlüsselung, NAT und Ländertöne einstellen',
 	'music': 'Wartemusik und ihre Zuordnung zu Abteilungen verwalten',
-	'fax': 'Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen',
+	'fax': 'Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen',
 	'reports': 'Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren',
 	'report-schedules': 'Berichte nach Zeitplan per Mail verschicken',
 	'event-log': 'Ereignisse nachschlagen und die Aufbewahrung der Protokolle einstellen',

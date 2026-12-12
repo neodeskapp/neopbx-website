@@ -31,7 +31,7 @@ A forward on no answer set up at the caller's own provider never starts, since t
 
 ## A fax machine without a calling tone
 
-Some older fax machines send no calling tone. Their call reaches the voice destination like any call. The person who answers and hears a fax machine selects **Take as fax** in the web caller or the app: the fax goes into their own fax box. Take it within about 30 seconds of the answer, since most fax machines give up after 35 seconds.
+Some older fax machines send no calling tone. Their call reaches the voice destination like any call. The person who answers and hears a fax machine selects **Take as fax** in the web caller: the fax goes into their own fax box. Take it within about 30 seconds of the answer, since most fax machines give up after 35 seconds.
 
 ## When the detection was wrong
 

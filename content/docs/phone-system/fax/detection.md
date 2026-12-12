@@ -1,6 +1,6 @@
 ---
 title: How fax detection works
-description: What happens to a call on a number that also takes faxes, what it costs the caller, and what a wrong detection leaves behind.
+description: What happens to a call on a number that also takes faxes, what it costs, and what a wrong detection leaves behind.
 order: 1
 icon: troubleshoot
 ---
@@ -15,9 +15,9 @@ While nobody has answered, NeoPBX listens for the calling tone that a fax machin
 
 Listening ends when a person answers, when the listening time is over (the setting `detect_seconds`, 5 seconds by default), or when the caller hangs up. Speech and key presses in a conversation never turn it into a fax.
 
-## What it costs the caller
+## What it costs {alias=what-it-costs-the-caller}
 
-The caller's network only sends sound once a call is answered, so NeoPBX answers every call on a listening number at once. The caller pays from the first second, also when nobody picks up, and the provider's call log shows the call as answered. For a freephone number, the company pays for every call.
+The caller's network only sends sound once a call is answered, so NeoPBX answers every call on a listening number at once. The caller pays from the first second even when nobody picks up, a forward on no answer or a mailbox at your provider for this number never starts, and a freephone number costs you every call. The caller's provider lists the call as answered.
 
 Because the call is answered, the caller's network plays no tone of its own when the call fails. NeoPBX plays it instead:
 
@@ -26,8 +26,6 @@ Because the call is answered, the caller's network plays no tone of its own when
 | Busy | The busy tone for four seconds |
 | Nobody answered and nothing took the call, or no device was online | "The person you are calling is not available. Please try again later." for a person, "Nobody is available to take your call at the moment. Please try again later." for a group, queue or other destination |
 | No route, an unknown number or a failure | The congestion tone for four seconds |
-
-A forward on no answer set up at the caller's own provider never starts, since the call was answered.
 
 ## A fax machine without a calling tone
 

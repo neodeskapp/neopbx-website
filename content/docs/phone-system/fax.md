@@ -26,7 +26,7 @@ In the number list, a fax mark shows which numbers take faxes, and each number's
 
 ![The switch on a line's page](shot:docs-fax-line)
 
-**What it costs:** a number that takes faxes answers every call at once, so the caller pays from the first second, also when nobody picks up. [How fax detection works](/docs/phone-system/fax/detection) explains why and what the caller hears.
+**What it costs:** a number that takes faxes answers every call at once. The caller pays from the first second even when nobody picks up, a forward on no answer or a mailbox at your provider for this number never starts, and a freephone number costs you every call. [How fax detection works](/docs/phone-system/fax/detection) explains why and what the caller hears.
 
 **New numbers:** under **Settings**, **Mail and fax**, **New numbers take faxes** decides whether numbers you enter later listen from the start: **Every new number** (the default on a new install), **Only a person's direct number**, or **None** (the default after an update).
 
@@ -35,14 +35,16 @@ A fax machine that sends no calling tone reaches the voice destination. The pers
 ## Where faxes go {alias=send-a-fax}
 
 - A person reads their own box in the web caller's **Fax** tab. Nobody else reads it.
-- Department and team boxes show in the **Fax** tab of their members, and under **Supervisor**, **Calls**, **Faxes** for whoever has `fax.view` or `fax.edit` in the department. The list there works like the web caller's, with the reader, the sender and live progress. **Select** picks several faxes; **Delete…** deletes them and **Done** ends the selection.
+- Department and team boxes show in the **Fax** tab of their members, and under **Supervisor**, **Calls**, **Faxes** for whoever has `fax.view` or `fax.edit` in the department. The list there works like the web caller's, with the reader, the sender and live progress. **Select**, next to the search, picks several faxes; **Delete…** deletes them and **Done** ends the selection.
 - If [mail](/docs/server/mail) is set up, a box also mails received faxes as PDF to its mail addresses.
 
 ## Boxes {#boxes}
 
-Under **Supervisor**, **Calls**, **Faxes**, **Boxes** you see each box with who reads it and the numbers and lines whose faxes arrive in it. Department and team boxes come first; people's own boxes are behind one row, such as "People's own boxes, 9", with a search. NeoPBX makes the boxes of people and departments by itself; they go with their person or department and cannot be deleted.
+Under **Supervisor**, **Calls**, **Fax boxes** you see each box with who reads it and the numbers and lines whose faxes arrive in it. Department and team boxes come first; people's own boxes are behind one row, such as "People's own boxes, 9", with a search. NeoPBX makes the boxes of people and departments by itself; they go with their person or department and cannot be deleted.
 
-To add a box for a team, such as invoices, choose **Add a box**. A box needs a name and who reads it: a department, a person, or a team of people you choose. The fax number, the mail addresses, the internal number, the station ID and the page header are under **More**, each showing what it uses when you leave it empty.
+![The fax boxes, with people's own boxes behind one row](shot:docs-fax-boxes)
+
+To add a box for a team, such as invoices, choose **Add a box** at the end of the search row. A box needs a name and who reads it: a department, a person, or a team of people you choose. The fax number, the mail addresses, the internal number, the station ID and the page header are under **More**, each showing what it uses when you leave it empty.
 
 ![The form for a new fax box](shot:docs-fax-box)
 

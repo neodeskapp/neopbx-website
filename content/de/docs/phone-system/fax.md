@@ -24,7 +24,7 @@ In der Nummernliste zeigt ein Faxzeichen, welche Nummern Faxe annehmen, und das 
 
 ![Der Schalter auf der Seite einer Leitung](shot:docs-fax-line-de)
 
-**Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt also ab der ersten Sekunde, auch wenn niemand abhebt. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
+**Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt ab der ersten Sekunde, auch wenn niemand abhebt, eine Weiterleitung bei Nichtmelden oder eine Mailbox bei deinem Anbieter für diese Nummer greift nie, und eine kostenlose Rufnummer kostet dich jeden Anruf. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
 
 **Neue Nummern:** Unter **Einstellungen**, **Mail und Fax** legt **Neue Nummern nehmen Faxe an** fest, ob Nummern, die du später einträgst, von Anfang an horchen: **Jede neue Nummer** (Standard bei einer neuen Installation), **Nur die Durchwahl einer Person** oder **Keine** (Standard nach einem Update).
 
@@ -33,14 +33,16 @@ Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax 
 ## Wohin Faxe gehen {#where-faxes-go}
 
 - Eine Person liest ihr eigenes Postfach im Reiter **Fax** des Web-Telefons. Niemand sonst liest es.
-- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
+- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** neben der Suche markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
 - Ist der [Mailversand](/docs/server/mail) eingerichtet, mailt ein Postfach empfangene Faxe auch als PDF an seine Mailadressen.
 
 ## Postfächer {#boxes}
 
-Unter **Supervisor**, **Anrufe**, **Faxe**, **Postfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
+Unter **Supervisor**, **Anrufe**, **Faxpostfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
 
-Für ein Team, etwa für Rechnungen, wählst du **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
+![Die Faxpostfächer, die eigenen Postfächer der Personen hinter einer Zeile](shot:docs-fax-boxes-de)
+
+Für ein Team, etwa für Rechnungen, wählst du am Ende der Suchzeile **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
 
 ![Das Formular für ein neues Faxpostfach](shot:docs-fax-box-de)
 

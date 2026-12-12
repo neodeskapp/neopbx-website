@@ -15,7 +15,7 @@ A new install lets every newly entered number take faxes. An updated install has
 neopbx fax settings-set --detect-new-numbers all
 ```
 
-Read [what listening costs the caller](/docs/phone-system/fax/detection#what-it-costs-the-caller) first.
+Read [what listening costs](/docs/phone-system/fax/detection#what-it-costs) first.
 
 ## Every person and department gets a box
 
@@ -27,7 +27,7 @@ The update makes a fax box for every person with an extension and every departme
 
 ## One place for fax in the console
 
-Faxes and boxes are under **Supervisor**, **Calls**, **Faxes**, with the tabs **Faxes** and **Boxes**. The old page for fax numbers under **Incoming calls** is gone: its address leads to the Boxes tab, and a number, a line and a person each have a fax switch on their own page; see [Let a number take faxes](/docs/phone-system/fax#let-a-number-take-faxes). The fax settings stay under **Settings**, **Mail and fax**. People read and send their faxes in the web caller's Fax tab.
+Faxes and boxes are under **Supervisor**, **Calls**, in the tabs **Faxes** and **Fax boxes**. The old page for fax numbers under **Incoming calls** is gone: its address leads to **Fax boxes**, and a number, a line and a person each have a fax switch on their own page; see [Let a number take faxes](/docs/phone-system/fax#let-a-number-take-faxes). The fax settings stay under **Settings**, **Mail and fax**. People read and send their faxes in the web caller's Fax tab.
 
 ## Fax calls count as faxes
 

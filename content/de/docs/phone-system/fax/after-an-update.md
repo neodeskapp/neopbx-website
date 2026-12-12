@@ -14,7 +14,7 @@ Bei einer neuen Installation nimmt jede neu eingetragene Nummer Faxe an. Eine ak
 neopbx fax settings-set --detect-new-numbers all
 ```
 
-Lies vorher, [was das Horchen den Anrufer kostet](/docs/phone-system/fax/detection#what-it-costs-the-caller).
+Lies vorher, [was das Horchen kostet](/docs/phone-system/fax/detection#what-it-costs).
 
 ## Jede Person und Abteilung bekommt ein Postfach {#every-person-and-department-gets-a-box}
 
@@ -26,7 +26,7 @@ Das Update legt ein Faxpostfach für jede Person mit Nebenstelle an und für jed
 
 ## Ein Ort für Fax in der Konsole {#one-place-for-fax-in-the-console}
 
-Faxe und Postfächer stehen unter **Supervisor**, **Anrufe**, **Faxe**, mit den Reitern **Faxe** und **Postfächer**. Die alte Seite für Faxnummern unter **Eingehende Anrufe** gibt es nicht mehr: Ihre Adresse führt zum Reiter Postfächer, und eine Nummer, eine Leitung und eine Person haben je einen Faxschalter auf ihrer eigenen Seite; siehe [Eine Nummer Faxe annehmen lassen](/docs/phone-system/fax#let-a-number-take-faxes). Die Faxeinstellungen bleiben unter **Einstellungen**, **Mail und Fax**. Ihre Faxe lesen und senden die Leute im Reiter Fax des Web-Telefons.
+Faxe und Postfächer stehen unter **Supervisor**, **Anrufe**, in den Reitern **Faxe** und **Faxpostfächer**. Die alte Seite für Faxnummern unter **Eingehende Anrufe** gibt es nicht mehr: Ihre Adresse führt zu **Faxpostfächer**, und eine Nummer, eine Leitung und eine Person haben je einen Faxschalter auf ihrer eigenen Seite; siehe [Eine Nummer Faxe annehmen lassen](/docs/phone-system/fax#let-a-number-take-faxes). Die Faxeinstellungen bleiben unter **Einstellungen**, **Mail und Fax**. Ihre Faxe lesen und senden die Leute im Reiter Fax des Web-Telefons.
 
 ## Faxanrufe zählen als Faxe {#fax-calls-count-as-faxes}
 

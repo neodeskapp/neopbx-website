@@ -889,7 +889,8 @@
 	"phone-system/fax": [
 		"receive-faxes",
 		"send-a-fax",
-		"permissions-and-command-line"
+		"permissions-and-command-line",
+		"boxes"
 	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",

@@ -588,7 +588,7 @@
     },
     {
       "name": "docs-fax",
-      "path": "/fax?tab=boxes",
+      "path": "/supervisor/calls/faxes",
       "steps": [
         {
           "waitFor": "main h1"

@@ -24,7 +24,7 @@ In der Nummernliste zeigt ein Faxzeichen, welche Nummern Faxe annehmen, und das 
 
 ![Der Schalter auf der Seite einer Leitung](shot:docs-fax-line-de)
 
-**Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt also ab der ersten Sekunde, auch wenn niemand abhebt. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
+**Was es kostet:** Eine Nummer, die Faxe annimmt, nimmt jeden Anruf sofort an. Der Anrufer zahlt ab der ersten Sekunde, auch wenn niemand abhebt, eine Weiterleitung bei Nichtmelden oder eine Mailbox bei deinem Anbieter für diese Nummer greift nie, und eine kostenlose Rufnummer kostet dich jeden Anruf. [So funktioniert die Faxerkennung](/docs/phone-system/fax/detection) erklärt, warum, und was der Anrufer hört.
 
 **Neue Nummern:** Unter **Einstellungen**, **Mail und Fax** legt **Neue Nummern nehmen Faxe an** fest, ob Nummern, die du später einträgst, von Anfang an horchen: **Jede neue Nummer** (Standard bei einer neuen Installation), **Nur die Durchwahl einer Person** oder **Keine** (Standard nach einem Update).
 

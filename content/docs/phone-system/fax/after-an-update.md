@@ -15,7 +15,7 @@ A new install lets every newly entered number take faxes. An updated install has
 neopbx fax settings-set --detect-new-numbers all
 ```
 
-Read [what listening costs the caller](/docs/phone-system/fax/detection#what-it-costs-the-caller) first.
+Read [what listening costs](/docs/phone-system/fax/detection#what-it-costs) first.
 
 ## Every person and department gets a box
 

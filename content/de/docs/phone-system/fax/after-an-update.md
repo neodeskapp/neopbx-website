@@ -14,7 +14,7 @@ Bei einer neuen Installation nimmt jede neu eingetragene Nummer Faxe an. Eine ak
 neopbx fax settings-set --detect-new-numbers all
 ```
 
-Lies vorher, [was das Horchen den Anrufer kostet](/docs/phone-system/fax/detection#what-it-costs-the-caller).
+Lies vorher, [was das Horchen kostet](/docs/phone-system/fax/detection#what-it-costs).
 
 ## Jede Person und Abteilung bekommt ein Postfach {#every-person-and-department-gets-a-box}
 

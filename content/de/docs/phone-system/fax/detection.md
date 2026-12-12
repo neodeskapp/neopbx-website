@@ -1,6 +1,6 @@
 ---
 title: So funktioniert die Faxerkennung
-description: Was mit einem Anruf auf einer Nummer passiert, die auch Faxe annimmt, was er den Anrufer kostet und was eine falsche Erkennung hinterlässt.
+description: Was mit einem Anruf auf einer Nummer passiert, die auch Faxe annimmt, was das kostet und was eine falsche Erkennung hinterlässt.
 order: 1
 ---
 
@@ -14,9 +14,9 @@ Solange niemand abgehoben hat, horcht NeoPBX auf den Rufton, den ein Faxgerät a
 
 Das Horchen endet, wenn jemand abhebt, wenn die Horchzeit um ist (die Einstellung `detect_seconds`, 5 Sekunden ab Werk) oder wenn der Anrufer auflegt. Sprache und Tastendrücke in einem Gespräch machen nie ein Fax daraus.
 
-## Was es den Anrufer kostet {#what-it-costs-the-caller}
+## Was es kostet {#what-it-costs alias=what-it-costs-the-caller}
 
-Das Netz des Anrufers schickt erst Ton, wenn ein Anruf angenommen ist. Deshalb nimmt NeoPBX jeden Anruf auf einer horchenden Nummer sofort an. Der Anrufer zahlt ab der ersten Sekunde, auch wenn niemand abhebt, und die Anrufliste seines Anbieters zeigt den Anruf als angenommen. Bei einer kostenlosen Rufnummer zahlt die Firma jeden Anruf.
+Das Netz des Anrufers schickt erst Ton, wenn ein Anruf angenommen ist. Deshalb nimmt NeoPBX jeden Anruf auf einer horchenden Nummer sofort an. Der Anrufer zahlt ab der ersten Sekunde, auch wenn niemand abhebt, eine Weiterleitung bei Nichtmelden oder eine Mailbox bei deinem Anbieter für diese Nummer greift nie, und eine kostenlose Rufnummer kostet dich jeden Anruf. Der Anbieter des Anrufers führt den Anruf als angenommen.
 
 Weil der Anruf angenommen ist, spielt das Netz des Anrufers keinen eigenen Ton, wenn der Anruf scheitert. NeoPBX spielt ihn stattdessen:
 
@@ -25,8 +25,6 @@ Weil der Anruf angenommen ist, spielt das Netz des Anrufers keinen eigenen Ton, 
 | Besetzt | Vier Sekunden das Besetztzeichen |
 | Niemand hat abgehoben und nichts hat den Anruf übernommen, oder kein Gerät war online | Die Ansage, dass die Person oder niemand gerade erreichbar ist und er es später noch einmal versuchen soll, in seiner Sprache |
 | Kein Weg, eine unbekannte Nummer oder ein Fehler | Vier Sekunden das Gassenbesetztzeichen |
-
-Eine Weiterleitung bei Nichtmelden oder eine Mailbox, die deine Firma bei ihrem Anbieter für die Nummer eingerichtet hat, greift nie, weil NeoPBX den Anruf sofort annimmt.
 
 ## Ein Faxgerät ohne Rufton {#a-fax-machine-without-a-calling-tone}
 

@@ -33,14 +33,14 @@ Ein Faxgerät ohne Rufton erreicht das Sprachziel. Wer abhebt, wählt **Als Fax 
 ## Wohin Faxe gehen {#where-faxes-go}
 
 - Eine Person liest ihr eigenes Postfach im Reiter **Fax** des Web-Telefons. Niemand sonst liest es.
-- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
+- Abteilungs- und Team-Postfächer stehen im Reiter **Fax** ihrer Mitglieder und unter **Supervisor**, **Anrufe**, **Faxe** für alle mit `fax.view` oder `fax.edit` in der Abteilung. Die Liste dort funktioniert wie im Web-Telefon, mit dem Leser, dem Sendeformular und dem Fortschritt. **Auswählen** neben der Suche markiert mehrere Faxe; **Löschen…** löscht sie, **Fertig** beendet die Auswahl.
 - Ist der [Mailversand](/docs/server/mail) eingerichtet, mailt ein Postfach empfangene Faxe auch als PDF an seine Mailadressen.
 
 ## Postfächer {#boxes}
 
-Unter **Supervisor**, **Anrufe**, **Faxe**, **Postfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
+Unter **Supervisor**, **Anrufe**, **Faxpostfächer** siehst du jedes Postfach mit den Leuten, die es lesen, und den Nummern und Leitungen, deren Faxe dort ankommen. Abteilungs- und Team-Postfächer stehen oben; die eigenen Postfächer der Personen liegen hinter einer Zeile, etwa „Eigene Postfächer der Personen, 9“, mit einer Suche. Die Postfächer von Personen und Abteilungen legt NeoPBX selbst an; sie gehören zu ihrer Person oder Abteilung und lassen sich nicht löschen.
 
-Für ein Team, etwa für Rechnungen, wählst du **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
+Für ein Team, etwa für Rechnungen, wählst du am Ende der Suchzeile **Postfach hinzufügen**. Ein Postfach braucht einen Namen und die Angabe, wer es liest: eine Abteilung, eine Person oder ein Team aus Leuten, die du wählst. Faxnummer, Mailadressen, interne Nummer, Stationskennung und Kopfzeile stehen unter **Mehr**, und jedes Feld zeigt, was es nimmt, wenn du es leer lässt.
 
 ![Das Formular für ein neues Faxpostfach](shot:docs-fax-box-de)
 

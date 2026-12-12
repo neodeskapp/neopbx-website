@@ -587,18 +587,6 @@
       ]
     },
     {
-      "name": "docs-fax",
-      "path": "/supervisor/calls/faxes",
-      "steps": [
-        {
-          "waitFor": "main h1"
-        },
-        {
-          "wait": 600
-        }
-      ]
-    },
-    {
       "name": "docs-phones",
       "path": "/phones",
       "steps": [
@@ -759,6 +747,848 @@
           "waitFor": "text=Mira Novak"
         }
       ]
+    },
+    {
+      "name": "docs-fax",
+      "path": "/supervisor/calls/faxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "docs-fax-tab",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Start\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=+49 30 23125 993"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-sender",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Start\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "button:has-text(\"Send fax\")"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "upload": [
+            "input[type=file]",
+            "shots-files/order-1042.pdf"
+          ]
+        },
+        {
+          "fill": [
+            "[role=dialog] input:not([type=file])",
+            "030 23125 417"
+          ]
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "clip": "role=dialog"
+    },
+    {
+      "name": "docs-fax-progress",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Start\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Nordlicht Logistik"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-failed",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Start\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Hotel am See"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-live",
+      "path": "/supervisor/live",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 240,
+        "width": 655,
+        "height": 225
+      }
+    },
+    {
+      "name": "docs-fax-number",
+      "path": "/admin/incoming-calls/numbers/3",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ],
+        [
+          "PUT",
+          "/api/fax/detection/3",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".number-fax"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 70,
+        "width": 760,
+        "height": 300
+      }
+    },
+    {
+      "name": "docs-fax-person",
+      "path": "/admin/people/users/6",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ],
+        [
+          "PUT",
+          "/api/users/6/fax",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".person-fax"
+        },
+        {
+          "scroll": ".person-fax"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": "section:has(.person-fax)",
+      "pad": 12
+    },
+    {
+      "name": "docs-fax-line",
+      "path": "/admin/lines/providers/1",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ],
+        [
+          "PUT",
+          "/api/fax/detection/lines/1",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".line-fax"
+        },
+        {
+          "scroll": ".line-fax"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": "section:has(.line-fax)",
+      "pad": 12
+    },
+    {
+      "name": "docs-fax-box",
+      "path": "/supervisor/calls/faxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "click": "[role=tab]:has-text(\"Boxes\"), a:has-text(\"Boxes\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"Add a box\")"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": {
+        "x": 880,
+        "y": 0,
+        "width": 560,
+        "height": 570
+      }
+    },
+    {
+      "name": "docs-fax-settings",
+      "path": "/admin/settings/mail",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "en"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "#fax-settings"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": ".settings-main:has(#fax-settings)",
+      "pad": 12
+    },
+    {
+      "name": "docs-fax-de",
+      "path": "/supervisor/calls/faxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "docs-fax-tab-de",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Starten\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=+49 30 23125 993"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-sender-de",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Starten\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "button:has-text(\"Fax senden\")"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "upload": [
+            "input[type=file]",
+            "shots-files/order-1042.pdf"
+          ]
+        },
+        {
+          "fill": [
+            "[role=dialog] input:not([type=file])",
+            "030 23125 417"
+          ]
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "clip": "role=dialog"
+    },
+    {
+      "name": "docs-fax-progress-de",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Starten\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Nordlicht Logistik"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-failed-de",
+      "path": "/phone/fax",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "clickIf": "button:has-text(\"Starten\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "text=Hotel am See"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 389,
+        "y": 117,
+        "width": 1051,
+        "height": 600
+      }
+    },
+    {
+      "name": "docs-fax-live-de",
+      "path": "/supervisor/live",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 240,
+        "width": 655,
+        "height": 225
+      }
+    },
+    {
+      "name": "docs-fax-number-de",
+      "path": "/admin/incoming-calls/numbers/3",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ],
+        [
+          "PUT",
+          "/api/fax/detection/3",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".number-fax"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "clip": {
+        "x": 300,
+        "y": 70,
+        "width": 760,
+        "height": 300
+      }
+    },
+    {
+      "name": "docs-fax-person-de",
+      "path": "/admin/people/users/6",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ],
+        [
+          "PUT",
+          "/api/users/6/fax",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".person-fax"
+        },
+        {
+          "scroll": ".person-fax"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": "section:has(.person-fax)",
+      "pad": 12
+    },
+    {
+      "name": "docs-fax-line-de",
+      "path": "/admin/lines/providers/1",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ],
+        [
+          "PUT",
+          "/api/fax/detection/lines/1",
+          {}
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": ".line-fax"
+        },
+        {
+          "scroll": ".line-fax"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": "section:has(.line-fax)",
+      "pad": 12
+    },
+    {
+      "name": "docs-fax-box-de",
+      "path": "/supervisor/calls/faxes",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "main h1"
+        },
+        {
+          "click": "[role=tab]:has-text(\"Postfächer\"), a:has-text(\"Postfächer\")"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"Postfach hinzufügen\")"
+        },
+        {
+          "waitFor": "role=dialog"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": {
+        "x": 880,
+        "y": 0,
+        "width": 560,
+        "height": 570
+      }
+    },
+    {
+      "name": "docs-fax-settings-de",
+      "path": "/admin/settings/mail",
+      "api": [
+        [
+          "PATCH",
+          "/api/me",
+          {
+            "language": "de"
+          }
+        ]
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1900
+      },
+      "scale": 2,
+      "steps": [
+        {
+          "waitFor": "#fax-settings"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "clip": ".settings-main:has(#fax-settings)",
+      "pad": 12
     }
   ]
 }

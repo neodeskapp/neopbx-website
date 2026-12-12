@@ -203,10 +203,11 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 }
 
 // Send requests from the browser so they share the console's session and host resolver.
+// They run from a console page: an API answer's own CSP (default-src 'none') blocks fetch.
 async function callApi(context: Context, calls: [string, string, unknown?][]) {
 	const page = await context.newPage();
 	try {
-		await page.goto(BASE + '/api/console/bootstrap');
+		await page.goto(BASE + '/login');
 		const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
 			const bootstrap = await fetch('/api/console/bootstrap');
 			if (!bootstrap.ok) return bootstrap.status;

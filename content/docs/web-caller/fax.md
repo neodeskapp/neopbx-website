@@ -1,0 +1,79 @@
+---
+title: Send and read faxes
+description: Read the faxes that reach you, send a PDF or pictures as a fax, follow how far it got, and take a call as a fax.
+order: 5
+icon: receipt_long
+related: /docs/phone-system/fax, /docs/phone-system/fax/problems
+---
+
+You have a fax box of your own as soon as you have an extension. It is yours alone. You also read the fax box of your department. Everything is in the **Fax** tab of the web caller.
+
+![The Fax tab with a received fax open](shot:docs-fax-tab)
+
+## Read a fax
+
+The list holds received and sent faxes, newest first. Unread faxes are bold, and the tab counts them. If you read more than one box, choose a box above the list to see only its faxes.
+
+Select a fax to open it. It shows one page large and the other pages beside it; the arrow keys turn the pages. From there:
+
+- **Answer by fax** opens a new fax to the sender's number.
+- **Call** calls the number.
+- **PDF** downloads the fax.
+- Under **More**: **Forward by mail…**, **Mark unread** and **Delete…**. Deleting removes the fax for everyone who reads the box.
+
+When a fax arrives, the page tells you, and the browser shows a notification while the tab is in the background.
+
+## Send a fax
+
+1. Select **Send fax**. You can also start a fax from a contact that has a fax number.
+2. Under **To**, type a fax number or a contact's name.
+3. Drop a PDF or pictures on the window, or choose them. Several files become one fax, in the order shown.
+4. Turn on **Cover page** if you want one, and add a note for the recipient.
+5. Check the pages under **Pages as the recipient gets them**. Select a page to read it large.
+6. Select **Send 2 pages**; the button counts the pages.
+
+![The sender with a PDF and the number filled in](shot:docs-fax-sender)
+
+If you may send from more than one box, **From** lets you choose. Your own box is the default. Your extension's outbound rules apply, so the sender refuses a number you may not call before anything is dialled; [Fax problems](/docs/phone-system/fax/problems#before-a-fax-is-sent) lists every message.
+
+You need an extension of your own to send. Without one you can still read your box.
+
+## Follow a fax
+
+A fax on its way says where it stands in the list and in the opened fax: "Waiting to be sent", "Dialling", "Connected", "Sending page 3 of 7, 14.4 kbit/s". If the line was busy or nobody answered, NeoPBX tries again by itself and says when: "Busy, trying again at 14:05 (2 of 3)".
+
+![A fax being sent, page by page](shot:docs-fax-progress)
+
+- **Stop fax** stops it at any step before its last page. Pages that went out stay with the recipient.
+- A fax that was not sent says why, for example "Not sent. The line dropped at page 2." [Fax problems](/docs/phone-system/fax/problems) says what each reason means.
+- **Send again** sends a failed or stopped fax whole.
+
+![A fax that was not sent, with its reason](shot:docs-fax-failed)
+
+## Forward a fax by mail
+
+Open the fax, choose **More** and **Forward by mail…**, and enter the addresses, up to five by default. The fax goes out as a PDF with your name. Your administrator decides where faxes may go: any address, only some domains, or nowhere. The form says which addresses it takes.
+
+## Take a call as a fax
+
+When you answer a call and hear a fax machine, select **Take as fax**. The fax goes into your own fax box and your side of the call ends. Do it within about 30 seconds; most fax machines give up after 35.
+
+A call that only sounded like a fax machine shows in **Recent** as "Missed call, sounded like a fax machine". Call back: someone wanted to reach you.
+
+During a fax call, the call screen shows "Incoming fax" or "Outgoing fax" with the box and the page. You can only hang up.
+
+## In the phone and desktop app
+
+The phone app has the same faxes under the **Voicemail** tab: switch between **Voicemail** and **Fax** at the top. The count on the tab adds new voicemails and unread faxes. On a tablet and in the desktop app, **Fax** is an entry of its own next to Voicemail.
+
+- **New fax** opens the sender. Add PDFs, photos, or **Scan** pages with the camera. On iPhone the system's document camera takes them; on Android drag the corners to the edges of the page, then **Use page**. Scanned pages turn black and white.
+- An opened fax has **Answer by fax**, **Call** and **Share PDF**, and under **More**: **Download as PDF**, **Forward by mail**, **Mark unread** and **Delete**.
+- The app notifies you when a fax arrives, and when a fax you sent went out or why it did not. **Settings**, **Notifications**, **Faxes** turns this off.
+
+![The phone app's fax list, with a fax being sent](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-list-8f8bd61b.png "390x844")
+
+![The phone app's sender with a PDF and a scanned page](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-sender-d886956c.png "390x844")
+
+![Scanning a page on Android: the corners sit on the edges of the page](https://img.rath.li/neodeskapp/neopbx-website/fax/phone-scan-a18d075a.png "390x844")
+
+With the desktop app you can also print to fax from any program; see [Print to fax](/docs/web-caller/desktop-app#print-to-fax).

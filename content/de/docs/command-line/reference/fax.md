@@ -1,11 +1,11 @@
 ---
 title: neopbx fax
-description: 31 Befehle. Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
+description: 31 Befehle. Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
 order: 63
 quoted: true
 ---
 
-Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
+Faxpostfächer verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx fax --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

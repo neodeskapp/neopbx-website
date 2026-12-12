@@ -1,7 +1,7 @@
 ---
 title: neopbx chat
 description: 40 Befehle. Team-Chats, SMS, Schnellantworten und Chat-Einstellungen verwalten.
-order: 64
+order: 67
 quoted: true
 ---
 
@@ -513,6 +513,7 @@ neopbx chat settings-set [flags]
 | `--max-file-bytes N` | the largest file |
 | `--digest-minutes N` | mail unread messages after this long; 0 never |
 | `--clamd-address CLAMD_ADDRESS` | a clamd that checks uploads: host:port or a socket path |
+| `--visitor-retention-days N` | delete website visitors and their chats this long after they were last seen |
 
 Needs the permission chat.edit; changes something, so the token needs read and write access. Calls `PATCH /api/chat/settings`.
 

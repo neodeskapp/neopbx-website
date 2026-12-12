@@ -1,7 +1,7 @@
 ---
 title: neopbx recordings
 description: 7 commands. Call recordings: list, play, download and delete them, and the recording settings.
-order: 45
+order: 47
 quoted: true
 icon: video_library
 ---

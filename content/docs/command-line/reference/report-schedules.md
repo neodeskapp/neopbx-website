@@ -1,7 +1,7 @@
 ---
 title: neopbx report-schedules
 description: 7 commands. Reports mailed on a schedule as CSV or PDF, and their runs.
-order: 62
+order: 65
 quoted: true
 icon: schedule
 ---

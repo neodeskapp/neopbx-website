@@ -3,6 +3,7 @@ title: Fax
 description: Receive faxes as PDFs on any number with one switch, and send documents from the web caller or the console.
 order: 20
 icon: receipt_long
+fold: true
 ---
 
 Fax works without setup. Every person with an extension and every department has a fax box of their own, and a number takes faxes with one switch.

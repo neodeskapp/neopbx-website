@@ -1,7 +1,7 @@
 ---
 title: neopbx event-log
 description: 5 commands. The server's event log and how long the logs are kept.
-order: 63
+order: 66
 quoted: true
 icon: history
 ---

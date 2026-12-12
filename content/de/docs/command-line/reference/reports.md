@@ -1,7 +1,7 @@
 ---
 title: neopbx reports
 description: 4 Befehle. Berichte zu Anrufen, Warteschlangen, Gruppen und Agenten anzeigen und exportieren.
-order: 61
+order: 64
 quoted: true
 ---
 

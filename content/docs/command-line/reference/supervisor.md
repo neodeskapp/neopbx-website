@@ -1,7 +1,7 @@
 ---
 title: neopbx supervisor
-description: 3 commands. The live queue monitor: queues, their agents and who waits.
-order: 53
+description: 5 commands. The live queue monitor: queues, their agents and who waits.
+order: 56
 quoted: true
 icon: monitoring
 ---
@@ -9,6 +9,43 @@ icon: monitoring
 The live queue monitor: queues, their agents and who waits.
 
 `neopbx supervisor --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neopbx supervisor live
+
+Show the live board: the calls up now you may see, with callers waiting, queues, agents and parked calls in the answer.
+
+```text quoted
+neopbx supervisor live [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/supervisor/live`.
+
+```bash quoted
+neopbx supervisor live
+neopbx supervisor live --json
+```
+
+## neopbx supervisor people
+
+List the extensions you may see on the live board with their status, line and calls: the people and the transfer targets.
+
+```text quoted
+neopbx supervisor people [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | only extensions whose name or number holds this |
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs a signed-in account; only reads. Calls `GET /api/supervisor/live/people`.
+
+```bash quoted
+neopbx supervisor people
+neopbx supervisor people --search 20
+```
 
 ## neopbx supervisor queue
 

@@ -39,7 +39,9 @@ const CASES: Record<string, [string, string][]> = {
 		// A setting a table names in its first column
 		['--control-h', '/docs/development/design/tokens/#controls-and-rows'],
 		['glossary', '/docs/development/design/writing/#glossary'],
-		['screen reader', '/docs/development/design/accessibility/#screen-reader-checklist']
+		['screen reader', '/docs/development/design/accessibility/#screen-reader-checklist'],
+		['fax problems', '/docs/phone-system/fax/problems/'],
+		['mail to fax', '/docs/phone-system/fax/mail-to-fax/']
 	],
 	'/de/docs/': [
 		['Lizenz', '/de/docs/project/license/'],
@@ -50,7 +52,8 @@ const CASES: Record<string, [string, string][]> = {
 		['Web-Telefon installieren und Audio einstellen', '/de/docs/web-caller/settings/'],
 		['Barrierefreiheit', '/de/docs/development/design/accessibility/'],
 		['Glossar', '/de/docs/development/design/writing/#glossary'],
-		['Release', '/de/docs/project/follow-the-work/#hear-about-the-first-release']
+		['Release', '/de/docs/project/follow-the-work/#hear-about-the-first-release'],
+		['Faxerkennung', '/de/docs/phone-system/fax/detection/']
 	]
 };
 

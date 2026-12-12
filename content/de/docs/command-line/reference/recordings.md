@@ -1,7 +1,7 @@
 ---
 title: neopbx recordings
 description: 7 Befehle. Gesprächsaufzeichnungen abspielen, herunterladen und löschen.
-order: 45
+order: 47
 quoted: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: neopbx emergency
-description: 7 commands. The emergency route and the calling settings: country, area code, journal retention.
+description: 8 commands. The emergency route and the calling settings: country, area code, journal retention.
 order: 27
 quoted: true
 icon: warning
@@ -51,6 +51,20 @@ Needs the permission route.view; changes something, so the token needs read and 
 
 ```bash quoted
 neopbx emergency dry-run --extension 5 --number 112
+```
+
+## neopbx emergency numbers
+
+Show the server's emergency numbers and every form it takes them in.
+
+```text quoted
+neopbx emergency numbers [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/emergency/numbers`.
+
+```bash quoted
+neopbx emergency numbers
 ```
 
 ## neopbx emergency set

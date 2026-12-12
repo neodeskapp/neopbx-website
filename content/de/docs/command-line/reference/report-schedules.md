@@ -1,7 +1,7 @@
 ---
 title: neopbx report-schedules
 description: 7 Befehle. Berichte nach Zeitplan per Mail verschicken.
-order: 62
+order: 65
 quoted: true
 ---
 

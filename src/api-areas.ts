@@ -212,5 +212,33 @@ export const AREA_TEXT: Record<string, Record<'en' | 'de', AreaText>> = {
 	webhooks: {
 		en: { title: 'Webhooks and events', description: 'Subscribe to events and check webhook deliveries.' },
 		de: { title: 'Webhooks und Ereignisse', description: 'Abonniere Ereignisse und prüfe Zustellungen von Webhooks.' }
+	},
+	apps: {
+		en: { title: 'Apps', description: 'Sign in the desktop and phone apps, manage their sessions and set up their devices.' },
+		de: { title: 'Apps', description: 'Melde die Desktop- und Telefon-Apps an, verwalte ihre Sitzungen und richte ihre Geräte ein.' }
+	},
+	lookup: {
+		en: { title: 'Lookup providers', description: 'Connect the systems the server asks who a number belongs to, NeoDesk first.' },
+		de: { title: 'Nummernsuche', description: 'Verbinde die Systeme, die der Server fragt, wem eine Nummer gehört, NeoDesk zuerst.' }
+	},
+	people: {
+		en: { title: 'People', description: 'List accounts with their extension, devices and whether calls reach them.' },
+		de: { title: 'Personen', description: 'Liste Konten mit ihrer Nebenstelle, ihren Geräten und ob Anrufe sie erreichen.' }
+	},
+	'mobile-push': {
+		en: { title: 'Mobile push', description: "Set up the push relay, register a phone's push tokens and read what is waiting for it." },
+		de: { title: 'Push für Telefone', description: 'Richte das Push-Relay ein, melde die Push-Token eines Telefons an und lies, was für es wartet.' }
+	},
+	speech: {
+		en: { title: 'Speech', description: 'Read and search transcripts and summaries, and set up the speech engines.' },
+		de: { title: 'Sprache', description: 'Lies und durchsuche Transkripte und Zusammenfassungen und richte die Sprach-Engines ein.' }
+	},
+	live_chat: {
+		en: { title: 'Live chat', description: 'Manage the live chat widget on websites, its embed code, visitors and blocked addresses.' },
+		de: { title: 'Live-Chat', description: 'Verwalte das Live-Chat-Widget auf Websites, seinen Einbettungscode, Besucher und gesperrte Adressen.' }
+	},
+	discord: {
+		en: { title: 'Discord', description: 'Connect Discord bots and let callers dial into voice channels.' },
+		de: { title: 'Discord', description: 'Verbinde Discord-Bots und lass Anrufer in Sprachkanäle wählen.' }
 	}
 };

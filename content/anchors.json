@@ -72,7 +72,16 @@
 		"ai-agents"
 	],
 	"command-line/reference/account": [
+		"neopbx-account-app-sessions",
+		"neopbx-account-cancel-app-enrolment",
+		"neopbx-account-enrol-app",
+		"neopbx-account-remove-app-session",
 		"neopbx-account-show"
+	],
+	"command-line/reference/alerts": [
+		"neopbx-alerts-show",
+		"neopbx-alerts-test",
+		"neopbx-alerts-update"
 	],
 	"command-line/reference/api-tokens": [
 		"neopbx-api-tokens-current",
@@ -158,6 +167,7 @@
 		"neopbx-calls-divert",
 		"neopbx-calls-dtmf",
 		"neopbx-calls-export",
+		"neopbx-calls-fax",
 		"neopbx-calls-filters",
 		"neopbx-calls-handling",
 		"neopbx-calls-hangup",
@@ -272,12 +282,33 @@
 		"neopbx-dids-create-range",
 		"neopbx-dids-delete",
 		"neopbx-dids-list",
+		"neopbx-dids-path",
+		"neopbx-dids-paths",
 		"neopbx-dids-show",
 		"neopbx-dids-update"
+	],
+	"command-line/reference/discord": [
+		"neopbx-discord-add",
+		"neopbx-discord-bot",
+		"neopbx-discord-bots",
+		"neopbx-discord-calls",
+		"neopbx-discord-change",
+		"neopbx-discord-change-bot",
+		"neopbx-discord-channel",
+		"neopbx-discord-channels",
+		"neopbx-discord-connect",
+		"neopbx-discord-delete",
+		"neopbx-discord-disconnect",
+		"neopbx-discord-end",
+		"neopbx-discord-mine",
+		"neopbx-discord-servers",
+		"neopbx-discord-test",
+		"neopbx-discord-voice-channels"
 	],
 	"command-line/reference/emergency": [
 		"neopbx-emergency-countries",
 		"neopbx-emergency-dry-run",
+		"neopbx-emergency-numbers",
 		"neopbx-emergency-set",
 		"neopbx-emergency-set-department",
 		"neopbx-emergency-settings",
@@ -312,13 +343,24 @@
 		"neopbx-fax-cancel",
 		"neopbx-fax-delete",
 		"neopbx-fax-delete-many",
+		"neopbx-fax-detection-line-remove",
+		"neopbx-fax-detection-line-set",
+		"neopbx-fax-detection-lines",
 		"neopbx-fax-detection-list",
 		"neopbx-fax-detection-remove",
 		"neopbx-fax-detection-set",
 		"neopbx-fax-download",
+		"neopbx-fax-forward",
 		"neopbx-fax-limits",
 		"neopbx-fax-list",
+		"neopbx-fax-mail",
+		"neopbx-fax-mail-address",
+		"neopbx-fax-mail-check",
+		"neopbx-fax-mail-new-secret",
+		"neopbx-fax-mail-set",
 		"neopbx-fax-mark-read",
+		"neopbx-fax-mark-unread",
+		"neopbx-fax-preview",
 		"neopbx-fax-retry",
 		"neopbx-fax-send",
 		"neopbx-fax-settings",
@@ -366,6 +408,42 @@
 		"neopbx-ldap-change",
 		"neopbx-ldap-show",
 		"neopbx-ldap-test"
+	],
+	"command-line/reference/live-chat": [
+		"neopbx-live-chat-block",
+		"neopbx-live-chat-blocks",
+		"neopbx-live-chat-busy",
+		"neopbx-live-chat-conversation-visitor",
+		"neopbx-live-chat-create",
+		"neopbx-live-chat-delete",
+		"neopbx-live-chat-embed",
+		"neopbx-live-chat-end",
+		"neopbx-live-chat-list",
+		"neopbx-live-chat-new-key",
+		"neopbx-live-chat-show",
+		"neopbx-live-chat-unblock",
+		"neopbx-live-chat-update",
+		"neopbx-live-chat-visitor",
+		"neopbx-live-chat-visitors"
+	],
+	"command-line/reference/lookup": [
+		"neopbx-lookup-add",
+		"neopbx-lookup-change",
+		"neopbx-lookup-create-contact",
+		"neopbx-lookup-get",
+		"neopbx-lookup-list",
+		"neopbx-lookup-order",
+		"neopbx-lookup-remove",
+		"neopbx-lookup-search",
+		"neopbx-lookup-templates",
+		"neopbx-lookup-test"
+	],
+	"command-line/reference/mail-templates": [
+		"neopbx-mail-templates-list",
+		"neopbx-mail-templates-preview",
+		"neopbx-mail-templates-reset",
+		"neopbx-mail-templates-show",
+		"neopbx-mail-templates-update"
 	],
 	"command-line/reference/media": [
 		"neopbx-media-device-reset",
@@ -418,6 +496,19 @@
 		"neopbx-music-show",
 		"neopbx-music-sort",
 		"neopbx-music-upload"
+	],
+	"command-line/reference/my-calls": [
+		"neopbx-my-calls-answer",
+		"neopbx-my-calls-list",
+		"neopbx-my-calls-move",
+		"neopbx-my-calls-reply",
+		"neopbx-my-calls-take",
+		"neopbx-my-calls-voicemail"
+	],
+	"command-line/reference/my-devices": [
+		"neopbx-my-devices-list",
+		"neopbx-my-devices-remove",
+		"neopbx-my-devices-rename"
 	],
 	"command-line/reference/notifications": [
 		"neopbx-notifications-list",
@@ -502,6 +593,8 @@
 		"neopbx-phones-fetch-log",
 		"neopbx-phones-fetches",
 		"neopbx-phones-get",
+		"neopbx-phones-handset",
+		"neopbx-phones-handset-remove",
 		"neopbx-phones-list",
 		"neopbx-phones-model",
 		"neopbx-phones-models",
@@ -514,6 +607,7 @@
 		"neopbx-phones-rotate-url",
 		"neopbx-phones-settings",
 		"neopbx-phones-settings-set",
+		"neopbx-phones-sip",
 		"neopbx-phones-unredirect",
 		"neopbx-phones-update",
 		"neopbx-phones-vendors"
@@ -542,8 +636,11 @@
 	"command-line/reference/queues": [
 		"neopbx-queues-agent",
 		"neopbx-queues-agent-state",
+		"neopbx-queues-break-reasons",
 		"neopbx-queues-create",
+		"neopbx-queues-create-break-reason",
 		"neopbx-queues-delete",
+		"neopbx-queues-delete-break-reason",
 		"neopbx-queues-get",
 		"neopbx-queues-list",
 		"neopbx-queues-live",
@@ -553,7 +650,8 @@
 		"neopbx-queues-set-agent-state",
 		"neopbx-queues-set-supervisors",
 		"neopbx-queues-supervisors",
-		"neopbx-queues-update"
+		"neopbx-queues-update",
+		"neopbx-queues-update-break-reason"
 	],
 	"command-line/reference/recording-rules": [
 		"neopbx-recording-rules-create",
@@ -638,12 +736,16 @@
 		"neopbx-security-weak-passwords"
 	],
 	"command-line/reference/server": [
+		"neopbx-server-app-settings",
+		"neopbx-server-app-settings-set",
 		"neopbx-server-health",
 		"neopbx-server-languages",
 		"neopbx-server-metrics",
-		"neopbx-server-openapi"
+		"neopbx-server-openapi",
+		"neopbx-server-parameters"
 	],
 	"command-line/reference/sessions": [
+		"neopbx-sessions-all",
 		"neopbx-sessions-end",
 		"neopbx-sessions-end-all",
 		"neopbx-sessions-list"
@@ -661,6 +763,8 @@
 		"neopbx-settings-network-set",
 		"neopbx-settings-picture-remove",
 		"neopbx-settings-picture-upload",
+		"neopbx-settings-push-relay",
+		"neopbx-settings-push-relay-set",
 		"neopbx-settings-theme-create",
 		"neopbx-settings-theme-delete",
 		"neopbx-settings-theme-update"
@@ -679,6 +783,29 @@
 		"neopbx-sites-unpair",
 		"neopbx-sites-update"
 	],
+	"command-line/reference/speech": [
+		"neopbx-speech-check",
+		"neopbx-speech-install",
+		"neopbx-speech-models",
+		"neopbx-speech-recording",
+		"neopbx-speech-remove-model",
+		"neopbx-speech-search",
+		"neopbx-speech-set",
+		"neopbx-speech-settings",
+		"neopbx-speech-speak",
+		"neopbx-speech-status",
+		"neopbx-speech-summarize-recording",
+		"neopbx-speech-summarize-voicemail",
+		"neopbx-speech-transcribe-recording",
+		"neopbx-speech-transcribe-voicemail",
+		"neopbx-speech-voicemail"
+	],
+	"command-line/reference/standby": [
+		"neopbx-standby-show",
+		"neopbx-standby-sync",
+		"neopbx-standby-take-over",
+		"neopbx-standby-update"
+	],
 	"command-line/reference/statuses": [
 		"neopbx-statuses-get",
 		"neopbx-statuses-list",
@@ -687,7 +814,15 @@
 		"neopbx-statuses-set",
 		"neopbx-statuses-set-names"
 	],
+	"command-line/reference/storage": [
+		"neopbx-storage-measure",
+		"neopbx-storage-set-thresholds",
+		"neopbx-storage-show",
+		"neopbx-storage-thresholds"
+	],
 	"command-line/reference/supervisor": [
+		"neopbx-supervisor-live",
+		"neopbx-supervisor-people",
 		"neopbx-supervisor-queue",
 		"neopbx-supervisor-queues",
 		"neopbx-supervisor-set-agent"
@@ -696,29 +831,56 @@
 		"neopbx-switchboard-show"
 	],
 	"command-line/reference/trunks": [
+		"neopbx-trunks-called-places",
 		"neopbx-trunks-create",
 		"neopbx-trunks-delete",
 		"neopbx-trunks-departments",
+		"neopbx-trunks-history",
 		"neopbx-trunks-list",
 		"neopbx-trunks-provider",
 		"neopbx-trunks-providers",
 		"neopbx-trunks-register",
 		"neopbx-trunks-show",
+		"neopbx-trunks-states",
 		"neopbx-trunks-status",
+		"neopbx-trunks-test",
 		"neopbx-trunks-update"
 	],
+	"command-line/reference/updates": [
+		"neopbx-updates-cancel",
+		"neopbx-updates-check",
+		"neopbx-updates-go-back",
+		"neopbx-updates-install",
+		"neopbx-updates-set-settings",
+		"neopbx-updates-settings",
+		"neopbx-updates-status"
+	],
 	"command-line/reference/users": [
+		"neopbx-users-add-person",
+		"neopbx-users-app-invitations",
+		"neopbx-users-app-invite",
+		"neopbx-users-app-sessions",
 		"neopbx-users-avatar",
 		"neopbx-users-avatars",
+		"neopbx-users-confirm-emails",
 		"neopbx-users-create",
 		"neopbx-users-delete",
 		"neopbx-users-disable",
 		"neopbx-users-enable",
+		"neopbx-users-fax",
+		"neopbx-users-fax-off",
+		"neopbx-users-fax-on",
 		"neopbx-users-list",
 		"neopbx-users-password-link",
+		"neopbx-users-reach",
+		"neopbx-users-reach-show",
+		"neopbx-users-remove-app-session",
+		"neopbx-users-remove-avatar",
+		"neopbx-users-set-avatar",
 		"neopbx-users-show",
 		"neopbx-users-system-role",
-		"neopbx-users-update"
+		"neopbx-users-update",
+		"neopbx-users-withdraw-app-invitation"
 	],
 	"command-line/reference/voicemail": [
 		"neopbx-voicemail-box",
@@ -891,6 +1053,47 @@
 		"send-a-fax",
 		"permissions-and-command-line",
 		"boxes"
+	],
+	"phone-system/fax/after-an-update": [
+		"new-numbers-do-not-listen",
+		"every-person-and-department-gets-a-box",
+		"personal-boxes-are-private",
+		"fax-calls-count-as-faxes",
+		"the-manager-user-may-read-a-running-fax",
+		"failure-reasons-are-a-fixed-list"
+	],
+	"phone-system/fax/api": [
+		"send-a-fax-and-follow-it",
+		"stages",
+		"live-events-and-webhooks",
+		"fax-calls",
+		"routes"
+	],
+	"phone-system/fax/detection": [
+		"the-call-rings-at-once",
+		"what-it-costs-the-caller",
+		"a-fax-machine-without-a-calling-tone",
+		"when-the-detection-was-wrong",
+		"recordings-and-voicemail",
+		"calls-a-line-never-matched"
+	],
+	"phone-system/fax/mail-to-fax": [
+		"set-it-up",
+		"proving-the-sender",
+		"what-gets-sent",
+		"settings"
+	],
+	"phone-system/fax/problems": [
+		"before-a-fax-is-sent",
+		"reasons-a-fax-failed",
+		"received-faxes",
+		"a-number-does-not-take-faxes",
+		"a-fax-shows-no-pages-while-it-runs"
+	],
+	"phone-system/fax/settings": [
+		"settings",
+		"limits",
+		"who-may-do-what"
 	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",

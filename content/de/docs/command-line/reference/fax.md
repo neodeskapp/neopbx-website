@@ -1,7 +1,7 @@
 ---
 title: neopbx fax
-description: 20 Befehle. Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
-order: 60
+description: 31 Befehle. Faxboxen verwalten, Faxe senden und empfangen und die Faxerkennung einstellen.
+order: 63
 quoted: true
 ---
 
@@ -13,7 +13,7 @@ Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neopbx f
 
 Add a fax box.
 
-A user's box needs the extension of its owner. The internal number is reserved in the number space; point a DID at the box with neopbx dids update --destination '{"kind":"fax","id":"&lt;box>"}'.
+Only a name and who reads it are needed: a user's box needs the extension of its owner and goes into its department. Every person with an extension and every department has a box of their own already. The internal number is reserved in the number space; point a DID at the box with neopbx dids update --destination '{"kind":"fax","id":"&lt;box>"}'.
 
 ```text quoted
 neopbx fax box-create --name NAME [flags]
@@ -67,8 +67,10 @@ neopbx fax box-list [flags]
 
 | Flag | What it is |
 |---|---|
+| `--mine` | only the boxes you read yourself, without what fax.view and fax.edit reach |
 | `--kind user\|department\|shared` | only boxes of this kind |
 | `--department DEPARTMENT` | only this department's boxes |
+| `--sendable` | only the boxes you may send from |
 | `--limit N` | how many rows one page holds (the server has a default and a maximum) |
 | `--offset N` | how many rows to skip |
 | `--all` | read every page from --offset on and show all rows |
@@ -78,6 +80,7 @@ Needs a signed-in account; only reads. Calls `GET /api/fax/boxes`.
 ```bash quoted
 neopbx fax box-list
 neopbx fax box-list --kind shared
+neopbx fax box-list --sendable
 ```
 
 ## neopbx fax box-show
@@ -132,7 +135,7 @@ neopbx fax box-update 3 --header "Fernhill IT"
 
 ## neopbx fax cancel
 
-Cancel a fax that waits to be sent.
+Stop a fax before its last page is out: in the queue, while it dials or mid-page.
 
 ```text quoted
 neopbx fax cancel <id> [flags]
@@ -184,6 +187,68 @@ Needs a signed-in account; changes something, so the token needs read and write 
 neopbx fax delete-many --ids 17,18,19 --yes
 ```
 
+## neopbx fax detection-line-remove
+
+Stop a line listening for fax machines.
+
+```text quoted
+neopbx fax detection-line-remove <trunk> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<trunk>` | the line's id, from neopbx trunks list |
+
+Needs the permission number.edit; changes something, so the token needs read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/fax/detection/lines/{trunk}`.
+
+```bash quoted
+neopbx fax detection-line-remove 2 --yes
+```
+
+## neopbx fax detection-line-set
+
+Let a line listen for fax machines on calls that match no entered number.
+
+Such calls are answered and checked for a fax machine's calling tone first; everything else goes to the line's default destination. Needs number.edit in every department that uses the line.
+
+```text quoted
+neopbx fax detection-line-set <trunk> --box BOX [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<trunk>` | the line's id, from neopbx trunks list |
+
+| Flag | What it is |
+|---|---|
+| `--box BOX` | the box faxes go to (required) |
+
+Needs the permission number.edit; changes something, so the token needs read and write access. Calls `PUT /api/fax/detection/lines/{trunk}`.
+
+```bash quoted
+neopbx fax detection-line-set 2 --box 3
+```
+
+## neopbx fax detection-lines
+
+List the lines that listen for fax machines on calls for no entered number.
+
+```text quoted
+neopbx fax detection-lines [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many rows one page holds (the server has a default and a maximum) |
+| `--offset N` | how many rows to skip |
+| `--all` | read every page from --offset on and show all rows |
+
+Needs the permission number.view; only reads. Calls `GET /api/fax/detection/lines`.
+
+```bash quoted
+neopbx fax detection-lines
+```
+
 ## neopbx fax detection-list
 
 List the DIDs that listen for fax machines.
@@ -226,10 +291,10 @@ neopbx fax detection-remove 4 --yes
 
 Let a DID listen for fax machines and send them to a box.
 
-Calls to the DID are answered and checked for a fax machine's calling tone first; everything else goes to the DID's own destination.
+Calls to the DID are answered and checked for a fax machine's calling tone first; everything else goes to the DID's own destination. Without --box the faxes go to the person's own box when the DID leads straight to one, else to the box of the DID's department.
 
 ```text quoted
-neopbx fax detection-set <did> --box BOX [flags]
+neopbx fax detection-set <did> [flags]
 ```
 
 | Argument | What it is |
@@ -238,11 +303,12 @@ neopbx fax detection-set <did> --box BOX [flags]
 
 | Flag | What it is |
 |---|---|
-| `--box BOX` | the box faxes go to (required) |
+| `--box BOX` | the box faxes go to; picked by the server when left out |
 
 Needs the permission number.edit; changes something, so the token needs read and write access. Calls `PUT /api/fax/detection/{did}`.
 
 ```bash quoted
+neopbx fax detection-set 4
 neopbx fax detection-set 4 --box 3
 ```
 
@@ -270,6 +336,31 @@ Needs a signed-in account; only reads. Calls `GET /api/faxes/{id}/document`.
 neopbx fax download 17 -o fax-17.pdf
 ```
 
+## neopbx fax forward
+
+Mail a fax as PDF to up to five addresses.
+
+Any address may get it. You forward at most 20 faxes an hour, and a fax larger than 10.5 MB does not go by mail. The server needs its mail settings.
+
+```text quoted
+neopbx fax forward <id> --to A,B [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the fax's id, from neopbx fax list |
+
+| Flag | What it is |
+|---|---|
+| `--to A,B` | the addresses, 1 to 5, separated by commas (required) |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/faxes/{id}/forward`.
+
+```bash quoted
+neopbx fax forward 17 --to orders@supplies.fernhill.example
+neopbx fax forward 17 --to a@fernhill.example,b@fernhill.example
+```
+
 ## neopbx fax limits
 
 Show what a file to send may be.
@@ -286,7 +377,7 @@ neopbx fax limits
 
 ## neopbx fax list
 
-List the faxes of the boxes you see, newest first.
+List the faxes of the boxes you see, newest first, with how far each got.
 
 ```text quoted
 neopbx fax list [flags]
@@ -294,6 +385,7 @@ neopbx fax list [flags]
 
 | Flag | What it is |
 |---|---|
+| `--mine` | only the faxes of the boxes you read yourself |
 | `--box BOX` | only this box's faxes |
 | `--direction in\|out` | received or sent faxes |
 | `--status receiving\|received\|queued\|sending\|sent\|failed\|cancelled` | only faxes in this state |
@@ -307,6 +399,99 @@ Needs a signed-in account; only reads. Calls `GET /api/faxes`.
 ```bash quoted
 neopbx fax list --box 3 --direction in
 neopbx fax list --status failed --all
+```
+
+## neopbx fax mail
+
+Show the settings of mail to fax and the last reading of the mailbox.
+
+```text quoted
+neopbx fax mail [flags]
+```
+
+Needs the permission server.config; only reads. Calls `GET /api/fax/mail-to-fax`.
+
+```bash quoted
+neopbx fax mail
+```
+
+## neopbx fax mail-address
+
+Show the address you send faxes by mail to, with your secret.
+
+```text quoted
+neopbx fax mail-address [flags]
+```
+
+Needs a signed-in account; only reads; the answer holds secrets. Calls `GET /api/fax/mail-to-fax/me`.
+
+```bash quoted
+neopbx fax mail-address
+```
+
+## neopbx fax mail-check
+
+Sign in to the fax mailbox with the stored settings and open its folder.
+
+```text quoted
+neopbx fax mail-check [flags]
+```
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `POST /api/fax/mail-to-fax/check`.
+
+```bash quoted
+neopbx fax mail-check
+```
+
+## neopbx fax mail-new-secret
+
+Make a new secret for your faxes by mail; the old one stops working.
+
+```text quoted
+neopbx fax mail-new-secret [flags]
+```
+
+Needs a signed-in account; changes something, so the token needs read and write access; the answer holds secrets. Calls `POST /api/fax/mail-to-fax/me/secret`.
+
+```bash quoted
+neopbx fax mail-new-secret
+```
+
+## neopbx fax mail-set
+
+Change the settings of mail to fax. Give only what changes.
+
+A mail becomes a fax only when it comes from the address of an account that reads a fax box and has an extension, and when the receiving mail server's checks (--authserv-id) or the person's secret prove the address. A new host, port, security or user name needs the password again.
+
+```text quoted
+neopbx fax mail-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--enabled` | read the mailbox and send its mails as faxes |
+| `--host HOST` | the IMAP server |
+| `--port N` | the IMAP port: 993 for TLS, 143 for STARTTLS |
+| `--security tls\|starttls` | how the connection is encrypted |
+| `--username USERNAME` | the mailbox's user name |
+| `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |
+| `--password-fd N` | read the password from the open file descriptor N, 3 or higher (its first line) |
+| `--password PASSWORD` | the mailbox's password; prefer --password-stdin |
+| `--folder FOLDER` | the folder to read, INBOX by default |
+| `--address ADDRESS` | the mailbox's address, such as fax@example.com |
+| `--number-in address\|subject` | where the fax number is |
+| `--authserv-id AUTHSERV_ID` | the receiving server's name in its Authentication-Results header; empty trusts none |
+| `--secrets` | a person's secret in the address proves their mails |
+| `--cover` | the mail's text becomes the cover page |
+| `--max-per-hour N` | the most faxes a person sends by mail in an hour |
+| `--poll-seconds N` | how often the mailbox is read |
+| `--delete` | delete handled mails; false only marks them read |
+
+Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/fax/mail-to-fax`.
+
+```bash quoted
+neopbx fax mail-set --host imap.example.com --username fax@example.com --password-stdin --address fax@example.com --authserv-id mx.example.com --enabled
+neopbx fax mail-set --enabled=false
 ```
 
 ## neopbx fax mark-read
@@ -325,6 +510,53 @@ Needs a signed-in account; changes something, so the token needs read and write 
 
 ```bash quoted
 neopbx fax mark-read 17
+```
+
+## neopbx fax mark-unread
+
+Mark a received fax unread again.
+
+It is unread again for everyone who reads its box.
+
+```text quoted
+neopbx fax mark-unread <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | the fax's id, from neopbx fax list |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/faxes/{id}/unread`.
+
+```bash quoted
+neopbx fax mark-unread 17
+```
+
+## neopbx fax preview
+
+Check a fax before sending it: its pages and whether the number is allowed.
+
+Takes what fax send takes, refuses what fax send would refuse and sends nothing. The answer has the page count and each page as a PNG picture in a data URL; --value data.pages prints the count. Repeat --file for several documents.
+
+```text quoted
+neopbx fax preview --number NUMBER --file PATH [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--box BOX` | the box it would go out from; your own when left out |
+| `--number NUMBER` | the recipient's number, or the internal number of a fax box (required) |
+| `--recipient-name RECIPIENT_NAME` | the recipient's name, for the cover page |
+| `--subject SUBJECT` | the subject |
+| `--note NOTE` | a note on the cover page |
+| `--cover` | put a cover page first |
+| `--width WIDTH` | the pictures' width in pixels, 120 to 1728 |
+| `--file PATH` | the file to upload |
+
+Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/faxes/preview`.
+
+```bash quoted
+neopbx fax preview --box 3 --number 030 23125950 --file contract.pdf --file note.png --value data.pages
 ```
 
 ## neopbx fax retry
@@ -349,15 +581,15 @@ neopbx fax retry 18
 
 Send a PDF or an image as a fax.
 
-The file becomes fax pages on the server before anything is stored. The fax goes out through the outbound rules with your extension's rights and the box's number, and is tried again as the fax settings say; to a fax box of this server it arrives at once.
+The files become fax pages on the server before anything is stored; repeat --file for several documents, which become one fax in that order. Without --box it goes out from your own box. A number your outbound rules refuse is refused before anything is dialled. The fax goes out through the outbound rules with your extension's rights and the box's number, else the number its faxes arrive on or your own, and is tried again as the fax settings say; to a fax box of this server it arrives at once.
 
 ```text quoted
-neopbx fax send --box BOX --number NUMBER --file PATH [flags]
+neopbx fax send --number NUMBER --file PATH [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--box BOX` | the box it goes out from (required) |
+| `--box BOX` | the box it goes out from; your own when left out |
 | `--number NUMBER` | the recipient's number, or the internal number of a fax box (required) |
 | `--recipient-name RECIPIENT_NAME` | the recipient's name, for the cover page |
 | `--subject SUBJECT` | the subject |
@@ -368,7 +600,9 @@ neopbx fax send --box BOX --number NUMBER --file PATH [flags]
 Needs a signed-in account; changes something, so the token needs read and write access. Calls `POST /api/faxes`.
 
 ```bash quoted
+neopbx fax send --number 030 23125950 --file invoice.pdf
 neopbx fax send --box 3 --number 030 23125950 --file invoice.pdf
+neopbx fax send --box 3 --number 030 23125950 --file contract.pdf --file signature.png
 neopbx fax send --box 3 --number +493023125950 --cover --subject Offer --file offer.png
 ```
 
@@ -408,6 +642,8 @@ neopbx fax settings-set [flags]
 | `--attempts N` | how often a fax is tried |
 | `--retry-minutes N` | the pause between tries |
 | `--detect-seconds N` | how long fax detection listens |
+| `--max-faxes-per-10-minutes N` | how many faxes a person sends from the console or the API in 10 minutes |
+| `--detect-new-numbers all\|direct\|off` | which newly entered numbers listen for fax machines; numbers entered before keep what they have |
 | `--cover-template COVER_TEMPLATE` | the cover page's text with placeholders; empty for the built-in one |
 
 Needs the permission server.config; changes something, so the token needs read and write access. Calls `PATCH /api/fax/settings`.
@@ -415,11 +651,14 @@ Needs the permission server.config; changes something, so the token needs read a
 ```bash quoted
 neopbx fax settings-set --attempts 5 --retry-minutes 10
 neopbx fax settings-set --t38=false
+neopbx fax settings-set --detect-new-numbers direct
 ```
 
 ## neopbx fax show
 
-Show one fax.
+Show one fax and how far it got; --follow watches it until it ended.
+
+stage is queued, retry_wait, dialling, connected, sending, receiving, done, failed or cancelled. While it sends or receives, page is the page going over now and pages_done the pages that went over whole. A fax that waits for its next try names the reason in error, the time in next_attempt_at and its try as attempts + 1 of max_attempts. With --follow it prints a line at each change until the fax is done (exit 0), failed or cancelled (exit 1).
 
 ```text quoted
 neopbx fax show <id> [flags]
@@ -433,4 +672,5 @@ Needs a signed-in account; only reads. Calls `GET /api/faxes/{id}`.
 
 ```bash quoted
 neopbx fax show 17
+neopbx fax show 17 --follow
 ```

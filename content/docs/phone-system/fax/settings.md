@@ -38,7 +38,7 @@ neopbx fax settings-set --detect-new-numbers direct
 
 ## Forwarding by mail
 
-People forward a fax as PDF from the opened fax. Where it may go is a server setting, set with `neopbx fax settings-set` or `PATCH /api/fax/settings`:
+People forward a fax as PDF from the opened fax. Where it may go is a server setting. The console has no control for it yet; change it with the command line below or the API (`PATCH /api/fax/settings`):
 
 | Setting | Default | What it does |
 |---|---|---|

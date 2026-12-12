@@ -37,7 +37,7 @@ neopbx fax settings-set --detect-new-numbers direct
 
 ## Weiterleiten per Mail {#forwarding-by-mail}
 
-Leute leiten ein Fax aus dem geöffneten Fax als PDF weiter. Wohin es darf, ist eine Einstellung des Servers, gesetzt mit `neopbx fax settings-set` oder `PATCH /api/fax/settings`:
+Leute leiten ein Fax aus dem geöffneten Fax als PDF weiter. Wohin es darf, ist eine Einstellung des Servers. Die Konsole hat dafür noch keinen Schalter; ändere sie mit der Kommandozeile unten oder über die API (`PATCH /api/fax/settings`):
 
 | Einstellung | Standard | Was sie tut |
 |---|---|---|

@@ -1134,7 +1134,8 @@
 	"phone-system/fax/settings": [
 		"settings",
 		"limits",
-		"who-may-do-what"
+		"who-may-do-what",
+		"forwarding-by-mail"
 	],
 	"phone-system/hold-and-transfer": [
 		"transfer-directly",
@@ -1324,6 +1325,14 @@
 		"connect-the-app",
 		"start-from-a-terminal",
 		"print-to-fax"
+	],
+	"web-caller/fax": [
+		"read-a-fax",
+		"send-a-fax",
+		"follow-a-fax",
+		"forward-a-fax-by-mail",
+		"send-a-fax-by-mail",
+		"take-a-call-as-a-fax"
 	],
 	"web-caller/meetings": [
 		"enable-the-meeting-service",

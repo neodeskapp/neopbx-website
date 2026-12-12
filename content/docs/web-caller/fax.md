@@ -21,20 +21,22 @@ Select a fax to open it. It shows one page large and the other pages beside it; 
 - **PDF** downloads the fax.
 - Under **More**: **Forward by mail…**, **Mark unread** and **Delete…**. Deleting removes the fax for everyone who reads the box.
 
-When a fax arrives, the page tells you, and the browser shows a notification while the tab is in the background.
+**Select** above the list lets you pick several faxes and delete them at once. When a fax arrives, the page tells you, and the browser shows a notification while the tab is in the background.
 
 ## Send a fax
 
 1. Select **Send fax**. You can also start a fax from a contact that has a fax number.
 2. Under **To**, type a fax number or a contact's name.
 3. Drop a PDF or pictures on the window, or choose them. Several files become one fax, in the order shown.
-4. Turn on **Cover page** if you want one, and add a note for the recipient.
-5. Check the pages under **Pages as the recipient gets them**. Select a page to read it large.
+4. Turn on **Cover page** if you want one, and add a subject and a note for the recipient.
+5. Check the pages as the recipient gets them. Select a page to read it large; **Back to the fax** returns with nothing lost.
 6. Select **Send 2 pages**; the button counts the pages.
 
 ![The sender with a PDF and the number filled in](shot:docs-fax-sender)
 
-If you may send from more than one box, **From** lets you choose. Your own box is the default. Your extension's outbound rules apply, so the sender refuses a number you may not call before anything is dialled; [Fax problems](/docs/phone-system/fax/problems#before-a-fax-is-sent) lists every message.
+![A page of the preview opened large](shot:docs-fax-viewer)
+
+If you may send from more than one box, **From** lets you choose. Your own box is the default. Your extension's outbound rules apply, so the sender refuses a number you may not call before anything is dialled; [Fax problems](/docs/phone-system/fax/problems#before-a-fax-is-sent) lists every message. A fax to the internal number of another fax box arrives there at once, without a call.
 
 You need an extension of your own to send. Without one you can still read your box.
 
@@ -44,7 +46,7 @@ A fax on its way says where it stands in the list and in the opened fax: "Waitin
 
 ![A fax being sent, page by page](shot:docs-fax-progress)
 
-- **Stop fax** stops it at any step before its last page. Pages that went out stay with the recipient.
+- **Cancel** stops it at any step before its last page. Pages that went out stay with the recipient.
 - A fax that was not sent says why, for example "Not sent. The line dropped at page 2." [Fax problems](/docs/phone-system/fax/problems) says what each reason means.
 - **Send again** sends a failed or stopped fax whole.
 
@@ -54,9 +56,17 @@ A fax on its way says where it stands in the list and in the opened fax: "Waitin
 
 Open the fax, choose **More** and **Forward by mail…**, and enter the addresses, up to five by default. The fax goes out as a PDF with your name. Your administrator decides where faxes may go: any address, only some domains, or nowhere. The form says which addresses it takes.
 
+## Send a fax by mail
+
+If your administrator turned on [mail to fax](/docs/phone-system/fax/mail-to-fax), the sender says **You can also send by mail**. Your address is under **Settings**, **Fax**, with your fax number. Write to it with the fax number in place of `<number>` and attach the document. **Copy** copies the address. **Make a new address** ends the old one at once, if someone else has learned it.
+
+![The Fax part of the settings](shot:docs-fax-settings-caller)
+
 ## Take a call as a fax
 
-When you answer a call and hear a fax machine, select **Take as fax**. The fax goes into your own fax box and your side of the call ends. Do it within about 30 seconds; most fax machines give up after 35.
+When you answer a call and hear a fax machine, select **Take as fax** on the call screen. The fax goes into your own fax box and your side of the call ends. Do it within about 30 seconds; most fax machines give up after 35.
+
+![The call screen with Take as fax](https://img.rath.li/neodeskapp/neopbx-website/fax/call-take-fax-1eab000e.png "390x761")
 
 A call that only sounded like a fax machine shows in **Recent** as "Missed call, sounded like a fax machine". Call back: someone wanted to reach you.
 

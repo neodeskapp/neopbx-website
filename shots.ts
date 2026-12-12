@@ -216,13 +216,16 @@ async function callApi(context: Context, calls: [string, string, unknown?][]) {
 				const response = await fetch(target, {
 					method,
 					headers: { 'X-CSRF-Token': data.csrf_token, 'Content-Type': 'application/json' },
-					body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
-				});
+					body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
+					// page.evaluate has no timeout of its own, so a request that hangs ends here
+					signal: AbortSignal.timeout(15000)
+				}).catch(() => null);
+				if (!response) return `${method} ${target} gave no answer in 15 s`;
 				if (!response.ok) return response.status;
 			}
 			return 0;
 		}, calls);
-		if (failed) throw new Error(`Shot API request failed (HTTP ${failed}).`);
+		if (failed) throw new Error(typeof failed === 'string' ? `Shot API request failed: ${failed}.` : `Shot API request failed (HTTP ${failed}).`);
 	} finally {
 		await page.close();
 	}

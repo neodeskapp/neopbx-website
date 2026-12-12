@@ -4,7 +4,7 @@ description: Empfange Faxe als PDF, leite Faxsignale an ein Postfach und sende D
 order: 20
 ---
 
-Ein Faxpostfach sammelt empfangene und gesendete Dokumente. Du kannst eine eigene Faxnummer einrichten oder eine Nummer für Sprache und Fax nutzen.
+Ein Faxpostfach sammelt empfangene und gesendete Dokumente. Du kannst eine eigene Faxnummer einrichten oder eine Nummer für Sprache und Fax nutzen. Ihre Faxe lesen und senden die Leute im Web-Telefon; siehe [Faxe senden und lesen](/docs/web-caller/fax).
 
 ![Faxpostfächer in der Konsole](shot:docs-fax)
 

@@ -64,7 +64,7 @@ A call that only sounded like a fax brings no fax at all. It shows as "Missed ca
   ```
 
 - The console says under the number when the line's last calls never reached it. Then the provider sends the called number in a place the line does not read, or a number of a block is not entered. Enter the number, or let the line listen for numbers not entered.
-- The fax machine sends no calling tone. The person who answers takes the call as a fax.
+- The fax machine sends no calling tone. The person who answers selects **Take as fax**.
 
 ## A fax shows no pages while it runs
 

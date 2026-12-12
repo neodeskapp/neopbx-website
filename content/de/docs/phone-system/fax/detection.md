@@ -30,7 +30,7 @@ Eine Weiterleitung bei Nichtmelden, die der Anrufer bei seinem eigenen Anbieter 
 
 ## Ein Faxgerät ohne Rufton {#a-fax-machine-without-a-calling-tone}
 
-Manche älteren Faxgeräte senden keinen Rufton. Ihr Anruf erreicht das Sprachziel wie jeder Anruf. Wer abhebt und ein Faxgerät hört, nimmt den Anruf als Fax an: Das Fax geht in sein eigenes Faxpostfach. Tu das innerhalb von etwa 30 Sekunden nach dem Abheben, denn die meisten Faxgeräte geben nach 35 Sekunden auf.
+Manche älteren Faxgeräte senden keinen Rufton. Ihr Anruf erreicht das Sprachziel wie jeder Anruf. Wer abhebt und ein Faxgerät hört, wählt im Web-Telefon **Als Fax annehmen**: Das Fax geht in sein eigenes Faxpostfach. Tu das innerhalb von etwa 30 Sekunden nach dem Abheben, denn die meisten Faxgeräte geben nach 35 Sekunden auf.
 
 ## Wenn die Erkennung falsch lag {#when-the-detection-was-wrong}
 
